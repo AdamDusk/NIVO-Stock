@@ -1,0 +1,3 @@
+// moteur de Safari : base compressée, marque, suggestions, voix absente → clavier
+require('./wk').lance(async w=>{await w.go();for(const c of['3057640257773','3274080005003','5449000000996'])console.log('WebKit',JSON.stringify(await w.js("const t=performance.now();const p=await Produits.chercher(a[0]);return[p,Math.round(performance.now()-t)+' ms']",c)));
+console.log('sans DecompressionStream',JSON.stringify(await w.js("delete window.DecompressionStream;return[typeof DecompressionStream,await Produits.marque('3057640999998'),(await Produits.proches('nutella')).map(p=>p.n+' '+p.v+p.u),await Produits.chercher('3017620422003')]")));console.log('voix',JSON.stringify(await w.js("return[Voix.direct]")))},6)

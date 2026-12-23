@@ -1,0 +1,10 @@
+/* NIVO sans connexion : l'appli est gardée dans le téléphone, puis mise à jour quand une nouvelle version est en ligne.
+   Fabriqué par outils/version.js : ne pas modifier sw.js à la main. La base de produits n'est gardée que morceau par morceau, quand on s'en sert. */
+const V='nivo-9cdf48946b',BASE='nivo-base-1',F=["./","app.js","argent.js","cerveau.js","comprendre.js","gestion.js","icones/180.png","icones/192.png","icones/512-rond.png","icones/512.png","img/accueil-corps.webp","img/accueil-main.webp","img/accueil-tete.webp","img/accueil-yeux.webp","img/aide-plus.webp","img/aide-tete.webp","img/aide-yeux.webp","img/alerte-plus.webp","img/alerte-tete.webp","img/alerte-yeux.webp","img/bilan-plus.webp","img/bilan-tete.webp","img/bilan-yeux.webp","img/icone-corps.webp","img/icone-tete.webp","img/icone-yeux.webp","img/parle-corps.webp","img/parle-main.webp","img/parle-tete.webp","img/parle-yeux.webp","img/pouce-tete.webp","img/pouce-yeux.webp","installe.js","lecteur/fflate.js","lecteur/zxing.js","lecteur/zxing_reader.wasm","leo.js","manifest.webmanifest","photos.js","produits.js","produits/marques.js","produits/noms.js","savoir.js","scanner.js","voix.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('nivo-')&&k!=V&&k!=BASE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('message',e=>{if(e.data=='maj')self.skipWaiting()});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET'||u.origin!=location.origin)return;
+ e.respondWith((async()=>{const c=await caches.open(V),x=await c.match(r.mode=='navigate'?'./':r,{ignoreSearch:true});if(x)return x;
+  if(!u.pathname.includes('/produits/'))return fetch(r);
+  const b=await caches.open(BASE),y=await b.match(r);if(y)return y;const n=await fetch(r);if(n.ok)await b.put(r,n.clone()).catch(()=>{});return n})())});

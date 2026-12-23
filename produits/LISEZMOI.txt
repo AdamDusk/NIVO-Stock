@@ -1,0 +1,4 @@
+Noms, poids, familles et codes-barres : Open Food Facts (https://world.openfoodfacts.org), export du 22 decembre 2026.
+Base mise a disposition sous licence Open Database License (ODbL) 1.0 : https://opendatacommons.org/licenses/odbl/1-0/
+Extrait : 1,4 million de produits, noms raccourcis et remis en forme par outils/produits.py. Cet extrait reste sous licence ODbL.
+Fichiers 0.js a 60.js : texte compresse (gzip, base64). marques.js : debut de code -> marque. noms.js : noms courants.

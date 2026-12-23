@@ -1,0 +1,8 @@
+// à lancer avant chaque mise en ligne : node outils/version.js → fabrique sw.js avec la liste des fichiers et un numéro de version
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
+const F=['index.html','manifest.webmanifest',...fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/^sw/.test(f)),...['img','icones','lecteur'].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f!='LICENCE.txt'&&f!='secours.js').map(f=>d+'/'+f)),'produits/marques.js','produits/noms.js'].sort();
+const h=require('crypto').createHash('sha256');for(const f of F)h.update(f).update(fs.readFileSync(path.join(R,f)));const s=fs.readFileSync(path.join(R,'sw.src.js'),'utf8');h.update(s);
+const v=h.digest('hex').slice(0,10),L=['./',...F.filter(f=>f!='index.html')];
+const out=s.replace('@@VERSION@@',v).replace('@@FICHIERS@@',JSON.stringify(L)),a=path.join(R,'sw.js');
+if(process.argv[2]=='verifie'){const ok=fs.existsSync(a)&&fs.readFileSync(a,'utf8')==out;console.log(ok?'version à jour':'RATÉ : relance node outils/version.js');process.exit(ok?0:1)}
+fs.writeFileSync(a,out);console.log('version',v,L.length+' fichiers,',Math.round(F.reduce((n,f)=>n+fs.statSync(path.join(R,f)).size,0)/1024)+' Ko');

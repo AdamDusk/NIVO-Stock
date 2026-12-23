@@ -1,0 +1,2 @@
+// moteur de Safari : l'appli se garde dans le téléphone et se sert depuis cette copie
+require('./wk').lance(async w=>{await w.go();console.log(await w.js("const r=await Promise.race([navigator.serviceWorker.ready.then(()=>'prête'),new Promise(r=>setTimeout(()=>r('PAS PRÊTE'),15000))]);const k=(await caches.keys()).filter(k=>k.startsWith('nivo-'));const n=k[0]?(await (await caches.open(k[0])).keys()).length:0;return [r,k.length+' version',n+' fichiers gardés',document.title]"))});
