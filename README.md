@@ -33,4 +33,5 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 - `serveur/02-en-ligne.sql` : la suite, à coller une fois après la première (lecture des nouveautés, envoi des mouvements, photos privées). Sans elle, NIVO garde tout sur l'appareil et le dit.
 - `compte.js` : porte d'entrée et compte (code par e-mail, Google, Apple, Facebook ; un bouton n'apparaît que si le service est activé dans Supabase). `ligne.js` : envoi et réception. Les ventes partent comme des mouvements, jamais comme un stock final : deux ventes au même moment comptent toutes les deux.
 - `outils/ligne.js` : trois appareils au hasard, avec coupures, sans base ni navigateur.
+- `serveur/03-equipe.sql` : l'équipe, à coller une fois après la deuxième (codes d'invitation, retrait d'un employé, prix posés par la base sur ce que note un employé). Sans elle, tout marche sauf « Mon équipe », qui le dit.
 - `serveur/essais.js` (accès entre commerces, employés, DLC) et `outils/compte.js` (écran) : seulement sur un Supabase d'essai local, lancé avec `supabase start`.

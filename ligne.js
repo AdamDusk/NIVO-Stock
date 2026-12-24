@@ -1,9 +1,9 @@
 /* Tout garder en ligne et le retrouver sur chaque appareil. L'appli marche toujours sur l'appareil d'abord : sans réseau rien ne bloque, tout part au retour.
    Principe : S.sy garde l'empreinte de chaque ligne connue de la base. Une ligne différente de son empreinte part ; une ligne reçue ne remplace jamais une modification pas encore partie.
    Le stock ne s'envoie pas comme un nombre : chaque entrée ou sortie est un mouvement, avec son numéro. Deux ventes en même temps comptent toutes les deux, une vente renvoyée ne compte qu'une fois.
-   Ajouté à S : com (commerce), ep (époque), cu (dernière lecture), ids (numéro local → numéro en ligne), sy (empreintes), sq (stock connu de la base, par lot), cor (corrections à envoyer), pho (photos en ligne), phx (photos à effacer), ko (lignes refusées), rem (tout remplacer). */
+   Ajouté à S : com (commerce), ep (époque), cu (dernière lecture), ids (numéro local → numéro en ligne), sy (empreintes), sq (stock connu de la base, par lot), cor (corrections à envoyer), eq (prénoms de l'équipe), role (« employe » : ni montants reçus, ni montants envoyés), pho (photos en ligne), phx (photos à effacer), ko (lignes refusées), rem (tout remplacer). */
 const Ligne=(()=>{
-const A=typeof Argent!='undefined'?Argent:require('./argent.js'),net=A.net,LIEN=['com','ep','cu','ids','sy','sq','cor','pho','phx','ko','rem'];
+const A=typeof Argent!='undefined'?Argent:require('./argent.js'),net=A.net,LIEN=['com','ep','cu','ids','sy','sq','cor','pho','phx','ko','rem','eq','role'],ARGENT=['prix_achat','prix_produit','recettes','charges','depenses','achats','inventaires','tva'];
 const empreinte=o=>{const s=JSON.stringify(o);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return 4294967296*(2097151&b)+(a>>>0)};
 const uuid=()=>crypto.randomUUID(),derive=(u,s)=>u.slice(0,24)+(BigInt('0x'+u.slice(24))^BigInt(empreinte(s))).toString(16).padStart(12,'0').slice(-12); // même origine, même numéro sur tous les appareils
 const eu=v=>v==null?null:Math.min(9999999999,Math.max(0,Math.round(v*100)/100)),ent=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)||0)),t=(s,n)=>String(s??'').slice(0,n);
@@ -29,7 +29,7 @@ const lignes=S=>{prepare(S);const M=Object.fromEntries(TABLES.map(k=>[k,new Map(
  for(const x of S.ach)M.achats.set(u(x.id),{id:u(x.id),jour:x.d,montant:eu(x.m),fournisseur:F(x.f),numero:t(x.num,30),paye_le:x.paye||null,echeance:x.ech||null,photo:!!x.ph});
  for(const c of S.cde)M.commandes.set(u(c.id),{id:u(c.id),jour:c.d,fournisseur:F(c.f),lignes:c.L.map(l=>({n:l.n,q:l.q})),recue:c.rec||null});
  if(S.com)for(const x of S.inv){const i=derive(S.com,x.d);M.inventaires.set(i,{id:i,jour:x.d,valeur:eu(x.v),quantite:ent(x.q,0,2e9),ecart:Math.round((x.ec||0)*100)/100,sans_prix:ent(x.sans,0,2e9)})}
- if(S.tva)M.tva.set('1',{vente:S.tva.v,achat:S.tva.a});return M};
+ if(S.tva)M.tva.set('1',{vente:S.tva.v,achat:S.tva.a});if(S.role)for(const k of ARGENT)M[k].clear();return M};
 
 /* --- Ce qui doit partir. Les numéros sont écrits dans S : il faut l'enregistrer avant d'envoyer --- */
 const aPartir=(S,auj)=>{const M=lignes(S),sy=S.sy,R={haut:{},bas:{},mv:[],n:0,h:{}},f=id=>S.ids[id]||null,fous=new Set(S.fou.map(x=>x.id));
@@ -39,18 +39,21 @@ const aPartir=(S,auj)=>{const M=lignes(S),sy=S.sy,R={haut:{},bas:{},mv:[],n:0,h:
  for(const k in R.haut)for(const l of R.haut[k])sy[k][l[CLE[k]]??'1']??=0;
  const connu=i=>M.lots.has(i)||i in(sy.lots||{}),som={};
  for(const h of S.hist){if(h.ex||h.s||h.ko)continue;h.i??=uuid();const lot=h.l&&connu(f(h.l))?f(h.l):null,w=lot?h.w||0:0;if(lot)som[lot]=(som[lot]||0)+w;
-  R.mv.push({id:h.i,lot,jour:h.d,genre:h.k,nom:t(h.n,80)||' ',quantite:ent(h.q,-99999,99999),effet:w,raison:h.r||null,fournisseur:fous.has(h.f)?f(h.f):null,montant:h.v==null?null:eu(Math.abs(h.v))})}
+  R.mv.push({id:h.i,lot,jour:h.d,genre:h.k,nom:t(h.n,80)||' ',quantite:ent(h.q,-99999,99999),effet:w,raison:h.r||null,fournisseur:fous.has(h.f)?f(h.f):null,montant:h.v==null||S.role?null:eu(Math.abs(h.v))})}
  for(const c of S.cor)som[c.l]=(som[c.l]||0)+c.w;
  // stock changé sans mouvement (correction annulée, sauvegarde…) : on envoie la différence, pour que tout le monde ait le même nombre
  const loc=new Map(S.lots.filter(l=>!l.ex).map(l=>[f(l.id),l]));for(const i of new Set([...loc.keys(),...Object.keys(S.sq)])){const a=(S.sq[i]||0)+(som[i]||0),l=loc.get(i),c=l?l.q-a:a>0?-a:0;if(c)S.cor.push({i:uuid(),l:i,w:ent(c,-99999,99999),n:l?.n||'Stock',d:auj})}
  for(const c of S.cor)R.mv.push({id:c.i,lot:c.l,jour:c.d,genre:'cor',nom:t(c.n,80),quantite:c.w,effet:c.w,raison:'ajuste',fournisseur:null,montant:null});
- R.mv.sort((a,b)=>a.jour<b.jour?-1:a.jour>b.jour?1:0);R.n+=R.mv.length;const a=reglage(S);if(S.done&&sy.a!==empreinte(a)){R.a=a;R.n++}return R};
+ R.mv.sort((a,b)=>a.jour<b.jour?-1:a.jour>b.jour?1:0);R.n+=R.mv.length;const a=reglage(S);if(S.done&&!S.role&&sy.a!==empreinte(a)){R.a=a;R.n++}return R};
 /* la base a bien reçu : on le retient */
 const recu=(S,R)=>{for(const k in R.haut)for(const l of R.haut[k])S.sy[k][l[CLE[k]]??'1']=empreinte(l);for(const k in R.bas)for(const c of R.bas[k])delete S.sy[k][c];if(R.a)S.sy.a=empreinte(R.a);
  const V=new Map(R.mv.map(m=>[m.id,m]));for(const h of S.hist)if(V.has(h.i)&&!h.s){h.s=1;delete h.l;delete h.w}S.cor=S.cor.filter(c=>!V.has(c.i));for(const m of R.mv)if(m.lot)S.sq[m.lot]=(S.sq[m.lot]||0)+m.effet};
 
 /* --- De la base vers l'appareil --- */
 const applique=(S,r,uid)=>{const M=lignes(S),sy=S.sy,inv={},vu=[],perime=[];for(const[k,v]of Object.entries(S.ids))inv[v]=+k;let bouge=false;
+ // l'équipe : dans l'historique, h.a dit qui a noté (rien si c'est moi)
+ for(const x of r.equipe||[]){S.eq??=[];const v=S.eq.find(y=>y.i==x.id);if(!v)S.eq.push({i:x.id,n:x.prenom});else if(v.n!=x.prenom){v.n=x.prenom;bouge=true}}
+ const qui=u=>{if(!u||!r.moi||u==r.moi)return 0;S.eq??=[];let k=S.eq.findIndex(y=>y.i==u);if(k<0)k=S.eq.push({i:u,n:''})-1;return k+1};
  const L=u=>{if(!u)return null;if(!inv[u]){inv[u]=uid();S.ids[inv[u]]=u}return inv[u]},met=(k,o)=>{const i=S[k].findIndex(x=>x.id==o.id);if(i<0)S[k].push(o);else S[k][i]=o},ote=(k,u)=>{S[k]=S[k].filter(x=>x.id!=inv[u])};
  const liste=(k,c,n,oui)=>{const i=S[k].findIndex(x=>net(x)==c);if(oui&&i<0)S[k].push(n);if(!oui&&i>=0)S[k].splice(i,1)},poser=(o,k,v)=>{if(v==null||v==='')delete o[k];else o[k]=v},cat=c=>A.TYPES[c]?c:'autre';
  const D={
@@ -81,7 +84,7 @@ const applique=(S,r,uid)=>{const M=lignes(S),sy=S.sy,inv={},vu=[],perime=[];for(
  for(const x of r.prix_achat||[]){const l=S.lots.find(y=>y.id==inv[x.lot]);if(!l||l.p===x.prix||change('prix_achat',x.lot)&&!vu.some(v=>v[0]=='prix_achat'&&v[1]==x.lot))continue;l.p=x.prix;vu.push(['prix_achat',x.lot]);bouge=true}
  // historique : une ligne déjà là ne rentre pas deux fois
  const H=new Map();for(const h of S.hist)if(h.i)H.set(h.i,h);let neufs=0;
- for(const m of r.mouvements||[]){if(m.raison=='ajuste')continue;const v=m.montant==null?null:m.quantite<0?-m.montant:m.montant,h=H.get(m.id);if(h){if(h.v==null&&v!=null&&h.s)h.v=v;continue}S.hist.push({d:m.jour,k:m.genre,n:m.nom.trim(),q:m.quantite,v,i:m.id,s:1,...(m.fournisseur&&inv[m.fournisseur]?{f:inv[m.fournisseur]}:{}),...(m.raison?{r:m.raison}:{})});neufs++}
+ for(const m of r.mouvements||[]){if(m.raison=='ajuste')continue;const v=m.montant==null?null:m.quantite<0?-m.montant:m.montant,h=H.get(m.id);if(h){if(h.v==null&&v!=null&&h.s)h.v=v;continue}S.hist.push({d:m.jour,k:m.genre,n:m.nom.trim(),q:m.quantite,v,i:m.id,s:1,...(qui(m.auteur)?{a:qui(m.auteur)}:{}),...(m.fournisseur&&inv[m.fournisseur]?{f:inv[m.fournisseur]}:{}),...(m.raison?{r:m.raison}:{})});neufs++}
  if(neufs){S.hist.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);bouge=true}else if(!(r.mouvements||[]).length)for(const h of S.hist)if(h.s)delete h.i; // la base ne nous les renverra plus : on gagne de la place
  if(r.commerce){const a={nom:r.commerce.nom,type:r.commerce.type,besoin:r.commerce.besoin},m=reglage(S);if(empreinte(m)===sy.a&&empreinte(a)!==sy.a||sy.a==null){Object.assign(S.a,{shop:a.nom,type:a.type,need:a.besoin});sy.a=empreinte(a);bouge=true}S.ep=r.commerce.epoque}
  if(vu.length){const N=lignes(S);for(const[k,c]of vu){const E=sy[k]??={},l=N[k].get(c);if(l)E[c]=empreinte(l);else if(k!='lots')delete E[c]}}
@@ -89,14 +92,15 @@ const applique=(S,r,uid)=>{const M=lignes(S),sy=S.sy,inv={},vu=[],perime=[];for(
 // numéros qui ne servent plus à rien
 const range=S=>{const g=new Set([S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>String(x.id)));for(const h of S.hist)if(h.l&&!h.s)g.add(String(h.l));for(const k in S.ids)if(!g.has(k)&&!S.phx.includes(S.ids[k]))delete S.ids[k];for(const k in S.pho)if(!g.has(k))delete S.pho[k];const l=new Set(S.lots.map(x=>S.ids[x.id]));for(const h of S.hist)if(h.l&&!h.s)l.add(S.ids[h.l]);for(const c of S.cor)l.add(c.l);for(const i in S.sy.lots||{})if(!l.has(i)&&!(S.sq[i]>0)){delete S.sy.lots[i];delete S.sq[i]}};
 const vraies=S=>{const M=lignes(S);return TABLES.some(k=>k!='tva'&&M[k].size)||S.hist.some(h=>!h.ex&&h.n)},pleine=r=>TABLES.some(k=>k!='tva'&&(r[k]||[]).some(x=>!x.efface))||r.mouvements.length>0;
-const detache=S=>{for(const k of LIEN)delete S[k];for(const h of S.hist){delete h.s;delete h.i;delete h.l;delete h.w;delete h.ko}return S};
+const detache=S=>{for(const k of LIEN)delete S[k];for(const h of S.hist){delete h.s;delete h.i;delete h.l;delete h.w;delete h.ko;delete h.a}return S};
 
 /* --- Le va-et-vient avec la base --- */
 let e=null,tourne=null,etat='',quand=0,reste=0,minuteur=0,encore=false;
 const dit=k=>{if(etat==k&&k!='ok')return;etat=k;e.etat?.()};
 const rpc=(f,b)=>Compte.api('POST','rpc/'+f,b),pause=ms=>new Promise(r=>setTimeout(r,ms));
 const libre=async()=>{while(!e.calme())await pause(250)};
-const tirer=async(c,cu)=>{const r=await rpc('nouveautes',{c,depuis:cu||null});let p=r.mouvements;while(p.length==1000){const d=p.at(-1);p=await rpc('mouvements_depuis',{c,depuis:d.recu_le,apres:d.id});r.mouvements.push(...p)}return r};
+const tirer=async(c,cu)=>{const r=await rpc('nouveautes',{c,depuis:cu||null});let p=r.mouvements;while(p.length==1000){const d=p.at(-1);p=await rpc('mouvements_depuis',{c,depuis:d.recu_le,apres:d.id});r.mouvements.push(...p)}
+ r.moi=Compte.moi();const eq=e.S().eq||[];if(r.mouvements.some(m=>m.auteur&&m.auteur!=r.moi&&!eq.some(x=>x.i==m.auteur)))r.equipe=await rpc('equipe',{c}).catch(()=>null);return r};
 // un paquet refusé est coupé en deux jusqu'à trouver la ligne fautive : elle seule est mise de côté, et l'appli le dit
 const paquet=async(L,f,refus)=>{if(!L.length)return;try{await f(L)}catch(x){if(![400,409,422].includes(x.s))throw x;if(L.length==1)return refus(L[0],x);const m=L.length>>1;await paquet(L.slice(0,m),f,refus);await paquet(L.slice(m),f,refus)}};
 const coupe=(L,n)=>{const R=[];for(let i=0;i<L.length;i+=n)R.push(L.slice(i,i+n));return R};
@@ -116,8 +120,9 @@ const images=async c=>{const S=e.S();for(const x of[...S.dep,...S.ach])if(x.ph&&
 const prend=r=>{const S=prepare(e.S()),{bouge,perime}=applique(S,r,e.uid);range(S);for(const i of perime)Photos.oter(i).catch(()=>{});if(bouge)e.redessine();else e.garde()};
 const refait=(c,r)=>{e.repart();const S=prepare(e.S());S.com=c;prend(r)}; // on repart de ce qui est en ligne
 const tour=async choix=>{const S0=e.S();if(!S0.done&&!S0.rem)return;if(navigator.onLine===false)throw Object.assign(Error('reseau'),{k:'reseau'});
- let L=Compte.liste();if(!L?.length)L=await Compte.commerces();if(!L.length&&!S0.done)return;if(!L.length)L=await Compte.creer({...S0.a,shop:reglage(S0).nom});const c=L[0].id;if(S0.com&&S0.com!=c)return dit('autre');
- let r=await tirer(c,S0.rem||!S0.com?null:S0.cu);const S=e.S();if(S.com!=S0.com)return;
+ let L=Compte.liste();if(!L?.length)L=await Compte.commerces();if(!L.length&&!S0.done)return;if(!L.length&&S0.role)return e.exclu();if(!L.length)L=await Compte.creer({...S0.a,shop:reglage(S0).nom});const c=L[0].id;if(S0.com&&S0.com!=c)return dit('autre');
+ let r;try{r=await tirer(c,S0.rem||!S0.com?null:S0.cu)}catch(x){if(x.s==403&&S0.role&&!(await Compte.commerces()).some(y=>y.id==c))return e.exclu();throw x} // le patron a retiré cet employé
+ const S=e.S();if(S.com!=S0.com)return;
  if(S.rem||choix=='ici'){await libre();if(!e.S().rem&&!choix)return;if(pleine(r)||S.ep!=null&&S.rem){await rpc('vider_commerce',{c});r=await tirer(c,null)}const Z=detache(e.S());prepare(Z);Z.com=c;Z.ep=r.commerce.epoque;Z.cu=r.quand;e.garde()}
  else if(!S.com){const a=vraies(S);if(a&&pleine(r)&&choix!='enligne')return dit('choix');if(a&&!pleine(r)){prepare(S);S.com=c;S.ep=r.commerce.epoque;S.cu=r.quand;e.garde()}else{if(a)e.copie();refait(c,r)}}
  else if(S.ep!=r.commerce.epoque){e.copie();r=await tirer(c,null);await libre();refait(c,r)} // les données ont été remplacées sur un autre appareil
