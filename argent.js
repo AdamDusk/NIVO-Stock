@@ -9,7 +9,7 @@
    - Trésorerie = ce qui est entré − ce qui est vraiment payé ; le reste à payer est montré à côté */
 const Argent=(()=>{
 const c2=n=>Math.round(n*100)/100,som=(L,f)=>c2(L.reduce((s,x)=>s+(f(x)||0),0));
-const net=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u00a0/g,' ').trim();
+const vus=new Map(),net=s=>{let r=vus.get(s);if(r==null){r=String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u00a0/g,' ').trim();if(vus.size>2e4)vus.clear();vus.set(s,r)}return r}; // gardé en mémoire : appelé des milliers de fois
 const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),at=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
 const plus=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)},ecart=(a,b)=>Math.round((at(b)-at(a))/864e5);
 /* « 1 250,50 € » → 1250.5 ; tout ce qui est ambigu est refusé (null) */
@@ -41,8 +41,10 @@ const prix=S=>{const P={};for(const h of S.hist)if(h.k=='add'&&h.v!=null&&h.q>0&
 const hausses=S=>prix(S).filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct);
 
 /* combien en reprendre : rythme de sortie noté sur 28 jours, seulement s'il y a assez de jours notés */
-const besoin=(S,n,auj)=>{const k=net(n),deb=plus(auj,-27),H=S.hist.filter(h=>h.k=='ok'&&!h.ex&&h.d>=deb&&h.d<=auj&&net(h.n)==k),nb=new Set(H.map(h=>h.d)).size;if(nb<3)return null;
- const p=S.hist.find(h=>!h.ex&&net(h.n)==k)?.d,n0=Math.min(28,ecart(p>deb?p:deb,auj)+1);if(n0<7)return null;const par=H.reduce((s,h)=>s+h.q,0)/n0,q=S.lots.filter(l=>net(l.n)==k&&!(l.t=='DLC'&&l.e<auj)).reduce((s,l)=>s+l.q,0);
+const rythmes=(S,auj)=>{const deb=plus(auj,-27),R={},de=k=>R[k]??={q:0,nb:new Set(),p:null,reste:0};
+ for(const h of S.hist){if(h.ex||!h.n)continue;const r=de(net(h.n));r.p??=h.d;if(h.k=='ok'&&h.d>=deb&&h.d<=auj){r.q+=h.q;r.nb.add(h.d)}}for(const l of S.lots)if(!(l.t=='DLC'&&l.e<auj))de(net(l.n)).reste+=l.q;return R};
+/* R : l'index des rythmes, à passer quand on parcourt tout le stock */
+const besoin=(S,n,auj,R=rythmes(S,auj))=>{const r=R[net(n)],deb=plus(auj,-27);if(!r||r.nb.size<3)return null;const n0=Math.min(28,ecart(r.p>deb?r.p:deb,auj)+1);if(n0<7)return null;const par=r.q/n0,q=r.reste;
  return{semaine:Math.round(par*7*10)/10,reste:q,tient:Math.floor(q/par),prendre:Math.max(0,Math.ceil(par*7-q))}};
 
 /* marge produit par produit : prix de vente saisi − prix d'achat */
@@ -75,13 +77,14 @@ const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!
  const cat=c=>Object.hasOwn(TYPES,c)?c:'autre';S.dep=L(o.dep).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),c:cat(x?.c),n:T(x?.n,60),...(E(x?.r)?{r:x.r}:{}),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
  S.rep=L(o.rep).map(x=>({id:E(x?.id),m:NB(x?.m),c:cat(x?.c),n:T(x?.n,60),j:Math.max(1,Math.min(31,Math.round(NB(x?.j)||1))),der:/^20\d\d-(0[1-9]|1[0-2])$/.test(x?.der)?x.der:null})).filter(x=>x.id&&x.m>0&&x.der);
  S.ach=L(o.ach).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),f:E(x?.f),paye:DT(x?.paye),ech:DT(x?.ech),num:T(x?.num,30),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
+ S.cde=L(o.cde).map(c=>({id:E(c?.id),d:DT(c?.d),f:E(c?.f),L:L(c?.L).map(l=>({n:T(l?.n,80),q:Math.max(0,Math.min(99999,Math.round(NB(l?.q)||0)))})).filter(l=>l.n&&l.q),rec:DT(c?.rec)})).filter(c=>c.id&&c.d&&c.L.length);
  S.inv=L(o.inv).map(x=>({d:DT(x?.d),v:NB(x?.v),q:NB(x?.q)||0,ec:NB(x?.ec)||0,sans:NB(x?.sans)||0})).filter(x=>x.d&&x.v!=null);
- const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
+ const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
 
 /* tableau pour Excel : point-virgule, virgule décimale, et aucune cellule qui se prendrait pour une formule */
 const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace('.',',');v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},M={ok:S.a.type=='ff'?'Utilisé':'Vendu',jet:'Jeté',add:'Ajouté au stock',inv:'Écart d’inventaire'};
  const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:'')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
   ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
-return{TYPES,RAISON,RAYONS,net,montant,mois,avant,total,apayer,mensuelles,prix,hausses,besoin,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som}})();
+return{TYPES,RAISON,RAYONS,net,montant,mois,avant,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som}})();
 if(typeof module!='undefined')module.exports=Argent;

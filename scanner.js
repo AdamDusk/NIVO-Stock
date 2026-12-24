@@ -63,4 +63,4 @@ $('sx').onclick=fermer;$('sp').onclick=e=>{e.target.value=''};$('sp').onchange=e
 $('sf').onsubmit=e=>{e.preventDefault();const c=$('sc').value.replace(/\D/g,'');valide(c)?trouve(net(c)):dire('Ce code n’est pas bon. Vérifie les chiffres sous les barres.',1)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('scan').hidden){e.stopImmediatePropagation();fermer()}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&flux){stop();dire('Caméra en pause. Ferme et rouvre pour reprendre.')}});
-return{ouvrir,lire,charger,valide}})();
+return{ouvrir,lire,charger,valide,net}})();
