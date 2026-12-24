@@ -3,8 +3,9 @@
    rate reçoit : page, refuse, micro, vocale, dictee, occupe, reseau, muet ou silence. */
 const Voix=(()=>{
 const R=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition,ua=navigator.userAgent;
-// dans une appli (Claude, Instagram…) l'iPhone bloque le micro des pages : inutile d'essayer
-const iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),direct=!!R&&!(iOS&&!/Safari\//.test(ua)&&navigator.standalone!==true);
+// dans une appli (Claude, Instagram…) l'iPhone bloque le micro des pages ; et dans NIVO installé sur l'écran d'accueil, start() fige toute la page (bug d'iOS, WebKit 321436) :
+// ne jamais l'appeler là, le micro du clavier fait le même travail
+const iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),direct=!!R&&!(iOS&&(navigator.standalone===true||!/Safari\//.test(ua)));
 const CAUSE={'not-allowed':'refuse','service-not-allowed':'dictee','audio-capture':'occupe',network:'reseau'};
 // Safari dit précisément qui bloque : la page, la personne, les réglages de l'iPhone ou la dictée
 const raison=e=>{const m=e.message||'';return/^Permission is denied/i.test(m)?'page':/^Microphone permission/i.test(m)?'micro':/service permission/i.test(m)?'vocale':CAUSE[e.error]||(e.error=='no-speech'||e.error=='aborted'?'':'muet')};

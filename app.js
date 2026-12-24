@@ -376,7 +376,12 @@ $('ask').onsubmit=e=>{e.preventDefault();Voix.annule();const t=$('cq').value.tri
 // parler : le bouton est un micro quand le champ est vide, une flèche quand il y a du texte
 const bascule=()=>{const v=!$('cq').value.trim();$('cm').hidden=!v;$('ce').hidden=v};
 const repos=t=>{$('chat').classList.remove('ecoute');$('cm').setAttribute('aria-label','Parler');$('cq').placeholder='Écris ou parle';$('ch').textContent=t||'';bascule()};
-const clavier=()=>{$('ch').textContent='Touche le micro en bas de ton clavier et parle. Puis envoie.';$('cq').placeholder='Parle avec le micro du clavier';$('cq').focus()};
+// deuxième appui sans rien dire : son clavier n'a peut-être pas de micro
+let aideMicro=0;const clavier=()=>{const encore=Date.now()-aideMicro<6e4;aideMicro=encore?0:Date.now();$('ch').textContent=encore?'Pas de micro sur ton clavier ? Va dans Réglages › Général › Clavier, et active la dictée.':'Touche le micro en bas de ton clavier et parle. Puis envoie.';$('cq').placeholder='Parle avec le micro du clavier';$('cq').focus()};
+// clavier ouvert : la conversation tient dans la partie visible, la croix et le champ restent à l'écran
+const cadre=()=>{const v=globalThis.visualViewport,c=$('chat'),h=document.documentElement,H=parseFloat(h.style.getPropertyValue('--ecran'))||h.clientHeight,o=!c.hidden&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&c.contains(document.activeElement)&&v.scale==1&&v.height<H*.85;
+ c.classList.toggle('clav',o);Object.assign(c.style,o?{top:v.offsetTop+'px',height:v.height+'px',bottom:'auto'}:{top:'',height:'',bottom:''});if(o)fond()};
+if(globalThis.visualViewport){for(const t of['resize','scroll'])visualViewport.addEventListener(t,cadre);$('chat').addEventListener('focusout',()=>setTimeout(cadre,60))}
 const RATE={page:'Cette page n’a pas le droit d’utiliser le micro. Ouvre NIVO dans Safari ou avec son icône.',refuse:'Le micro a été refusé. Recharge la page, touche le micro et choisis Autoriser.',micro:'L’iPhone bloque le micro. Va dans Réglages › Apps › Safari › Micro.',vocale:'Va dans Réglages › Confidentialité et sécurité › Reconnaissance vocale, et active Safari.',dictee:'Va dans Réglages › Général › Clavier, et active la dictée.',occupe:'Le micro est déjà pris. Ferme l’autre appli qui l’utilise et réessaie.',reseau:'Pas de connexion. Tu peux écrire.',muet:'Le micro ne démarre pas. Réessaie.',silence:'Je n’ai rien entendu. Touche le micro et réessaie.'};
 let echecs=0; // après deux essais ratés, le bouton ouvre le clavier : son micro marche toujours
 const ecoute=aide=>{if($('chat').classList.contains('ecoute'))return Voix.stop();
