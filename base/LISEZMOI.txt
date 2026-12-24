@@ -1,0 +1,6 @@
+Noms, poids, familles et codes-barres : Open Food Facts (https://world.openfoodfacts.org), Open Beauty Facts, Open Products Facts et Open Pet Food Facts, exports telecharges le 24 decembre 2026.
+Bases mises a disposition sous licence Open Database License (ODbL) 1.0 : https://opendatacommons.org/licenses/odbl/1-0/
+Extrait : 4,2 millions de produits, noms raccourcis et remis en forme par outils/produits.py et outils/mots.js. Cet extrait reste sous licence ODbL.
+Texte compresse (gzip, base64). c0.js a c210.js : code-barres -> produit. marques.js : debut de code -> marque.
+table.js, m0.js ... : recherche par le nom, rangee par debut de mot. mots.js : vocabulaire, pour corriger les fautes. courants.js : noms gardes sans connexion.
+connues.js : marques connues, pour lire la marque dans un nom.

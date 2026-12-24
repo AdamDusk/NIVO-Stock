@@ -18,12 +18,12 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `app.js` | écrans, stock, dates |
 | `gestion.js`, `argent.js` | recettes, dépenses, achats, marge, sauvegarde |
 | `cerveau.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
-| `scanner.js`, `produits.js`, `produits/` | codes-barres et noms des produits |
+| `scanner.js`, `produits.js`, `base/` | codes-barres et noms des produits |
 | `installe.js`, `sw.src.js`, `manifest.webmanifest` | installation, hors connexion, mises à jour |
 | `leo.js`, `img/` | la mascotte |
 
 ## Licences des éléments repris
-- `produits/` : Open Food Facts, licence ODbL (voir `produits/LISEZMOI.txt`).
+- `base/` : Open Food Facts et ses bases sœurs, licence ODbL (voir `base/LISEZMOI.txt`). Fabriqué par `outils/produits.py` puis `outils/mots.js`.
 - `lecteur/` : voir `lecteur/LICENCE.txt`.
 
 ## Comptes en ligne
