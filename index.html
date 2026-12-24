@@ -38,6 +38,9 @@ button.p{background:var(--gold);color:#141418}button.x{color:var(--red)}
 
 /* Porte d'entrée : créer un compte ou se connecter */
 #porte{position:fixed;inset:0;z-index:11;background:var(--night);overflow-y:auto;overscroll-behavior:contain}#porte>div{min-height:100%;max-width:440px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:calc(20px + var(--top)) 20px calc(20px + var(--bot))}
+/* Rien de l'appli ne se voit derrière la porte, même quand l'iPhone ajoute ses barres pour ouvrir la page de Google */
+#porte,#hi,#inst{box-shadow:0 0 0 100vmax var(--night)}html:has(#porte:not([hidden])),body:has(#porte:not([hidden])){background:var(--night)}body:has(#porte:not([hidden])) :is(#app,nav,#note),body:has(#hello:empty) nav{visibility:hidden}
+#porte .tarde{display:grid;gap:12px;opacity:0;animation:tarde .3s 1.5s forwards}@keyframes tarde{to{opacity:1}}
 #porte leo-bot{width:190px;height:190px;aspect-ratio:auto;margin:0 auto;flex:none}#porte h2{font-size:2rem;line-height:1.1;letter-spacing:-.022em;text-align:center;overflow-wrap:anywhere}#porte .s{text-align:center}#porte .form{margin:0}#porte .pt{font-size:1rem}#porte .t b{color:var(--gold);font-weight:600}#porte .t{color:var(--soft);font-weight:400}#porte .act{display:grid;gap:12px}
 .portes{display:grid;gap:12px;margin-top:8px}.portes button{display:flex;align-items:center;justify-content:center;gap:12px;background:#2b2b31;min-height:56px}.portes .lg{stroke:none}.ou{display:flex;align-items:center;gap:14px;color:var(--soft)}.ou::before,.ou::after{content:"";flex:1;height:1px;background:#3a3a41}.carte.enl{margin-top:16px;background:#26262b}
 
@@ -212,7 +215,7 @@ kbd{font:inherit;font-size:.875rem;color:#8d8a85;border:1px solid #3c3c43;border
 @media print{@page{margin:10mm}html,body{height:auto;background:#fff!important;color-scheme:light}body{color:#000;overflow:visible!important}body>:not(#print){display:none!important}#print{display:block}#print h1{font-size:20pt}#print h2{font-size:13pt;margin:14pt 0 4pt}#print table{width:100%;border-collapse:collapse;font-size:11pt}#print td,#print th{border:1px solid #999;padding:5pt;text-align:left}#print td:nth-child(n+2),#print th:nth-child(n+2){width:80pt}.etis{display:grid;grid-template-columns:repeat(3,1fr)}.eti{border:1px dashed #888;padding:4mm;min-height:42mm;text-align:center;break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between}.eti strong{font-size:26pt;line-height:1.1}.eti em{font-style:normal;font-weight:700;font-size:18pt}.eti small{font-size:9pt}}
 @media(max-width:350px){nav{padding-inline:8px}#tabs{grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) 62px repeat(2,minmax(0,.8fr))}#sum{padding-right:120px}#sum leo-bot{width:150px}}
 @media(max-height:640px){#leo,#cl{flex-basis:130px;height:130px;width:130px;min-height:0}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}button{transition:opacity .2s!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}#porte .tarde{opacity:1}button{transition:opacity .2s!important;transform:none!important}}
 @media(prefers-reduced-transparency:reduce){#tabs{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style></head><body>
 
