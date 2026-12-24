@@ -1,4 +1,4 @@
-/* NIVO : écrans, règles de dates et actions. Tout reste dans le téléphone (localStorage) : rien n'est envoyé sur internet.
+/* NIVO : écrans, règles de dates et actions. Tout est d'abord écrit sur l'appareil (localStorage), puis gardé en ligne par ligne.js quand on a un compte.
    Toute modification du stock passe par agir(), ajouter() ou corriger() : les règles de dates y sont vérifiées une seule fois. */
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/ ([?!:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -38,7 +38,7 @@ else if(S.v!==2){ // ancienne version : on garde tout, les « jours restants » 
  S.lots=(o.lots||[]).map(l=>({id:uid(),n:l.n,t:l.t,e:j(l.d),q:l.q,p:l.p??null,...(l.r?{r:1}:{}),...(l.id<20?{ex:1}:{})}));
  if(o.sv)S.hist.push({d:S.day,k:'ok',n:'',q:0,v:o.sv});if(o.ls)S.hist.push({d:S.day,k:'jet',n:'',q:0,v:o.ls})}
 S={...fresh(),...S};if(S.form?.o==1)S.form.o=0;
-let plein=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));plein=false}catch{if(!plein&&S.done){plein=true;setTimeout(()=>toast('Attention : ce téléphone n’arrive pas à enregistrer.'))}}};
+let plein=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));plein=false}catch{if(!plein&&S.done){plein=true;setTimeout(()=>toast('Attention : ce téléphone n’arrive pas à enregistrer.'))}}Ligne.bientot()};
 // nouveau jour : les exemples suivent le calendrier pour rester parlants, les vrais produits ne bougent pas
 const jour=()=>{const n=now();if(S.day===n)return;const k=-jours(S.day);if(k>0)for(const l of S.lots)if(l.ex){const d=at(l.e);d.setDate(d.getDate()+k);l.e=iso(d)}S.day=n;reveil();save()};
 // dépenses qui reviennent chaque mois, et vieux mouvements regroupés sans perdre un seul total
@@ -54,21 +54,22 @@ const manque=(n,t,e)=>!n?'Il manque le nom.':!t?'Choisis ce qui est écrit sur l
 
 /* --- Stock : les trois seules portes d'entrée --- */
 const note=(k,n,q,p,ex,o)=>{S.hist.push({d:now(),k,n,q,v:p==null?null:Math.round(q*p*100)/100,...(ex?{ex:1}:{}),...o})};
+const lien=(l,w)=>l.ex?{}:{l:l.id,w}; // le lot touché et ce que ça change à son stock, pour la mise en ligne
 const connu=(n,t,p,f)=>{const c=S.cat[net(n)];f??=c?.f;S.cat[net(n)]={n,t,p:p??c?.p??null,...(f?{f}:{})}};
-const agir=(l,k,q,r)=>{ // ok = vendu/utilisé, jet = jeté, rem = remisé, plein = remise enlevée, ver = vérifié, sup = supprimé
+const agir=(l,k,q,r)=>{const q0=l.q; // ok = vendu/utilisé, jet = jeté, rem = remisé, plein = remise enlevée, ver = vérifié, sup = supprimé
  if(dead(l)&&!['jet','sup'].includes(k))throw Error('DLC dépassée : la seule action possible est « jete ».');
  q=Math.max(1,Math.min(l.q,q));
  if(k=='rem')l.r=1;else if(k=='plein')delete l.r;else if(k=='ver')l.ok=1;
  else{l.q=k=='sup'?0:l.q-q;if(l.q<1){S.lots=S.lots.filter(x=>x!=l);connu(l.n,l.t,l.p);if(k=='ok'&&!S.lots.some(x=>net(x.n)==net(l.n))&&!S.out.includes(l.n)&&S.min[net(l.n)]!==0)S.out.push(l.n)}}
- if(k!='plein'){r=k=='jet'?r||(left(l)<=0?'date':''):'';note(k,l.n,k=='sup'?0:q,l.p,l.ex,r?{r}:null)}};
+ if(k!='plein'){r=k=='jet'?r||(left(l)<=0?'date':''):'';note(k,l.n,k=='sup'?0:q,l.p,l.ex,{...(r?{r}:{}),...lien(l,l.q-q0)})}};
 const ajouter=(n,t,e,q,p,f)=>{n=complet(n);const m=manque(n,t,e)||(t=='DLC'&&jours(e)<0?'Cette date est dépassée : ce produit ne doit pas aller en rayon.':'');if(m)return m;
  p??=S.cat[net(n)]?.p??null;const s=S.lots.find(l=>net(l.n)==net(n)&&l.t==t&&l.e==e&&l.p===p&&!l.r&&!l.ex);
- if(s)s.q+=q;else S.lots.push({id:uid(),n,t,e,q,p});
- connu(n,t,p,f);note('add',n,q,p,0,f?{f}:null);S.out=S.out.filter(x=>net(x)!=net(n));S.buy=S.buy.filter(x=>net(x)!=net(n));return''};
+ const z=s||{id:uid(),n,t,e,q:0,p};z.q+=q;if(!s)S.lots.push(z);
+ connu(n,t,p,f);note('add',n,q,p,0,{...(f?{f}:{}),...lien(z,q)});S.out=S.out.filter(x=>net(x)!=net(n));S.buy=S.buy.filter(x=>net(x)!=net(n));return''};
 const cle=c=>c.length==13&&c[0]=='2'?c.slice(0,7):c;
-const corriger=(l,c)=>{const m=manque(c.n,c.t,c.e);if(m)return m;if(c.e!=l.e||c.t!=l.t)delete l.ok;if(net(c.n)!=net(l.n)&&!S.lots.some(x=>x!=l&&net(x.n)==net(l.n)))for(const o of[S.pv,S.ray,S.min]){const a=net(l.n),b=net(c.n);if(a in o){o[b]??=o[a];delete o[a]}}if(c.n!=l.n)for(const k in S.codes)if(net(S.codes[k])==net(l.n)&&!S.lots.some(x=>x!=l&&net(x.n)==net(l.n)))S.codes[k]=c.n;Object.assign(l,c);connu(c.n,c.t,c.p);note('cor',c.n,c.q,null,l.ex);return''};
+const corriger=(l,c)=>{const m=manque(c.n,c.t,c.e);if(m)return m;if(c.e!=l.e||c.t!=l.t)delete l.ok;if(net(c.n)!=net(l.n)&&!S.lots.some(x=>x!=l&&net(x.n)==net(l.n)))for(const o of[S.pv,S.ray,S.min]){const a=net(l.n),b=net(c.n);if(a in o){o[b]??=o[a];delete o[a]}}if(c.n!=l.n)for(const k in S.codes)if(net(S.codes[k])==net(l.n)&&!S.lots.some(x=>x!=l&&net(x.n)==net(l.n)))S.codes[k]=c.n;const w=c.q-l.q;Object.assign(l,c);connu(c.n,c.t,c.p);note('cor',c.n,c.q,null,l.ex,lien(l,w));return''};
 const veut=n=>{if(!S.buy.some(x=>net(x)==net(n)))S.buy.push(n);S.out=S.out.filter(x=>net(x)!=net(n))};
-const snap=()=>{const K=['lots','hist','out','buy','min','cat','form','codes','rec','dep','rep','fou','ach','cde','inv','cpt','ray','pv'],w=JSON.stringify(K.map(k=>S[k]));return()=>{JSON.parse(w).forEach((v,i)=>S[K[i]]=v);draw()}};
+let gel=0;const snap=()=>{const K=['lots','hist','out','buy','min','cat','form','codes','rec','dep','rep','fou','ach','cde','inv','cpt','ray','pv'],w=JSON.stringify(K.map(k=>S[k])),cu=S.cu;gel=Date.now()+5500;return()=>{gel=0;if(S.cu!==cu)return toast('Trop tard pour annuler : c’est déjà en ligne.');JSON.parse(w).forEach((v,i)=>S[K[i]]=v);draw()}};
 
 /* --- Presque fini : seuil réglable produit par produit --- */
 const seuil=n=>S.min[net(n)]??(ff()?1:2);
@@ -212,8 +213,10 @@ const lu=c=>{const n=S.codes[cle(c)];if(n){remplir(n);S.form.c=c;voir();toast(n+
 const remplit=(F,p)=>{F.n=p.n;if(p.v){F.v=p.v;F.u=p.u}if(p.m&&!F.t){F.t=p.m;F.ts=1}};
 const cherches=new Set(),chercher=async(c,scan)=>{cherches.add(c);let o=0,p=null;
  try{p=await Promise.race([Produits.chercher(c),new Promise((r,non)=>setTimeout(()=>non(Error('lent')),15000))]);if(p)o=2;else{const m=await Produits.marque(c).catch(()=>'');if(m){p={n:m+' '};o=5}}}catch{o=3}
- const F=S.form;if(F?.c!=c||F.o!=1)return;F.o=o;if(p){if(F.n.trim())F.o=0;else remplit(F,p)}
- if(tab!='1')return save();scan?voir():draw();if((!o||o==5)&&scan){const x=$('fn');x.focus({preventScroll:true});x.setSelectionRange(x.value.length,x.value.length)}};
+ const F=S.form;if(F?.c!=c||F.o!=1)return;F.o=o;const av=document.activeElement,tape=av?.id=='fn'?[av.selectionStart,av.selectionEnd]:0,sien=!!F.n.trim();if(p){if(sien)F.o=0;else remplit(F,p)}
+ if(tab!='1')return save();scan&&!tape?voir():draw();
+ // il est en train de taper le nom : le curseur reste où il est, et ce qu'il tape remplace la proposition
+ if(tape){const x=$('fn');x.focus({preventScroll:true});sien?x.setSelectionRange(...tape):x.select()}else if((!o||o==5)&&scan){const x=$('fn');x.focus({preventScroll:true});x.setSelectionRange(x.value.length,x.value.length)}};
 // un code scanné resté sans nom (ancien scan, base pas chargée) : on recherche tout seul en revenant sur l'écran
 const reprendre=()=>{const F=S.form;if(F?.c&&!F.n.trim()&&F.o!=4&&!S.codes[cle(F.c)]&&!cherches.has(F.c)){F.o=1;chercher(F.c)}};
 document.addEventListener('scanner-ferme',()=>{inerte(false);S.scan=0;save()});
@@ -269,13 +272,13 @@ const edition=()=>{const{l,c}=cur;if(cur.sur)return`<h2 id="st" tabindex="-1">Su
  <p class="e" role="alert"></p><button class="p large">Enregistrer</button><div class="bas"><button type="button" class="t x" data-sur>Supprimer</button><button type="button" class="t" data-non>Annuler</button></div></form>`};
 // les derniers mouvements de ce produit
 const mvts=n=>{const L=S.hist.filter(h=>net(h.n)==net(n)).slice(-8).reverse();return L.length?`<details><summary>Ses derniers mouvements</summary><ul class="mvs">${L.map(h=>G.mvLi({...h,n:fd(h.d)})).join('')}</ul></details>`:''};
-const moi=()=>cur.sur?`<h2 id="st" tabindex="-1">Tout effacer ?</h2><p>Ton stock, tes comptes, tes photos et tes échanges avec Léo seront perdus. On ne peut pas revenir en arrière. Pense à faire une sauvegarde avant.</p><div class="act"><button data-non>Garder</button><button class="x" data-vider>Oui, tout effacer</button></div>`
+const moi=()=>cur.sur?`<h2 id="st" tabindex="-1">Tout effacer ?</h2><p>Ton stock, tes comptes, tes photos et tes échanges avec Léo seront perdus${S.com?', ici, en ligne et sur tous tes appareils':''}. On ne peut pas revenir en arrière. Pense à faire une sauvegarde avant.</p><div class="act"><button data-non>Garder</button><button class="x" data-vider>Oui, tout effacer</button></div>`
  :`<h2 id="st" tabindex="-1">Mon commerce</h2><form class="form" id="mo"><label for="mn">Ton prénom</label><input id="mn" maxlength="40" autocomplete="given-name" value="${esc(S.a.nom||'')}"><label for="ms">Ton commerce</label><input id="ms" maxlength="40" autocomplete="organization" value="${esc(S.a.shop||'')}"><div class="duo men" role="group" aria-label="Type de commerce">${Object.entries(TYPE).map(([k,t])=>`<button type="button" data-ty="${k}" aria-pressed="${(S.a.type||'epi')==k}">${t}</button>`).join('')}</div><button class="p large">Enregistrer</button></form>
  ${S.mem.length?`<h3>Ce que Léo a retenu</h3><ul class="mem">${S.mem.map((m,i)=>`<li><span>${esc(m)}</span><button class="mini" data-oubli="${i}">Oublier</button></li>`).join('')}</ul>`:''}<button class="large" data-va="sauve">Sauvegarder ou reprendre mes données</button><div class="bas"><button class="t" data-revoir>Revoir la rencontre avec Léo</button><button class="t x" data-sur>Tout effacer</button></div><p class="s">Noms des produits scannés : <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, base libre (licence ODbL).</p>`;
 const menuL=()=>{const s=S.sauve?'Dernière copie : '+fd(S.sauve):'Jamais faite',L=[['Tous les jours',[['traiter','M4 6h16v14H4zM4 11h16M8 3v4M16 3v4','Traiter les dates du jour',pl(todo().length,'produit')],['scan',I.code,'Scanner un produit',''],['vente',I.euro,ff()?'Noter une utilisation':'Noter une vente',''],['perte',I.poub,'Noter une perte',''],['leo','M4 5h16v11H9l-5 4z','Demander à Léo','']]],
  ['Argent',[['recette',I.euro,'Noter la recette du jour',''],['depense',I.carte,'Ajouter une dépense',''],['achat',I.camion,'Noter un achat',''],['argent','M5 20v-7M12 20V5M19 20v-11','Où en est mon argent','Marge, dépenses, trésorerie'],['fourn',I.camion,'Fournisseurs et prix','']]],
  ['Stock',[['rachat','M4 5h2l2 11h10l2-8H7M9 20h.01M17 20h.01','Ma liste à racheter',pl(S.buy.length,'produit')],['commandes',B.PI.cmd,'Commandes fournisseurs',''],['basse','M5 4v10M12 9v5M19 12v2M3 19h18','Ce qui est presque fini',pl(bas().length,'produit')],['inventaire',I.liste,'Faire l’inventaire',''],['mouv','M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4','Tous les mouvements',''],['mois',I.poub,'Vendus et jetés du mois','']]],
- ['Réglages',[...(Compte.actif?[['compte','M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20c1-4 4-5 8-5s7 1 8 5','Mon compte',Compte.mail()||'Pour tous tes appareils']]:[]),['sauve',I.disque,'Sauvegarder mes données',s],['tva',I.euro,'TVA','Pour une marge plus juste'],['moi',I.shop,'Mon commerce','Nom, type, mémoire de Léo'],...(Installe.dedans()?[]:[['installer',I.disque,'Installer l’appli','Une icône sur ton appareil']])]]];
+ ['Réglages',[...(Compte.actif?[['compte','M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20c1-4 4-5 8-5s7 1 8 5','Mon compte',Compte.mail()?({ok:'Tout est gardé en ligne',hors:'Pas de connexion',choix:'Un choix à faire'}[Ligne.etat()]||esc(Compte.mail())):'Pour tous tes appareils']]:[]),['sauve',I.disque,'Sauvegarder mes données',s],['tva',I.euro,'TVA','Pour une marge plus juste'],['moi',I.shop,'Mon commerce','Nom, type, mémoire de Léo'],...(Installe.dedans()?[]:[['installer',I.disque,'Installer l’appli','Une icône sur ton appareil']])]]];
  return L},
 menu=()=>{return`<h2 id="st" tabindex="-1">Menu</h2>${menuL().map(([t,M])=>`<h3>${t}</h3><ul class="menu">${M.map(x=>`<li><button data-va="${x[0]}">${ic(x[1])}<span><strong>${x[2]}</strong>${x[3]?`<span class="s">${x[3]}</span>`:''}</span></button></li>`).join('')}</ul>`).join('')}`};
 const petit=()=>{const n=cur.bas||cur.achat;return`<h2 id="st" tabindex="-1">${esc(n)}</h2><p>${cur.bas?'Bientôt plus en rayon.':'Sur ta liste à racheter.'}</p><div class="act">${cur.bas?`<button class="p" data-b="veut">Noter à racheter</button><button data-b="add">J’en ai reçu</button><button data-b="chut">Ne plus me prévenir</button>`:`<button class="p" data-b="add">Acheté, l’ajouter au stock</button><button class="one" data-b="retire">Enlever de la liste</button>`}</div>`};
@@ -305,7 +308,7 @@ sh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur||
  if(d.p){const v=pousse(b);cur.c[b.parentNode.dataset.pas=='em'?'min':'q']=v;return}
  if(d.oubli){S.mem.splice(+d.oubli,1);save();fill();return}
  if('revoir'in d){close();S.step=0;S.done=0;save();rencontre();return}
- if('vider'in d){close();S=fresh();tab='0';sub='';Photos.nettoyer(new Set()).catch(()=>{});$('cg').innerHTML='';save();draw();rencontre();return}
+ if('vider'in d){close();S={...fresh(),...(S.com?{rem:1}:{})};tab='0';sub='';Photos.nettoyer(new Set()).catch(()=>{});$('cg').innerHTML='';save();draw();rencontre();return}
  if(d.b){const n=cur.bas||cur.achat,u=snap();close();if(d.b=='add')remplir(n);else{if(d.b=='veut')veut(n);if(d.b=='retire')S.buy=S.buy.filter(x=>x!=n);if(d.b=='chut'){S.min[net(n)]=0;S.out=S.out.filter(x=>x!=n)}draw();toast(d.b=='veut'?n+' : noté à racheter':d.b=='retire'?'Enlevé de la liste':'D’accord, je ne préviens plus',u)}return}
  const k=d.k;if(!k)return;const{l,q}=cur,u=snap(),pick=choix;try{agir(l,k,q,cur.r)}catch{close();draw();return}save();
  const gone=!S.lots.includes(l)||k=='ver',msg=k=='rem'?'Remisé à −30 %':k=='plein'?'Remise enlevée':k=='ver'?'Vérifié, tu le gardes':k=='sup'?'Supprimé du stock':k=='jet'?pl(q,'jeté'):l.p?eur(q*l.p)+' sauvés':'C’est noté',back=()=>{u();if(cur)close()};
@@ -393,11 +396,25 @@ const B=Bureau({S:()=>S,$,esc,eur,pl,ic,I,fd,at,now,jours,isDate,net,uid,toast,s
  oublie(n){S.buy=S.buy.filter(x=>net(x)!=net(n));S.out=S.out.filter(x=>net(x)!=net(n))},demander(t){parler();ask(t)}});
 B.large.addEventListener('change',()=>{if(cur){sh.hidden=dim.hidden=true;cur=null;y=0;lock(false)}if(S.done)draw()});
 $('cote2').onclick=e=>{const b=e.target.closest('button');if(b)DO[b.dataset.do]()};$('chercher').onclick=()=>B.chercher();$('rapide').onclick=e=>{const b=e.target.closest('button');if(b)DO[b.dataset.do]()};
-Compte.lie({montre,close,toast,esc,sh,cur:()=>cur,a:()=>S.a,nomme(n){if(!S.a.shop){S.a.shop=n;save();draw()}}});
-const G=Gestion({S:()=>S,$,esc,eur,pl,ic,I,fd,at,now,jours,isDate,net,uid,toast,snap,save,draw:()=>draw(),va,montre,fill,close,presse,vide,ff,note,bas,envoyer,copier,card,fini,fond,fresh,sh,cur:()=>cur,remplacer:o=>{B.oubli();S={...fresh(),...o};reveil();save()},courbe:()=>B.courbe()});
+// une copie de cet appareil, mise de côté avant de le remplacer par ce qui est en ligne
+// c'est le commerce noté dans la copie qui dit à qui elle est : jamais montrée à un autre compte
+const cote=()=>{try{const o=JSON.parse(localStorage.getItem(KEY+'-avant'));return o&&(!o.com||o.com==S.com)?o:null}catch{return null}};
+const deCote=()=>{try{localStorage.setItem(KEY+'-avant',JSON.stringify(S))}catch{}};
+Compte.lie({montre,close,toast,esc,sh,inerte,cur:()=>cur,a:()=>S.a,pret:()=>!!S.done,connu:()=>!!(S.done||S.deja),vraies:()=>!!S.done&&Ligne.vraies(S),detache(){Ligne.detache(S);save()},reprise:()=>debut(),
+ oublie(){localStorage.removeItem(KEY+'-avant');S={...fresh(),deja:1};B.oubli();$('cg').innerHTML='';tab='0';sub='';Photos.nettoyer(new Set()).catch(()=>{});save();draw()},
+ async arrive(c){if(c&&S.com&&S.com!=c.id){deCote();S=fresh();B.oubli()}if(c&&!S.done){S.a={nom:c.p||'',shop:c.n,type:c.t,need:'tout'};S.step=4;S.done=1;save();await Ligne.va();draw()}else if(S.done)Ligne.va()}});
+const G=Gestion({S:()=>S,cote:()=>cote(),$,esc,eur,pl,ic,I,fd,at,now,jours,isDate,net,uid,toast,snap,save,draw:()=>draw(),va,montre,fill,close,presse,vide,ff,note,bas,envoyer,copier,card,fini,fond,fresh,sh,cur:()=>cur,remplacer:(o,neuf)=>{const r=neuf&&S.com?{rem:1}:{};B.oubli();S={...fresh(),...o,...r};reveil();save()},courbe:()=>B.courbe()});
 reveil();draw();
+Ligne.lance({S:()=>S,now,uid,relache(){hush();gel=0},
+ calme:tout=>!undo&&!cur?.u&&Date.now()>gel&&(!tout||(!cur||!!cur.k)&&$('chat').hidden&&$('hi').hidden),
+ garde(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{save()}},
+ redessine(){B.oubli();reveil();if(!$('app').contains(document.activeElement)||!document.activeElement.matches('input,textarea'))draw();else save()},copie:deCote,
+ repart(){S={...fresh(),a:S.a,step:4,done:1,mem:S.mem,h:S.h,per:S.per,note:S.note,sauve:S.sauve,nid:S.nid,ids:S.ids};B.oubli()},
+ etat(){if(cur?.k=='dedans')fill();const k=Ligne.etat();if(k=='choix'&&!cur&&$('hi').hidden&&$('chat').hidden)Compte.ouvrir();if(k=='dehors')toast('Ta connexion a expiré',()=>Compte.porte({login:1},()=>Ligne.va()),0,'Me connecter')}});
+// le même NIVO ouvert dans deux fenêtres : chacune reprend ce que l'autre vient d'écrire
+addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue)return;try{S={...fresh(),...JSON.parse(e.newValue)}}catch{return}B.oubli();if(cur?.l)close();if(S.done&&!cur&&!document.activeElement?.matches('input,textarea')){jour();$('list').innerHTML=V[tab]();if(tab=='2')B.barre()}});
 const debut=()=>{if(S.done){plan();const k=new URLSearchParams(location.search).get('va');if(k){history.replaceState(null,'','./');if(['scan','depense','recette'].includes(k))DO[k]()}}else rencontre()};
-if(Installe.utile()&&Installe.premiere()&&!S.done){inerte(true);Installe.ouvrir(debut)}else debut();
+const entree=()=>Compte.debut(debut);if(Installe.utile()&&Installe.premiere()&&!S.done&&!/[?&#](code|error)=/.test(location.href)){inerte(true);Installe.ouvrir(entree)}else entree();
 Installe.suivre(maj=>toast('Nouvelle version de NIVO',maj,0,'Mettre à jour'));
 setTimeout(()=>Photos.nettoyer(new Set(G.photos())).catch(()=>{}),3000);
 // l'autorisation du micro recharge la page : on rouvre la conversation

@@ -55,7 +55,7 @@ const produits=S=>{const G={};for(const l of S.lots)if(!l.ex)(G[net(l.n)]??={n:l
 const inventaires=S=>{const[x,y]=S.inv.slice(-2);if(!y||x.d>=y.d||x.sans||y.sans)return null;const a=plus(x.d,1),t=total(S,a,y.d);if(!t.rec)return null;const cout=c2(x.v+t.ach-y.v),m=c2(t.rec-cout);return cout<0?null:{a,b:y.d,cout,rec:t.rec,marge:m,taux:Math.round(m/t.rec*100),jours:t.jours,sur:t.sur}};
 
 /* vieux mouvements (plus de 13 mois) regroupés par mois : aucun total perdu, on gagne de la place */
-const tasser=(S,auj,max=12000)=>{if(S.hist.length<=max)return false;const lim=plus(auj,-400).slice(0,8)+'01',G=new Map(),N=[];for(const h of S.hist){if(h.d>=lim||h.k=='inv'){N.push(h);continue}const k=[h.d.slice(0,7),h.k,h.n,h.ex||'',h.f||'',h.r||'',h.v==null].join('|'),g=G.get(k);if(g){g.q+=h.q;if(h.v!=null)g.v=c2(g.v+h.v)}else G.set(k,{...h,d:h.d.slice(0,8)+'01'})}
+const tasser=(S,auj,max=12000)=>{if(S.hist.length<=max)return false;const lim=plus(auj,-400).slice(0,8)+'01',G=new Map(),N=[];for(const h of S.hist){if(h.d>=lim||h.k=='inv'){N.push(h);continue}const k=[h.d.slice(0,7),h.k,h.n,h.ex||'',h.f||'',h.r||'',h.v==null,h.s||''].join('|'),g=G.get(k);if(g){g.q+=h.q;if(h.v!=null)g.v=c2(g.v+h.v)}else G.set(k,{...h,d:h.d.slice(0,8)+'01'})}
  S.hist=[...G.values(),...N].sort((a,b)=>a.d.localeCompare(b.d));return true};
 
 /* rayon proposé d'après le nom ; le commerçant peut le changer */

@@ -1,7 +1,7 @@
 // argent, dépenses, achats, inventaire, marges, sauvegarde, réponses de Léo, grands écrans
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',webp:'image/webp'};
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m)};
-(async()=>{const srv=http.createServer((q,r)=>{const f=R+(q.url=='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.setHeader('content-type',T[f.split('.').pop()]||'');r.end(fs.readFileSync(f))}).listen(0);const U='http://localhost:'+srv.address().port+'/';
+(async()=>{const srv=http.createServer((q,r)=>{const f=R+(q.url=='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.setHeader('content-type',T[f.split('.').pop()]||'');r.end(/serveur\.js$/.test(f)?"const SERVEUR={url:'',cle:''}":fs.readFileSync(f))}).listen(0);const U='http://localhost:'+srv.address().port+'/';
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const J=k=>{const d=new Date();d.setDate(d.getDate()+k);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const M=(k,j)=>{const d=new Date();d.setMonth(d.getMonth()+k,j);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(j).padStart(2,'0')};

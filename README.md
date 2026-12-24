@@ -2,7 +2,7 @@
 
 Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis le navigateur du téléphone, sans App Store, et marche sans internet.
 
-- **Données** : elles restent dans le téléphone. Rien n'est envoyé, il n'y a ni compte ni serveur. Ce dépôt ne contient que le code.
+- **Données** : écrites d'abord sur l'appareil, puis gardées en ligne dans le compte du commerçant (Supabase, Paris). L'appli marche sans réseau et envoie tout au retour. Ce dépôt ne contient que le code.
 - **Chiffres** : ce sont des estimations faites avec ce que le commerçant note. Ce n'est pas une comptabilité.
 
 ## Mettre une nouvelle version en ligne
@@ -30,4 +30,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 
 - `serveur.js` : adresse de la base et clé publiable (pas un secret). Vide : NIVO marche seul sur l'appareil.
 - `serveur/01-base.sql` : tables et règles d'accès, à coller dans l'éditeur SQL de Supabase, une seule fois.
+- `serveur/02-en-ligne.sql` : la suite, à coller une fois après la première (lecture des nouveautés, envoi des mouvements, photos privées). Sans elle, NIVO garde tout sur l'appareil et le dit.
+- `compte.js` : porte d'entrée et compte (code par e-mail, Google, Apple, Facebook ; un bouton n'apparaît que si le service est activé dans Supabase). `ligne.js` : envoi et réception. Les ventes partent comme des mouvements, jamais comme un stock final : deux ventes au même moment comptent toutes les deux.
+- `outils/ligne.js` : trois appareils au hasard, avec coupures, sans base ni navigateur.
 - `serveur/essais.js` (accès entre commerces, employés, DLC) et `outils/compte.js` (écran) : seulement sur un Supabase d'essai local, lancé avec `supabase start`.

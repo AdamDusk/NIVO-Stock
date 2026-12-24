@@ -7,7 +7,7 @@ const texte=b=>new Promise((oui,non)=>{const r=new FileReader();r.onload=()=>oui
 const image=o=>o?new Blob([o],{type:'image/jpeg'}):null;
 return{reduire,
  // rangées en octets : Safari refuse parfois les Blob (navigation privée)
- garder:async(id,b)=>{const o=await b.arrayBuffer();return acte('readwrite',s=>s.put(o,id))},lire:async id=>image(await acte('readonly',s=>s.get(id))),
+ garder:async(id,b)=>{const o=await b.arrayBuffer();return acte('readwrite',s=>s.put(o,id))},oter:id=>acte('readwrite',s=>s.delete(id)),lire:async id=>image(await acte('readonly',s=>s.get(id))),
  // au démarrage : on enlève les photos dont la dépense ou l'achat n'existe plus
  nettoyer:async ids=>{const K=await acte('readonly',s=>s.getAllKeys());const X=K.filter(k=>!ids.has(k));if(X.length)await acte('readwrite',s=>{for(const k of X)s.delete(k)})},
  tout:async ids=>{const o={};for(const id of ids){const b=image(await acte('readonly',s=>s.get(id)));if(b)o[id]=await texte(b)}return o},
