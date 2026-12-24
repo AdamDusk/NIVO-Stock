@@ -1,6 +1,10 @@
 // à lancer avant chaque mise en ligne : node outils/version.js → fabrique sw.js avec la liste des fichiers et un numéro de version
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
 const F=['index.html','manifest.webmanifest',...fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/^sw/.test(f)),...['img','icones','lecteur'].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f!='LICENCE.txt'&&f!='secours.js').map(f=>d+'/'+f)),'produits/marques.js','produits/noms.js'].sort();
+// l'appli n'a le droit de parler qu'à elle-même et à la base écrite dans serveur.js
+const url=/url:'([^']*)'/.exec(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))[1],I=path.join(R,'index.html'),page=fs.readFileSync(I,'utf8'),juste=page.replace(/connect-src [^;]*;/,"connect-src 'self' blob:"+(url?' '+new URL(url).origin:'')+';');
+if(/sb_secret_|service_role'|eyJ[\w-]{20}/.test(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))){console.log('RATÉ : clé interdite dans serveur.js');process.exit(1)}
+if(juste!=page){if(process.argv[2]=='verifie'){console.log('RATÉ : relance node outils/version.js');process.exit(1)}fs.writeFileSync(I,juste)}
 const h=require('crypto').createHash('sha256');for(const f of F)h.update(f).update(fs.readFileSync(path.join(R,f)));const s=fs.readFileSync(path.join(R,'sw.src.js'),'utf8');h.update(s);
 const v=h.digest('hex').slice(0,10),L=['./',...F.filter(f=>f!='index.html')];
 const out=s.replace('@@VERSION@@',v).replace('@@FICHIERS@@',JSON.stringify(L)),a=path.join(R,'sw.js');

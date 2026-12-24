@@ -25,3 +25,9 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 ## Licences des éléments repris
 - `produits/` : Open Food Facts, licence ODbL (voir `produits/LISEZMOI.txt`).
 - `lecteur/` : voir `lecteur/LICENCE.txt`.
+
+## Comptes en ligne
+
+- `serveur.js` : adresse de la base et clé publiable (pas un secret). Vide : NIVO marche seul sur l'appareil.
+- `serveur/01-base.sql` : tables et règles d'accès, à coller dans l'éditeur SQL de Supabase, une seule fois.
+- `serveur/essais.js` (accès entre commerces, employés, DLC) et `outils/compte.js` (écran) : seulement sur un Supabase d'essai local, lancé avec `supabase start`.
