@@ -9,7 +9,7 @@
 <style>
 /* page simple, sans programme : elle s'ouvre partout, même sans NIVO. À relire à chaque fois qu'une donnée nouvelle est gardée. */
 :root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:#000;color:#f6f4f0;font:1.0625rem/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+a[href^=mailto]{overflow-wrap:anywhere}body{margin:0;background:#000;color:#f6f4f0;font:1.0625rem/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 main{max-width:660px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(48px + env(safe-area-inset-bottom,0px))}
 a{color:#e8b565}.ret{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;margin-bottom:18px;border-radius:16px;background:#2c2c31;color:#f6f4f0;font-weight:600;text-decoration:none}
 h1{font-size:2rem;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}h2{font-size:1.25rem;line-height:1.25;margin:32px 0 10px}
@@ -24,7 +24,7 @@ p{margin:0 0 10px}.s{color:#b4b0aa}ul{list-style:none;margin:0;padding:0;backgro
 
 <h2>Ce que NIVO garde</h2>
 <ul>
-<li><b>Ton compte</b>Ton adresse e-mail. Si tu passes par Google : aussi ton nom et ta photo de profil, que Google transmet. NIVO ne voit jamais ton mot de passe.</li>
+<li><b>Ton compte</b>Ton adresse e-mail. Si tu passes par Google : aussi ton nom et ta photo de profil, que Google transmet. NIVO ne voit jamais ton mot de passe.</li>
 <li><b>Ton commerce</b>Ton prénom, le nom et le type de ton commerce.</li>
 <li><b>Ce que tu notes</b>Produits, dates, quantités, prix, recettes, dépenses, commandes, et les photos de tes tickets.</li>
 <li><b>Tes fournisseurs</b>Le nom, le téléphone et le jour de passage que tu écris.</li>
@@ -32,12 +32,12 @@ p{margin:0 0 10px}.s{color:#b4b0aa}ul{list-style:none;margin:0;padding:0;backgro
 </ul>
 
 <h2>À quoi ça sert</h2>
-<p>À faire marcher l’appli : te prévenir avant les dates, compter ton stock, retrouver ton commerce sur tous tes appareils. À rien d’autre.</p>
+<p>À faire marcher l’appli : te prévenir avant les dates, compter ton stock, retrouver ton commerce sur tous tes appareils. À rien d’autre.</p>
 
 <h2>Où c’est gardé</h2>
 <ul>
 <li><b>Sur ton appareil</b>Pour marcher sans internet. NIVO n’utilise pas de cookies publicitaires.</li>
-<li><b>En ligne, si tu as un compte</b>Dans une base de données à Paris, chez l’hébergeur Supabase. Les échanges sont chiffrés. Chaque commerce est séparé : aucun ne peut lire les données d’un autre.</li>
+<li><b>En ligne, si tu as un compte</b>Dans une base de données à Paris, chez l’hébergeur Supabase. Les échanges sont chiffrés. Chaque commerce est séparé : aucun ne peut lire les données d’un autre.</li>
 </ul>
 
 <h2>Qui d’autre intervient</h2>
@@ -45,12 +45,12 @@ p{margin:0 0 10px}.s{color:#b4b0aa}ul{list-style:none;margin:0;padding:0;backgro
 <li><b>Supabase</b>Garde la base et les comptes. Voit ton adresse internet (IP) quand l’appli se connecte.</li>
 <li><b>Brevo</b>Envoie l’e-mail avec ton code. Voit donc ton adresse e-mail.</li>
 <li><b>GitHub</b>Héberge les pages de l’appli, sans tes données. Voit ton adresse internet (IP) quand tu l’ouvres.</li>
-<li><b>Google</b>Seulement si tu choisis « Continuer avec Google ».</li>
+<li><b>Google</b>Seulement si tu choisis « Continuer avec Google ».</li>
 </ul>
 <p class="s" style="margin-top:10px">Certaines de ces sociétés, comme GitHub, Google ou Supabase, sont américaines.</p>
 
 <h2>L’appareil photo et le micro</h2>
-<p>Les codes-barres sont lus dans ton téléphone : aucune image n’est envoyée. Quand tu parles à Léo, c’est ton téléphone ou ton navigateur qui transforme ta voix en texte, et il peut passer par Apple ou Google. NIVO n’enregistre pas ta voix.</p>
+<p>Les codes-barres sont lus dans ton téléphone : aucune image n’est envoyée. Quand tu parles à Léo, c’est ton téléphone ou ton navigateur qui transforme ta voix en texte, et il peut passer par Apple ou Google. NIVO n’enregistre pas ta voix.</p>
 
 <h2>Combien de temps</h2>
 <p>Tant que tu gardes ton compte. Quand tu l’effaces, ton commerce, tes chiffres et tes photos en ligne sont supprimés. Les journaux techniques et copies de secours des hébergeurs peuvent rester un peu plus longtemps chez eux.</p>
@@ -58,11 +58,12 @@ p{margin:0 0 10px}.s{color:#b4b0aa}ul{list-style:none;margin:0;padding:0;backgro
 
 <h2>Ce que tu peux faire toi-même</h2>
 <ul>
-<li><b>Voir et récupérer tes données</b>Menu, puis « Sauvegarder mes données ».</li>
-<li><b>Corriger</b>Chaque produit, chaque montant et « Mon commerce » se modifient dans l’appli.</li>
-<li><b>Tout effacer</b>Menu, « Mon compte », puis « Effacer mon compte ».</li>
+<li><b>Voir et récupérer tes données</b>Menu, puis « Sauvegarder mes données ».</li>
+<li><b>Corriger</b>Chaque produit, chaque montant et « Mon commerce » se modifient dans l’appli.</li>
+<li><b>Tout effacer</b>Menu, « Mon compte », puis « Effacer mon compte ».</li>
 </ul>
 
-<h2>Une question ?</h2>
-<p>NIVO est en phase d’essai. Pour toute demande sur tes données, adresse-toi à la personne qui t’a donné accès à NIVO. Tu peux aussi saisir la CNIL, sur <a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>.</p>
+<h2>Une question ?</h2>
+<p>Pour toute question ou demande sur tes données, écris à NIVO : <a href="mailto:nivocorporation@gmail.com">nivocorporation@gmail.com</a>. NIVO est en phase d’essai.</p>
+<p>Tu peux aussi saisir la CNIL, sur <a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>.</p>
 </main></body></html>
