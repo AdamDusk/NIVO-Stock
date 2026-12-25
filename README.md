@@ -10,7 +10,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. GitHub Pages met le site à jour.
 
 ## Vérifier
-`node outils/calculs.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 ## Fichiers
 | Fichier | Rôle |
@@ -18,6 +18,9 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `app.js` | écrans, stock, dates |
 | `gestion.js`, `argent.js` | recettes, dépenses, achats, marge, sauvegarde |
 | `cerveau.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
+| `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |
+| `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
+| `aide.js`, `donnees.html` | « Un souci ? », et la page sur les données personnelles (à relire dès qu'une donnée nouvelle est gardée) |
 | `scanner.js`, `produits.js`, `base/` | codes-barres et noms des produits |
 | `installe.js`, `sw.src.js`, `manifest.webmanifest` | installation, hors connexion, mises à jour |
 | `leo.js`, `img/` | la mascotte |

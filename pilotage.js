@@ -9,7 +9,7 @@ const mort=(l,j)=>l.t=='DLC'&&l.e<j,vrais=S=>S.lots.filter(l=>!l.ex);
 const semaine=(S,j,n=7)=>{const J=Array.from({length:n},(_,i)=>({d:plus(j,i),q:0,v:0,sans:0,L:[]}));for(const l of S.lots){if(l.ok)continue;const x=J[ecart(j,l.e)];if(!x)continue;x.q+=l.q;x.L.push(l.id);if(l.p==null)x.sans++;else x.v+=l.q*l.p}for(const x of J)x.v=som([x],y=>y.v);return J};
 
 /* fiche de chaque produit du stock : lots, valeur, rythme, combien de temps ça tient, et ce qui ne partira pas à temps */
-const produits=(S,j)=>{const G={},V={},D={},E={},deb=plus(j,-27),R=A.rythmes(S,j);
+const produits=(S,j)=>A.fois('produits'+j,()=>fiches(S,j)),fiches=(S,j)=>{const G={},V={},D={},E={},deb=plus(j,-27),R=A.rythmes(S,j);
  for(const l of S.lots)(G[net(l.n)]??={k:net(l.n),n:l.n,q:0,v:0,sans:0,lots:[]}).lots.push(l);
  for(const h of S.hist){if(h.ex||!h.n)continue;const k=net(h.n);if(h.k=='ok'){if(h.d>=deb&&h.d<=j)V[k]=(V[k]||0)+h.q;if(!(D[k]>h.d))D[k]=h.d}if(h.k=='add'&&!(E[k]<h.d))E[k]=h.d}
  for(const k in G){const g=G[k];g.lots.sort((a,b)=>a.e.localeCompare(b.e));for(const l of g.lots){g.q+=l.q;if(l.p==null)g.sans++;else g.v+=l.q*l.p}g.v=som([g],x=>x.v);
@@ -36,5 +36,5 @@ const conseils=(S,j)=>{const P=Object.values(produits(S,j)),C=[];
  for(const g of P.filter(g=>g.trop>0).sort((a,b)=>a.tropLot.e.localeCompare(b.tropLot.e)))C.push({t:'trop',g});
  for(const g of P.filter(g=>g.b&&!(g.trop>0)&&g.tient<=3&&g.q>0&&!S.cde.some(c=>!c.rec&&c.L.some(l=>net(l.n)==g.k))).sort((a,b)=>a.tient-b.tient))C.push({t:'rupture',g});
  const D=P.filter(g=>g.dort);if(D.length)C.push({t:'dort',L:D,v:som(D,g=>g.v)});return C};
-return{semaine,produits,vedettes,recettes,aCommander,conseils,mort}})();
+return{unefois:A.unefois,semaine,produits,vedettes,recettes,aCommander,conseils,mort}})();
 if(typeof module!='undefined')module.exports=Pilotage;

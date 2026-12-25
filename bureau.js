@@ -85,8 +85,9 @@ cmd:x=>{const c=S().cde.find(y=>y.id==x.id);return h2(esc(c.f?e.nomF(c.f):'Comma
 rcp:x=>h2('Réceptionner','Mets la date de chaque produit. Pas reçu ? Mets 0.')+`<form class="form rcp">${x.L.map((l,i)=>`<fieldset data-i="${i}" class="${l.q?'':'zero'}"><legend>${esc(l.n)}</legend><div class="pas"><button type="button" data-rq="-1" aria-label="Un de moins">${ic(I.moins)}</button><input data-rc="q" inputmode="numeric" maxlength="4" aria-label="Quantité reçue" value="${l.q}"><button type="button" data-rq="1" aria-label="Un de plus">${ic(I.plus)}</button></div><div class="duo men"><button type="button" data-rt="DLC" aria-pressed="${l.t=='DLC'}">À consommer jusqu’au</button><button type="button" data-rt="DDM" aria-pressed="${l.t=='DDM'}">De préférence avant</button></div><input type="date" data-rc="e" aria-label="Date de ${esc(l.n)}" value="${l.e}"></fieldset>`).join('')}
  ${S().role?'':`<label for="bm">Total de la facture <span class="s">(facultatif)</span></label><input id="bm" data-rm inputmode="decimal" maxlength="12" placeholder="Ex. : 240,50 €" value="${esc(x.m)}"><button type="button" class="coche" role="checkbox" aria-checked="${x.pay}" data-bz="pay"><span>Déjà payée</span><i></i></button>`}<p class="e" role="alert"></p><button class="p large">Mettre en stock</button><div class="bas"><button type="button" class="t" data-bz="non">Plus tard</button></div></form>`};
 const recevoir=id=>{const c=S().cde.find(y=>y.id==id);e.montre({b:'rcp',x:{id,m:'',pay:false,L:c.L.map(l=>({n:l.n,q:l.q,t:S().cat[net(l.n)]?.t||'',e:''}))}})};
+const X={serie:e.serie,aide:e.aide};
 const faux=t=>{const p=e.sh.querySelector('.e');p.textContent=t;p.scrollIntoView({block:'nearest'})};
-const valider=()=>{const{b,x}=e.cur(),s=S();
+const valider=()=>{const{b,x}=e.cur(),s=S();if(X[b])return X[b]().valider?.();
  if(b=='cfo'){const n=$('bn2').value.trim();if(!n)return faux('Écris son nom, ou choisis dans la liste.');return choisirF(x.n,e.gestion().fournisseur(null,n))}
  if(b=='rcp'){const c=s.cde.find(y=>y.id==x.id),R=x.L.filter(l=>l.q>0),u=e.snap();for(const l of R){if(!l.t)return faux(l.n+' : choisis ce qui est écrit sur l’emballage.');if(!isDate(l.e))return faux(l.n+' : il manque la date.');if(l.t=='DLC'&&jours(l.e)<0)return faux(l.n+' : cette date est dépassée. Ne le mets pas en rayon.')}
   let m=null;if(x.m.trim()){m=A.montant(x.m);if(m==null)return faux('Le total n’est pas clair. Écris par exemple 240,50.')}
@@ -94,7 +95,7 @@ const valider=()=>{const{b,x}=e.cur(),s=S();
   document.activeElement?.blur();e.close();e.draw();toast(R.length?pl(R.reduce((n,l)=>n+l.q,0),'unité')+' en stock'+(m?', facture notée':''):'Rien reçu : commande effacée',u)}};
 const choisirF=(n,f)=>{const s=S(),k=net(n),l=s.lots.find(y=>net(y.n)==k),c=s.cat[k]??={n,t:l?.t||'DDM',p:l?.p??null};c.f=f;e.close();e.draw();toast(n+' : '+e.nomF(f))};
 /* clic dans un de nos panneaux */
-const clic=b=>{const d=b.dataset,{x}=e.cur(),s=S();
+const clic=b=>{const d=b.dataset,{x}=e.cur(),s=S();if(X[e.cur().b])return X[e.cur().b]().clic(b);
  if(d.va)return e.aller(d.va);if(d.pq){x.r=x.r==d.pq?'':d.pq;b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.pq==x.r));return}
  if(d.fc)return choisirF(x.n,+d.fc);
  const fs=b.closest('fieldset'),l=fs&&x.L[+fs.dataset.i];if(d.rq){const i=fs.querySelector('[data-rc=q]');i.value=l.q=Math.max(0,Math.min(9999,l.q+ +d.rq));fs.classList.toggle('zero',!l.q);return}if(d.rt){l.t=d.rt;b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y==b));return}
@@ -103,7 +104,7 @@ const clic=b=>{const d=b.dataset,{x}=e.cur(),s=S();
  const c=s.cde.find(y=>y.id==x?.id);if(z=='recevoir')recevoir(c.id);if(z=='renvoi')e.envoyer(texte(c.f,c.L));
  if(z=='annule'){const u=e.snap();s.cde=s.cde.filter(y=>y!=c);e.close();e.draw();toast(c.rec?'Effacée':'Commande annulée',u)}
  if(z=='refaire'){const u=e.snap();for(const l of c.L){e.veut(l.n);qc[net(l.n)]=l.q;ote.delete(net(l.n))}e.close();e.draw();scrollTo(0,0);toast('Ajouté à ta prochaine commande',u)}};
-const saisie=t=>{const x=e.cur().x,fs=t.closest('fieldset');if(fs&&t.dataset.rc){const l=x.L[+fs.dataset.i];if(t.dataset.rc=='q'){l.q=Math.max(0,parseInt(t.value)||0);fs.classList.toggle('zero',!l.q)}else l.e=t.value}if('rm'in t.dataset)x.m=t.value};
+const saisie=t=>{if(X[e.cur().b])return X[e.cur().b]().saisie(t);const x=e.cur().x,fs=t.closest('fieldset');if(fs&&t.dataset.rc){const l=x.L[+fs.dataset.i];if(t.dataset.rc=='q'){l.q=Math.max(0,parseInt(t.value)||0);fs.classList.toggle('zero',!l.q)}else l.e=t.value}if('rm'in t.dataset)x.m=t.value};
 
 /* clic dans un écran ; vrai si c'était pour nous */
 const ecran=(d,b)=>{if('coche'in d){const id=+d.coche;sel.has(id)?sel.delete(id):sel.add(id);majCoches();return true}if('tous'in d){const T=[...document.querySelectorAll('[data-coche]')].map(x=>+x.dataset.coche),tout=T.every(i=>sel.has(i));for(const i of T)tout?sel.delete(i):sel.add(i);majCoches();return true}
@@ -139,4 +140,4 @@ let tampon='',quand=0;addEventListener('keydown',v=>{if((v.metaKey||v.ctrlKey)&&
 /* --- Bulle du graphique : souris ou doigt --- */
 const bulle=v=>{const s=v.target.closest?.('.bars span'),p=v.target.closest?.('.plot'),o=document.querySelector('.plot output');if(!o)return;if(!s||v.type=='pointerleave'){if(!p)o.hidden=true;return}const[a,b]=s.dataset.tip.split('|');o.innerHTML=`<b>${b}</b>${a}`;o.hidden=false;const w=p.clientWidth,x=s.offsetLeft+s.offsetWidth/2+s.parentNode.offsetLeft;o.style.left=Math.max(70,Math.min(w-70,x))+'px'};
 document.addEventListener('pointermove',bulle);document.addEventListener('pointerdown',bulle);
-return{PI,grand,large,chiffres,semaine,conseils,activite,courbe,premiers,prepare,cellules,coche,entete,range,barre,infos,surFiche,commandes,cote,chercher,ecran,clic,saisie,valider,compte,panneau:()=>F[e.cur().b](e.cur().x),vedette:n=>VD.has(net(n)),dort:n=>!!PR[net(n)]?.dort,nbDort:()=>Object.values(PR).filter(g=>g.dort).length,oubli:()=>{sel.clear();ote=new Set();tri='date';sens=1}}};
+return{PI,grand,large,chiffres,semaine,conseils,activite,courbe,premiers,prepare,cellules,coche,entete,range,barre,infos,surFiche,commandes,cote,chercher,ecran,clic,saisie,valider,compte,panneau:()=>X[e.cur().b]?X[e.cur().b]().panneau():F[e.cur().b](e.cur().x),vedette:n=>VD.has(net(n)),dort:n=>!!PR[net(n)]?.dort,nbDort:()=>Object.values(PR).filter(g=>g.dort).length,oubli:()=>{sel.clear();ote=new Set();tri='date';sens=1}}};

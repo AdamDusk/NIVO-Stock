@@ -1,5 +1,6 @@
 /* Lecture des codes-barres dans le téléphone : gratuite, rien n'est envoyé.
    Scanner.ouvrir(code => …) : caméra en direct si elle est permise, sinon photo, sinon code tapé.
+   Scanner.ouvrir(f, {titre,n,fin}) : à la suite. Le scanner reste ouvert, f(code) renvoie {t: texte, mal, n: total}, et fin() est appelée à la fermeture.
    Scanner.lire(image) -> code ou null. Lecteur : ZXing (licence MIT), dossier lecteur/. */
 const Scanner=(()=>{
 const $=i=>document.getElementById(i),F=['EAN13','EAN8','UPCA','UPCE'];
@@ -30,12 +31,14 @@ const ESSAIS=[[1600,1],[900,1],[1600,.6],[2400,.6],[500,1],[1600,.35],[1200,1],[
 const image=async f=>{const url=URL.createObjectURL(f),i=new Image();i.src=url;await new Promise((ok,non)=>{i.onload=ok;i.onerror=()=>non(Error('photo'))});return i};
 const lire=async f=>{const i=f instanceof Image?f:await image(f);await charger();try{
   for(const[m,z,a,r,k]of ESSAIS){let d=pixels(i,i.naturalWidth,i.naturalHeight,m,z,a);if(r)d=net2(d,r,k);const c=await decode(d);if(c)return c;await new Promise(r=>setTimeout(r))}return null}finally{if(i!==f)URL.revokeObjectURL(i.src)}};
-let flux=null,suite=null,tour=0,direct=true; // direct : la vidéo est-elle permise ici ?
+let flux=null,suite=null,serie=null,tour=0,direct=true; // direct : la vidéo est-elle permise ici ?
 const dire=(t,mal)=>{$('sm').textContent=t;$('sm').className=mal?'e':''};
 const stop=()=>{tour++;flux?.getTracks().forEach(t=>t.stop());flux=null;$('sv').srcObject=null;$('scan').classList.remove('direct','bloque')};
 const vue=i=>{const v=$('si');if(v.src)URL.revokeObjectURL(v.src);v.hidden=!i;i?v.src=i.src:v.removeAttribute('src')};
-const fermer=()=>{stop();vue();$('sb').textContent='Prendre en photo';$('scan').hidden=true;suite=null;document.dispatchEvent(new Event('scanner-ferme'))};
-const trouve=c=>{const f=suite;navigator.vibrate?.(60);fermer();f?.(c)};
+const fermer=()=>{stop();vue();$('sb').textContent='Prendre en photo';$('scan').hidden=true;$('sz').hidden=true;const f=serie?.fin;suite=serie=null;document.dispatchEvent(new Event('scanner-ferme'));f?.()};
+const compte=n=>{$('sz').hidden=!n;$('sz').textContent='Terminer · '+n};
+const trouve=c=>{if(serie){navigator.vibrate?.(60);$('sc').value='';const o=serie;return Promise.resolve(suite(c)).then(r=>{if(serie!=o)return;dire(r.t,r.mal);if(r.n)compte(r.n);$('scan').classList.remove('bloque','vu');void $('cadre').offsetWidth;if(!r.mal)$('scan').classList.add('vu')})}
+ const f=suite;navigator.vibrate?.(60);fermer();f?.(c)};
 // vidéo refusée d'office : on ouvre tout de suite l'appareil photo du téléphone, sans bouton de plus
 const sansVideo=()=>{direct=false;photo();if(matchMedia('(pointer:coarse)').matches)try{$('sp').click()}catch{}};
 const video=async()=>{const me=++tour,t1=Date.now();if(!direct||!navigator.mediaDevices?.getUserMedia)return sansVideo();
@@ -47,19 +50,21 @@ const video=async()=>{const me=++tour,t1=Date.now();if(!direct||!navigator.media
  piste.getCapabilities&&(()=>{const c=piste.getCapabilities(),a={};if(c.focusMode?.includes('continuous'))a.focusMode='continuous';if(c.zoom?.max>=2&&c.zoom.min<=2)a.zoom=2;if(Object.keys(a).length)piste.applyConstraints({advanced:[a]}).catch(()=>{})})(); // zoom ×2 : on reste à la distance où l'image est nette
  $('sl').hidden=!piste.getCapabilities?.().torch;$('sl').onclick=()=>{const on=$('sl').getAttribute('aria-pressed')!='true';piste.applyConstraints({advanced:[{torch:on}]}).then(()=>$('sl').setAttribute('aria-pressed',on),()=>$('sl').hidden=true)};
  try{await v.play();await charger()}catch(e){if(me==tour){stop();photo('Le lecteur n’a pas pu démarrer.')}return}
- let vu='',n=0,k=0;const Z=[[1280,.85],[1280,.55],[960,1],[1280,.85,35],[1280,.55,0,2,2],[1280,.7,18,2,2],[1280,.55],[1280,.7,-12],[960,1],[1280,.85,-35]];const t0=Date.now();let aide=0;
+ let vu='',n=0,k=0;const Z=[[1280,.85],[1280,.55],[960,1],[1280,.85,35],[1280,.55,0,2,2],[1280,.7,18,2,2],[1280,.55],[1280,.7,-12],[960,1],[1280,.85,-35]];let t0=Date.now(),aide=0,der='',vuA=0;
  while(me==tour){ // deux lectures identiques d'affilée pour être sûr
-  if(v.videoWidth){const[m,z,a,r,f]=Z[k++%Z.length];let d=pixels(v,v.videoWidth,v.videoHeight,m,z,a);if(r)d=net2(d,r,f);const c=await decode(d).catch(()=>null);if(me!=tour)return;if(c){n=c==vu?n+1:1;vu=c;if(n>1)return trouve(c)}
+  if(v.videoWidth){const[m,z,a,r,f]=Z[k++%Z.length];let d=pixels(v,v.videoWidth,v.videoHeight,m,z,a);if(r)d=net2(d,r,f);const c=await decode(d).catch(()=>null);if(me!=tour)return;if(c){n=c==vu?n+1:1;vu=c;
+   // à la suite : le même produit ne recompte que s'il a quitté l'image un moment
+   if(serie){if(c==der&&Date.now()-vuA<1300)vuA=Date.now();else if(n>1){der=c;vuA=Date.now();n=0;await trouve(c);t0=Date.now();aide=1}}else if(n>1)return trouve(c)}
    const s=(Date.now()-t0)/1000;if(aide<1&&s>4){aide=1;dire('Je cherche… Mets les barres bien à plat face à toi, à 20 cm.')}if(aide<2&&s>10){aide=2;$('scan').classList.add('bloque');dire('Je n’y arrive pas. Prends-le en photo ou tape les chiffres.')}}
   await new Promise(r=>setTimeout(r,40))}};
 const photo=t=>{stop();dire(t||'Prends la photo à 20 cm du code, puis touche « Utiliser la photo ».',!!t);charger().catch(()=>{})};
 const recu=async f=>{if(!f)return;stop();const me=tour;$('scan').classList.add('lit');dire('Je lis le code…');let i;
  try{i=await image(f)}catch{if(me==tour){$('scan').classList.remove('lit');dire('La photo n’est pas arrivée jusqu’ici. Réessaie, ou tape les chiffres.',1)}return}
  if(me!=tour)return;vue(i);
- try{const c=await lire(i);if(me!=tour)return;if(c)return trouve(c);$('sb').textContent='Reprendre la photo';dire('Je ne vois pas de code net. Recule à 20 cm, sans reflet, et réessaie.',1)}
+ try{const c=await lire(i);if(me!=tour)return;if(c){if(serie){vue();$('sb').textContent='Photo suivante'}return trouve(c)}$('sb').textContent='Reprendre la photo';dire('Je ne vois pas de code net. Recule à 20 cm, sans reflet, et réessaie.',1)}
  catch(e){if(me==tour)dire(e.message=='lecteur'?'Le lecteur ne démarre pas sur ce téléphone. Tape les chiffres sous le code.':'Je n’arrive pas à ouvrir cette photo. Tape les chiffres sous le code.',1)}finally{$('scan').classList.remove('lit')}};
-const ouvrir=f=>{suite=f;$('scan').hidden=false;vue();$('sc').value='';$('sl').hidden=true;$('sl').setAttribute('aria-pressed',false);$('st2').focus({preventScroll:true});video()};
-$('sx').onclick=fermer;$('sp').onclick=e=>{e.target.value=''};$('sp').onchange=e=>recu(e.target.files[0]);
+const ouvrir=(f,o)=>{suite=f;serie=o||null;$('st2').textContent=o?.titre||'Scanner';compte(o?.n||0);$('scan').classList.remove('vu');$('scan').hidden=false;vue();$('sc').value='';$('sl').hidden=true;$('sl').setAttribute('aria-pressed',false);$('st2').focus({preventScroll:true});video()};
+$('sx').onclick=$('sz').onclick=fermer;$('sp').onclick=e=>{e.target.value=''};$('sp').onchange=e=>recu(e.target.files[0]);
 $('sf').onsubmit=e=>{e.preventDefault();const c=$('sc').value.replace(/\D/g,'');valide(c)?trouve(net(c)):dire('Ce code n’est pas bon. Vérifie les chiffres sous les barres.',1)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('scan').hidden){e.stopImmediatePropagation();fermer()}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&flux){stop();dire('Caméra en pause. Ferme et rouvre pour reprendre.')}});

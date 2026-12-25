@@ -5,6 +5,6 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('nivo-')&&k!=V&&k!=BASE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data=='maj')self.skipWaiting()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET'||u.origin!=location.origin)return;
- e.respondWith((async()=>{const c=await caches.open(V),x=await c.match(r.mode=='navigate'?'./':r,{ignoreSearch:true});if(x)return x;
+ e.respondWith((async()=>{const c=await caches.open(V),x=await c.match(r.mode=='navigate'&&!u.pathname.endsWith('/donnees.html')?'./':r,{ignoreSearch:true});if(x)return x;
   if(!u.pathname.includes('/base/'))return fetch(r);
   const b=await caches.open(BASE),y=await b.match(r);if(y)return y;const n=await fetch(r);if(n.ok)await b.put(r,n.clone()).catch(()=>{});return n})())});

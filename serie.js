@@ -1,0 +1,27 @@
+/* Noter plusieurs sorties d'un coup : on scanne à la suite, on vérifie la liste, on enregistre une seule fois.
+   Ce n'est pas une caisse : rien n'est encaissé, on dit seulement au stock ce qui est parti. Les dates les plus proches sortent d'abord.
+   Rien n'est noté avant « Tout noter ». Serie(env) reçoit les outils d'app.js. */
+const Serie=e=>{
+const{esc,pl,ic,I,net,toast}=e,S=()=>e.S();let k='ok',L=[],r='';
+const mort=l=>e.dead(l),lots=n=>S().lots.filter(l=>net(l.n)==net(n)&&!(k=='ok'&&mort(l))).sort((a,b)=>mort(b)-mort(a)||a.e.localeCompare(b.e)),reste=n=>lots(n).reduce((s,l)=>s+l.q,0);
+const total=()=>L.reduce((s,x)=>s+x.q,0),mot=n=>k=='jet'?pl(n,'jeté'):pl(n,e.ff()?'utilisé':'vendu');
+/* un code lu : renvoie ce que le scanner affiche */
+const lu=async c=>{const s=S();let n=s.codes[e.cle(c)];
+ // code jamais vu, mais le produit est en stock sous exactement ce nom : on fait le lien
+ if(!n){const p=await Produits.chercher(c).catch(()=>null);const x=p&&e.complet(p.n,p.v,p.u),l=x&&s.lots.find(l=>net(l.n)==net(x)&&!l.ex);if(l){n=l.n;s.codes[e.cle(c)]=n;e.save()}else return{t:(x||'Ce code')+' : pas dans ton stock.',mal:1}}
+ const q=reste(n);if(!q)return{t:k=='ok'&&s.lots.some(l=>net(l.n)==net(n))?n+' : date dépassée, il faut le jeter.':n+' : plus en stock.',mal:1};
+ const x=L.find(x=>net(x.n)==net(n));if(x&&x.q>=q)return{t:`${n} : il n’en reste que ${q} dans NIVO.`,mal:1};if(x)x.q++;else L.push({n,q:1});return{t:`${n} : ${x?x.q:1}`,n:total()}};
+const lance=g=>{if(g!=k){L=[];r=''}k=g;e.scanner(lu,{titre:g=='jet'?'Scanne ce que tu jettes':e.ff()?'Scanne ce que tu utilises':'Scanne ce que tu vends',n:total(),fin:()=>{if(L.length)montre()}},g)};
+const texte=n=>ic(I.code)+(n?`Reprendre ma liste (${n})`:'Scanner à la suite'),derriere=()=>{const b=document.querySelector('[data-serie]');if(b)b.innerHTML=texte(total())};
+const montre=()=>{L=L.filter(x=>reste(x.n));derriere();if(L.length)e.montre({b:'serie',x:{}})};
+const panneau=()=>`<h2 id="st" tabindex="-1">${mot(total())} ?</h2><p class="s">Vérifie les nombres. Rien n’est encore noté.</p><ul class="srl">${L.map((x,i)=>`<li class="${x.q?'':'zero'}"><div><strong>${esc(x.n)}</strong><span class="s">${reste(x.n)} en stock</span></div><div class="pas"><button data-sq="-1" data-i="${i}" aria-label="Un de moins">${ic(I.moins)}</button><input data-i="${i}" inputmode="numeric" maxlength="4" aria-label="Quantité : ${esc(x.n)}" value="${x.q}"><button data-sq="1" data-i="${i}" aria-label="Un de plus">${ic(I.plus)}</button></div></li>`).join('')}</ul>
+ ${k=='jet'?`<div class="sug cen" role="group" aria-label="Pourquoi">${Object.entries(Argent.RAISON).map(([v,t])=>`<button data-sr="${v}" aria-pressed="${r==v}">${t}</button>`).join('')}</div>`:''}<div class="act"><button class="p" data-sz="ok" ${total()?'':'disabled'}>Tout noter</button><button class="one" data-sz="plus">Scanner encore</button></div><div class="bas"><button class="t x" data-sz="vide">Ne rien noter</button></div>`;
+const maj=()=>{derriere();e.sh.querySelector('h2').textContent=mot(total())+'\u00a0?';e.sh.querySelector('[data-sz=ok]').disabled=!total();e.sh.querySelectorAll('.srl li').forEach((li,i)=>li.classList.toggle('zero',!L[i].q))};
+const regle=(i,v)=>{const m=reste(L[i].n);L[i].q=Math.max(0,Math.min(m,v));if(v>m)toast(`Il n’en reste que ${m} dans NIVO.`);maj();return L[i].q};
+const saisie=t=>{if(t.dataset.i&&t.value!==''){const v=regle(+t.dataset.i,parseInt(t.value)||0);if(v!=t.value)t.value=v}};
+const note=()=>{const n=total(),u=e.snap();if(!n)return;for(const x of L){let q=x.q;for(const l of lots(x.n)){if(q<1)break;const m=Math.min(q,l.q);e.agir(l,k,m,r);q-=m}}const t=mot(n),av=L,g=k;L=[];r='';e.close();e.va('3',{s:'stk'});toast(t,()=>{u();L=av;k=g})};
+const clic=b=>{const d=b.dataset;if(d.sq){const i=+d.i;b.parentNode.querySelector('input').value=regle(i,L[i].q+ +d.sq)}if(d.sr){r=r==d.sr?'':d.sr;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sr==r))}
+ if(d.sz=='ok')note();if(d.sz=='plus'){e.close();lance(k)}if(d.sz=='vide'){const av=L;L=[];e.close();e.draw();toast('Rien n’a été noté',()=>{L=av;montre()})}};
+/* bouton en haut de « Qu'as-tu vendu ? » ; s'il reste une liste pas encore notée, on la rouvre */
+const bouton=g=>{const n=g==k?total():0;return`<button class="p large gros sr" data-serie="${g}">${texte(n)}</button>`};
+return{lance,bouton,ouvre:g=>g==k&&total()?montre():lance(g),panneau,clic,saisie,oubli:()=>{L=[];r=''}}};

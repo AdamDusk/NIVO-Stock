@@ -41,7 +41,9 @@ const prix=S=>{const P={};for(const h of S.hist)if(h.k=='add'&&h.v!=null&&h.q>0&
 const hausses=S=>prix(S).filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct);
 
 /* combien en reprendre : rythme de sortie noté sur 28 jours, seulement s'il y a assez de jours notés */
-const rythmes=(S,auj)=>{const deb=plus(auj,-27),R={},de=k=>R[k]??={q:0,nb:new Set(),p:null,reste:0};
+// pendant un même affichage, les mêmes calculs ne sont faits qu'une fois (voir Pilotage.unefois)
+let garde=null;const fois=(k,f)=>garde?garde[k]??=f():f(),unefois=f=>{if(garde)return f();garde={};try{return f()}finally{garde=null}};
+const rythmes=(S,auj)=>fois('rythmes'+auj,()=>rythme(S,auj)),rythme=(S,auj)=>{const deb=plus(auj,-27),R={},de=k=>R[k]??={q:0,nb:new Set(),p:null,reste:0};
  for(const h of S.hist){if(h.ex||!h.n)continue;const r=de(net(h.n));r.p??=h.d;if(h.k=='ok'&&h.d>=deb&&h.d<=auj){r.q+=h.q;r.nb.add(h.d)}}for(const l of S.lots)if(!(l.t=='DLC'&&l.e<auj))de(net(l.n)).reste+=l.q;return R};
 /* R : l'index des rythmes, à passer quand on parcourt tout le stock */
 const besoin=(S,n,auj,R=rythmes(S,auj))=>{const r=R[net(n)],deb=plus(auj,-27);if(!r||r.nb.size<3)return null;const n0=Math.min(28,ecart(r.p>deb?r.p:deb,auj)+1);if(n0<7)return null;const par=r.q/n0,q=r.reste;
@@ -86,5 +88,5 @@ const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace(
  const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:'')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
   ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
-return{TYPES,RAISON,RAYONS,net,montant,mois,avant,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som}})();
+return{TYPES,RAISON,RAYONS,net,montant,mois,avant,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
 if(typeof module!='undefined')module.exports=Argent;
