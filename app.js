@@ -325,10 +325,17 @@ sh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur||
  if(gone&&tab=='0'&&li&&!calm()){li.animate([{height:li.offsetHeight+'px',opacity:1},{height:0,opacity:0}],{duration:300,easing:'cubic-bezier(.3,.8,.2,1)',fill:'forwards'}).onfinish=draw}else draw();
  toast(msg,back)});
 sh.addEventListener('pointerdown',e=>{if(!cur||B.grand()&&(e.pointerType=='mouse'||e.target.closest('input,textarea,button'))||!B.grand()&&sh.classList.contains('ed')&&!e.target.closest('.grip'))return;from={y:axe(e),z:B.grand()?e.clientY:e.clientX,at:y,h:[[e.timeStamp,axe(e)]],id:e.pointerId};if(!e.target.closest('button')){cancelAnimationFrame(raf);vy=0}});
-sh.addEventListener('pointermove',e=>{if(!from||from.up||!cur)return;const d=axe(e)-from.y;if(!from.drag&&B.grand()&&Math.abs((B.grand()?e.clientY:e.clientX)-from.z)>Math.abs(d)+4){from=null;return}if(!from.drag&&Math.abs(d)<10)return;if(!from.drag){from.drag=1;from.y=axe(e);from.at=y;cancelAnimationFrame(raf);sh.setPointerCapture(from.id)}
+sh.addEventListener('pointermove',e=>{if(!from||from.up||from.doigt||!cur)return;const d=axe(e)-from.y;if(!from.drag&&B.grand()&&Math.abs((B.grand()?e.clientY:e.clientX)-from.z)>Math.abs(d)+4){from=null;return}if(!from.drag&&Math.abs(d)<10)return;if(!from.drag){from.drag=1;from.y=axe(e);from.at=y;cancelAnimationFrame(raf);sh.setPointerCapture(from.id)}
  y=from.at+axe(e)-from.y;from.h.push([e.timeStamp,axe(e)]);from.h=from.h.slice(-5);put()});
-const up=()=>{if(!from||from.up)return;from.up=1;if(!cur){from=null;return}if(!from.drag){from=null;spring(0);return}const h=from.h,a=h[0],b=h.at(-1),v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0;setTimeout(()=>from=null,0);vy=v;if(y+v/1000*.99/.01>H/2)close();else spring(0)};
-sh.addEventListener('pointerup',up);sh.addEventListener('pointercancel',up);
+const up=()=>{if(!from||from.up)return;from.up=1;if(!cur){from=null;return}if(!from.drag){from=null;spring(0);return}const h=from.h,a=h[0],b=h.at(-1),v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0;setTimeout(()=>from=null,0);vy=v;if(y+v/1000*.99/.01>Math.min(H/2,120))close();else spring(0)};
+for(const t of['pointerup','pointercancel'])sh.addEventListener(t,()=>{if(!from?.doigt)up()});
+/* téléphone, panneau qui défile : quand on est tout en haut, glisser vers le bas n'importe où le ferme. Vers le haut, il défile normalement */
+let doigt=null;const seul=e=>e.touches.length==1?e.touches[0]:null;
+sh.addEventListener('touchstart',e=>{const t=seul(e);doigt=t&&cur&&!from&&!B.grand()&&sh.classList.contains('ed')&&sh.scrollTop<=0&&!e.target.closest('.grip,textarea,select,input[type=range]')?{x:t.clientX,y:t.clientY}:null},{passive:true});
+sh.addEventListener('touchmove',e=>{const t=seul(e);if(!doigt||!t||!cur){doigt=null;return}const dx=t.clientX-doigt.x,dy=t.clientY-doigt.y;
+ if(!from){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;if(dy<=Math.abs(dx)||sh.scrollTop>0){doigt=null;return}cancelAnimationFrame(raf);document.activeElement?.matches?.('input')&&document.activeElement.blur();from={doigt:1,drag:1,y:t.clientY,at:y,h:[[e.timeStamp,t.clientY]]}}
+ if(e.cancelable)e.preventDefault();y=from.at+t.clientY-from.y;from.h.push([e.timeStamp,t.clientY]);from.h=from.h.slice(-5);put()},{passive:false});
+for(const t of['touchend','touchcancel'])sh.addEventListener(t,()=>{doigt=null;if(from?.doigt)up()},{passive:true});
 
 let tm,undo;const hush=()=>{clearTimeout(tm);$('toast').hidden=true;undo=null};
 const toast=(t,u,haut,nom='Annuler')=>{hush();undo=u;$('toast').classList.toggle('up',!!haut);$('toast').innerHTML=`<span>${esc(t)}</span>${u?`<button>${nom}</button>`:''}`;$('toast').hidden=false;$('note').hidden=true;tm=setTimeout(hush,5000)};
@@ -385,9 +392,13 @@ const repos=t=>{$('chat').classList.remove('ecoute');$('cm').setAttribute('aria-
 // deuxième appui sans rien dire : son clavier n'a peut-être pas de micro
 let aideMicro=0;const clavier=()=>{const encore=Date.now()-aideMicro<6e4;aideMicro=encore?0:Date.now();$('ch').textContent=encore?'Pas de micro sur ton clavier ? Va dans Réglages › Général › Clavier, et active la dictée.':'Touche le micro en bas de ton clavier et parle. Puis envoie.';$('cq').placeholder='Parle avec le micro du clavier';$('cq').focus()};
 // clavier ouvert : la conversation tient dans la partie visible, la croix et le champ restent à l'écran
-const cadre=()=>{const v=globalThis.visualViewport,c=$('chat'),h=document.documentElement,H=parseFloat(h.style.getPropertyValue('--ecran'))||h.clientHeight,o=!c.hidden&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&c.contains(document.activeElement)&&v.scale==1&&v.height<H*.85;
- c.classList.toggle('clav',o);Object.assign(c.style,o?{top:v.offsetTop+'px',height:v.height+'px',bottom:'auto'}:{top:'',height:'',bottom:''});if(o)fond()};
-if(globalThis.visualViewport){for(const t of['resize','scroll'])visualViewport.addEventListener(t,cadre);$('chat').addEventListener('focusout',()=>setTimeout(cadre,60))}
+// pareil pour la création du compte et les premières questions ; dans un panneau, le champ remonte au-dessus du clavier
+const PLEINS=['chat','porte','hi'],cadre=()=>{const v=globalThis.visualViewport,h=document.documentElement,E=parseFloat(h.style.getPropertyValue('--ecran'))||h.clientHeight,a=document.activeElement,ouvert=/INPUT|TEXTAREA/.test(a?.tagName)&&v.scale==1&&v.height<E*.85;
+ for(const id of PLEINS){const c=$(id),o=ouvert&&!c.hidden&&c.contains(a),avant=c.classList.contains('clav');if(!o&&!avant)continue;c.classList.toggle('clav',o);Object.assign(c.style,o?{top:v.offsetTop+'px',height:v.height+'px',bottom:'auto'}:{top:'',height:'',bottom:''});if(o&&id=='chat')fond();if(o&&id=='hi')c.querySelector('.log').scrollTop=1e6;if(o&&id=='porte'&&!avant)c.scrollTop=0}
+ clearTimeout(monte);if(ouvert&&cur&&sh.contains(a))monte=setTimeout(()=>champ(a,E),120);else if(sh.style.getPropertyValue('--clav')){sh.style.removeProperty('--clav');if(cur)H=haut()}};
+let monte=0;const champ=(a,E)=>{const v=visualViewport,bas=()=>a.getBoundingClientRect().bottom-(v.offsetTop+v.height-24);if(!cur||document.activeElement!=a||!a.isConnected||bas()<=0)return;
+ sh.style.setProperty('--clav',E-v.height+'px');H=haut();if(bas()>0)sh.scrollTop+=bas()};
+if(globalThis.visualViewport){for(const t of['resize','scroll'])visualViewport.addEventListener(t,cadre);for(const id of[...PLEINS,'sheet'])for(const t of['focusin','focusout'])$(id).addEventListener(t,()=>setTimeout(cadre,60))}
 const RATE={page:'Cette page n’a pas le droit d’utiliser le micro. Ouvre NIVO dans Safari ou avec son icône.',refuse:'Le micro a été refusé. Recharge la page, touche le micro et choisis Autoriser.',micro:'L’iPhone bloque le micro. Va dans Réglages › Apps › Safari › Micro.',vocale:'Va dans Réglages › Confidentialité et sécurité › Reconnaissance vocale, et active Safari.',dictee:'Va dans Réglages › Général › Clavier, et active la dictée.',occupe:'Le micro est déjà pris. Ferme l’autre appli qui l’utilise et réessaie.',reseau:'Pas de connexion. Tu peux écrire.',muet:'Le micro ne démarre pas. Réessaie.',silence:'Je n’ai rien entendu. Touche le micro et réessaie.'};
 let echecs=0; // après deux essais ratés, le bouton ouvre le clavier : son micro marche toujours
 const ecoute=aide=>{if($('chat').classList.contains('ecoute'))return Voix.stop();
