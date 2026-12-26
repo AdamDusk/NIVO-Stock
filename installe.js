@@ -12,6 +12,9 @@ const ouvrir=f=>{fin=f||null;peindre();$('inst').hidden=false;$('it').focus({pre
 const fermer=()=>{$('inst').hidden=true;try{localStorage.setItem('nivo-installe','vu')}catch{}const f=fin;fin=null;f?.()};
 $('in').onclick=fermer;$('ib').onclick=async()=>{if(ailleurs){try{await navigator.clipboard.writeText(location.href.split('?')[0]);$('ib').textContent='Lien copié'}catch{$('ip').textContent=location.href.split('?')[0]}return}
  const d=demande;demande=null;try{await d.prompt();if((await d.userChoice).outcome=='accepted')return fermer()}catch{}peindre()};
+/* l'ancienne adresse (GitHub) : un nouveau venu part tout de suite à la bonne ; celui qui a déjà des données ici est prévenu, sans être déplacé */
+const ADRESSE='https://nivo-stock.nivocorporation.workers.dev/',ancienne=location.hostname=='adamdusk.github.io';
+if(ancienne)try{if(!Object.keys(localStorage).some(k=>k.startsWith('nivo-'))&&!/[?&#](code|error)=/.test(location.href))location.replace(ADRESSE)}catch{}
 let vu=false;try{vu=!!localStorage.getItem('nivo-installe')}catch{}
 // le téléphone garde les données plus sûrement si on le demande
 if(dedans())navigator.storage?.persist?.().catch(()=>{});
@@ -22,4 +25,4 @@ const suivre=prevenir=>{if(!('serviceWorker'in navigator)||!/^https?:$/.test(loc
   guette(r.installing);r.addEventListener('updatefound',()=>guette(r.installing)); // elle peut avoir commencé avant qu'on écoute
   const voir=()=>{if(!document.hidden)r.update().catch(()=>{})};voir();document.addEventListener('visibilitychange',voir)}) // le navigateur seul peut attendre longtemps avant de vérifier
  .catch(e=>console.warn('Mode hors connexion indisponible',e))};
-return{ouvrir,suivre,dedans,utile:()=>(iOS||android)&&!dedans(),premiere:()=>!vu}})();
+return{ADRESSE,ancienne,ouvrir,suivre,dedans,utile:()=>(iOS||android)&&!dedans(),premiere:()=>!vu}})();

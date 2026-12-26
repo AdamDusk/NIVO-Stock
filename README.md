@@ -7,7 +7,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 
 ## Mettre une nouvelle version en ligne
 1. `node outils/version.js` : obligatoire après chaque changement, sinon les téléphones gardent l'ancienne version.
-2. Envoyer sur la branche `main`. GitHub Pages met le site à jour.
+2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
 `node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
