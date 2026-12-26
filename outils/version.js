@@ -1,6 +1,6 @@
 // à lancer avant chaque mise en ligne : node outils/version.js → fabrique sw.js avec la liste des fichiers et un numéro de version
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
-const F=['index.html','donnees.html','manifest.webmanifest',...fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/^sw/.test(f)),...['img','icones','lecteur'].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f!='LICENCE.txt'&&f!='secours.js').map(f=>d+'/'+f)),'base/marques.js','base/table.js','base/mots.js','base/courants.js','base/connues.js'].sort();
+const F=['index.html','donnees.html','manifest.webmanifest',...fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/^sw/.test(f)),...['img','icones','lecteur','polices'].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f!='LICENCE.txt'&&f!='secours.js').map(f=>d+'/'+f)),'base/marques.js','base/table.js','base/mots.js','base/courants.js','base/connues.js'].sort();
 // l'appli n'a le droit de parler qu'à elle-même et à la base écrite dans serveur.js
 const url=/url:'([^']*)'/.exec(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))[1],I=path.join(R,'index.html'),page=fs.readFileSync(I,'utf8'),juste=page.replace(/connect-src [^;]*;/,"connect-src 'self' blob:"+(url?' '+new URL(url).origin:'')+';');
 if(/sb_secret_|service_role'|eyJ[\w-]{20}/.test(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))){console.log('RATÉ : clé interdite dans serveur.js');process.exit(1)}

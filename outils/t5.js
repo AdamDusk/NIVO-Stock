@@ -4,7 +4,7 @@ const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m)=>{n++;if(!c)
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const mk=async(o={},init,arg)=>{const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write'],...o}),p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>{bad++;console.log('ERREUR JS',e.message)});if(init)await p.addInitScript(init,arg);await p.goto(U);return p};
 const enter=async(p,t='Épicerie',f='Essayer')=>{for(let i=0;i<2;i++)await p.click('#ans >> text=Passer');await p.click('#ans >> text='+t);await p.click('#ans >> text=Moins jeter');await p.waitForTimeout(100);if(f)await p.click('#ans >> text='+f);await p.waitForTimeout(150)};
-const st=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('nivo-apercu-1')));const txt=(p,s)=>p.locator(s).innerText();const tab=(p,i)=>p.click(`#tabs [data-t="${i}"]`);
+const st=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('nivo-apercu-1')));const txt=(p,s)=>p.locator(s).innerText();const tab=async(p,i)=>i==1&&!await p.locator('#tabs [data-t="1"]').isVisible()?(await p.click('#tabs [data-t="2"]'),await p.click('#app [data-do=ajout]:visible')):p.click(`#tabs [data-t="${i}"]`);
 const bil=async p=>{await tab(p,3);await p.click('[data-s3=stk]')};const J=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const say=async(p,t)=>{await p.fill('#cq',t);await p.keyboard.press('Enter');await p.waitForTimeout(700)};
 const A={
