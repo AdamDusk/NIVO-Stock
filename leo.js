@@ -104,8 +104,8 @@ customElements.define('leo-bot',class extends HTMLElement{
   const head=mul(root,g.bloc?turn(g.cou,s.roll.x*.55,1,yx*.0018,py*.0012+breath*.0012):turn(g.cou,s.roll.x*(ic?1.1:1),1,yx*.003,py*.002+breath*.0016));
   if(t.corps)quad(t.corps,ic?[1,0,0,1,0,0]:root,1);
   quad(t.tete,head,1,glow);
-  // les yeux glissent sur la visière et se ferment chacun sur leur centre
-  const mid=(g.yeux[0][0]+g.yeux[1][0])/2/N,o=Math.max(.07,open),ex=yx*.006,ey=py*.005;
+  // les yeux glissent sur la visière et se ferment chacun sur leur centre. En petit (bouton du bas), jamais fermés : le visage paraîtrait éteint
+  const mid=(g.yeux[0][0]+g.yeux[1][0])/2/N,o=ic?1:Math.max(.07,open),ex=yx*.006,ey=py*.005;
   quad(t.yeux,mul(head,lid(g.yeux[0],o,ex,ey)),1,0,0,mid);quad(t.yeux,mul(head,lid(g.yeux[1],o,ex,ey)),1,0,mid,1);
   if(t.main)quad(t.main,mul(root,turn(g.main,s.wave.x)),1);
   if(t.plus){const e=p===this.now?s.pop.x:1;quad(t.plus,mul(root,turn(g.plus,s.roll.x*1.5,(.6+.4*e)*(1+.03*breath),0,breath*.004)),Math.min(1,Math.max(0,e*1.4)))}}
