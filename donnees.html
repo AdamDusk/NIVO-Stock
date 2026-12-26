@@ -4,16 +4,18 @@
 <meta name="description" content="Ce que NIVO garde, où, pourquoi, et comment tout effacer.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src 'self';base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png">
-<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#f2f1ed" media="(prefers-color-scheme:light)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 /* page simple, sans programme : elle s'ouvre partout, même sans NIVO. À relire à chaque fois qu'une donnée nouvelle est gardée. */
-:root{color-scheme:dark}*{box-sizing:border-box}
-a[href^=mailto]{overflow-wrap:anywhere}body{margin:0;background:#000;color:#f6f4f0;font:1.0625rem/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:dark;--bg:#000;--ink:#f6f4f0;--or:#e8b565;--fill:#2c2c31;--soft:#b4b0aa;--card:#1c1c1f;--line:#333338}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f2f1ed;--ink:#17171a;--or:#80590c;--fill:#e4e0d8;--soft:#575761;--card:#fff;--line:#e4e1da}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#141418}}
+*{box-sizing:border-box}
+a[href^=mailto]{overflow-wrap:anywhere}body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 main{max-width:660px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(48px + env(safe-area-inset-bottom,0px))}
-a{color:#e8b565}.ret{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;margin-bottom:18px;border-radius:16px;background:#2c2c31;color:#f6f4f0;font-weight:600;text-decoration:none}
+a{color:var(--or)}.ret{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;margin-bottom:18px;border-radius:16px;background:var(--fill);color:var(--ink);font-weight:600;text-decoration:none}
 h1{font-size:2rem;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}h2{font-size:1.25rem;line-height:1.25;margin:32px 0 10px}
-p{margin:0 0 10px}.s{color:#b4b0aa}ul{list-style:none;margin:0;padding:0;background:#1c1c1f;border-radius:20px}li{padding:13px 18px}li+li{border-top:1px solid #333338}li b{display:block}
+p{margin:0 0 10px}.s{color:var(--soft)}ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:20px}li{padding:13px 18px}li+li{border-top:1px solid var(--line)}li b{display:block}
 :focus-visible{outline:3px solid #3b82e6;outline-offset:2px}
 @media print{body{background:#fff;color:#000}ul{background:none}.ret{display:none}}
 </style></head><body><main>
