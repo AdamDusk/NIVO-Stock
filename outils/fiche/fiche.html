@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>NIVO : bien démarrer</title><style>
+/* fiche A4 pour les commerçants. Fabriquée par outils/fiche/fabrique.js : à refaire si l'adresse ou un bouton change */
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+body{width:210mm;height:297mm;padding:8mm 9mm 7mm;font:10.8pt/1.33 Inter,system-ui,sans-serif;color:#17171a;background:#fff;display:flex;flex-direction:column;gap:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{display:flex;align-items:center;gap:6mm;background:#121216;color:#fff;border-radius:6mm;padding:5mm 6mm}
+header .leo{width:27mm;height:27mm;border-radius:6mm}h1{font-size:25pt;line-height:1.08;letter-spacing:-.02em}header p{color:#cfcac2;font-size:12pt;margin-top:1.5mm}
+.qr{margin-left:auto;text-align:center;flex:none}.qr img{width:31mm;height:31mm;background:#fff;border-radius:3mm;display:block;margin:auto}.qr b{display:block;color:#e8b565;font-size:10.5pt;margin-top:1.2mm}
+main{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm 5mm}
+section{border:.35mm solid #dcd8d0;border-radius:5mm;padding:3.6mm;display:grid;grid-template-columns:32mm 1fr;gap:4mm;align-items:start}
+.vue{width:32mm;height:62.4mm;border-radius:3.6mm;border:.7mm solid #17171a;object-fit:cover;object-position:top}
+h2{font-size:14pt;line-height:1.15;letter-spacing:-.012em;margin-bottom:2mm;display:flex;gap:2mm}h2 i{font-style:normal;flex:none;width:7mm;height:7mm;border-radius:50%;background:#e8b565;display:grid;place-items:center;font-size:11.5pt}
+ol{list-style:none;display:grid;gap:1.7mm}li b,p b{font-weight:700}.u{white-space:nowrap}.n{font-size:10pt;line-height:1.32;color:#55524c;margin-top:2mm}
+.bas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}.bas div{background:#f5f1e9;border-radius:4mm;padding:3.6mm 4mm;font-size:10.6pt;line-height:1.36}.bas h3{font-size:12pt;margin-bottom:1mm}
+footer{margin-top:auto;font-size:10pt;line-height:1.35;color:#3c3a36;border-top:.35mm solid #dcd8d0;padding-top:2.6mm}
+</style></head><body>
+<header><img class="leo" src="../../icones/512.png" alt=""><div><h1>Bienvenue dans NIVO</h1><p>Tes dates, ton stock et ton argent,<br>dans ton téléphone.</p></div><div class="qr"><img src="@@QR@@" alt="QR code vers NIVO"><b>Scanne pour commencer</b></div></header>
+<main>
+<section><img class="vue" src="@@a@@" alt=""><div><h2><i>1</i>Installe et connecte-toi</h2><ol><li>Scanne le <b>QR code</b> en haut avec l’appareil photo.</li><li><b>iPhone :</b> touche Partager, puis « Sur l’écran d’accueil ».<br><b>Android :</b> touche « Installer ».</li><li>Ouvre NIVO avec <b>son icône</b>.</li><li>Choisis <b>Google</b>, ou reçois un code par e-mail.</li></ol><p class="n">Google montre une adresse en « supabase.co » : c’est normal.</p></div></section>
+<section><img class="vue" src="@@b@@" alt=""><div><h2><i>2</i>Ajoute un produit</h2><ol><li>Touche <b>Ajouter</b>, puis <b>Scanner</b>.</li><li>Vise le code-barres.</li><li>Mets le <b>nombre</b> et la <b>date</b> écrite sur l’emballage.</li><li>Touche <b>Ajouter au stock</b>.</li></ol><p class="n">Produit pas reconnu ? Tape son nom une fois, NIVO s’en souviendra. Commence par le rayon frais.</p></div></section>
+<section><img class="vue" src="@@d@@" alt=""><div><h2><i>3</i>Traite les dates, chaque matin</h2><ol><li>Sur <b>Aujourd’hui</b>, touche <b>Commencer</b>.</li><li>Choisis le nombre.</li><li>Touche <b>Vendu</b>, <b class="u">Remiser −30 %</b> ou <b>Jeté</b>.</li></ol><p class="n">« À consommer jusqu’au » dépassé : on jette, toujours.<br>Une erreur ? Touche <b>Annuler</b> tout de suite.</p></div></section>
+<section><img class="vue" src="@@e@@" alt=""><div><h2><i>4</i>Note tes ventes</h2><ol><li>Sur <b>Aujourd’hui</b>, touche <b>Vente</b>.</li><li>Touche <b>Scanner à la suite</b> et passe tes produits.</li><li>Touche <b>Terminer</b>, puis vérifie les nombres.</li><li>Touche <b>Tout noter</b>.</li></ol><p class="n">Pareil avec <b>Perte</b> pour ce qui est cassé ou abîmé.</p></div></section>
+</main>
+<div class="bas"><div><h3>Tu as un employé ?</h3>Menu, <b>Mon équipe</b>, puis Inviter un employé. Il ne voit ni tes prix ni tes recettes.</div><div><h3>Une fois par semaine</h3>Menu, <b>Sauvegarder mes données</b>. Garde le fichier dans un endroit sûr.</div><div><h3>Un souci, une idée ?</h3>Menu, <b>Un souci ?</b><br>nivocorporation@gmail.com</div></div>
+<footer>NIVO n’est pas relié à ta caisse : le stock affiché est une <b>estimation</b>, d’après ce que tu notes. Il t’aide, mais ne remplace pas ton contrôle : <b>vérifie toujours la date sur l’emballage.</b><br>Adresse : nivo-stock.nivocorporation.workers.dev</footer>
+</body></html>
