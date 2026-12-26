@@ -20,7 +20,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `cerveau.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
 | `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |
 | `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
-| `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare Pages (branche `main`, aucune commande, dossier de sortie : la racine) |
+| `wrangler.jsonc`, `.assetsignore`, `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare |
 | `aide.js`, `donnees.html` | « Un souci ? », et la page sur les données personnelles (à relire dès qu'une donnée nouvelle est gardée) |
 | `scanner.js`, `produits.js`, `base/` | codes-barres et noms des produits |
 | `installe.js`, `sw.src.js`, `manifest.webmanifest` | installation, hors connexion, mises à jour |

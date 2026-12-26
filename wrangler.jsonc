@@ -1,0 +1,9 @@
+// Mise en ligne chez Cloudflare (Workers, fichiers seulement : aucun programme ne tourne, donc gratuit et sans limite de visites).
+// Le nom doit être exactement celui du projet dans le tableau de bord, sinon la mise en ligne échoue.
+{
+  "name": "nivo-stock",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}

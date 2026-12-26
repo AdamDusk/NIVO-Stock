@@ -1,0 +1,11 @@
+# ce qui n'a rien à faire sur le site
+.git
+.gitignore
+.nojekyll
+.wrangler
+node_modules
+outils
+serveur
+README.md
+sw.src.js
+wrangler.jsonc
