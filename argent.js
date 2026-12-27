@@ -28,6 +28,32 @@ const total=(S,a,b)=>{const dans=d=>d>=a&&d<=b,R=Object.entries(S.rec).filter(([
  return{rec,jours:R.length,sur:ecart(a,b)+1,ach,nach:A.length,dep,ndep:D.length,cat:Object.entries(cat).sort((x,y)=>y[1]-x[1]),jete:som(J,h=>h.v),njete:J.reduce((s,h)=>s+h.q,0),jsans:J.some(h=>h.v==null),
   marge,tva,taux:marge==null?null:Math.round(marge/(S.tva?rec/(1+S.tva.v/100):rec)*100),res:marge!=null&&D.length?c2(marge-dep):null,paye,solde:R.length||paye?c2(rec-paye):null}};
 
+/* période affichée : j jour, s semaine (du lundi au dimanche), m mois, a année ; k = 0 en cours, -1 celle d'avant… Celle en cours s'arrête aujourd'hui */
+const periode=(auj,g='m',k=0)=>{if(g=='m')return mois(auj,k);if(g=='j'){const d=plus(auj,k);return[d,d]}
+ if(g=='s'){const a=plus(auj,-((at(auj).getDay()+6)%7)+7*k),b=plus(a,6);return[a,b>auj?auj:b]}const y=+auj.slice(0,4)+k;return[y+'-01-01',k?y+'-12-31':auj]};
+/* ce qui se compare honnêtement : même durée juste avant ; un jour se compare au même jour de la semaine d'avant */
+const precedente=(auj,g='m',k=0)=>{if(g=='m')return avant(auj,k);const[a,b]=periode(auj,g,k);if(g!='a')return[plus(a,-7),plus(b,-7)];const y=+a.slice(0,4)-1;return[y+'-01-01',y+(b.slice(5)=='02-29'?'-02-28':b.slice(4))]};
+/* le résultat avec ce qui est noté, et ce qui manque pour qu'il soit juste. Rien n'est inventé : l'écran dit « provisoire » tant qu'il manque quelque chose */
+const resultat=t=>({m:c2(t.rec-t.ach-t.tva-t.dep),manque:[!t.jours&&'rec',!t.nach&&'ach',!t.ndep&&'dep'].filter(Boolean)});
+/* jours sans recette notée, depuis la toute première recette (avant, NIVO n'était pas là) et jusqu'à hier */
+const oublis=(S,a,b,auj)=>{const p=Object.keys(S.rec).sort()[0],L=[];if(!p)return L;const f=b<auj?b:plus(auj,-1);for(let d=a>p?a:p;d<=f;d=plus(d,1))if(S.rec[d]==null)L.push(d);return L};
+const ht=(S,m,k)=>S.tva?m/(1+S.tva[k]/100):m;
+/* coût des marchandises pour 100 € encaissés. Juste entre deux inventaires de la période, sinon estimé d'après les achats. Hors TVA si les taux sont connus */
+const coutMatiere=(S,a,b)=>{const i=inventaires(S),t=total(S,a,b);if(i&&i.b>=a&&i.b<=b&&i.a>=plus(a,-31))return{pct:Math.round(ht(S,i.cout,'a')/ht(S,i.rec,'v')*100),sur:1,a:i.a,b:i.b};
+ return t.rec>0&&t.ach>0?{pct:Math.round(ht(S,t.ach,'a')/ht(S,t.rec,'v')*100),sur:0}:null};
+const salaires=(S,a,b)=>{const m=som(S.dep.filter(x=>x.c=='salaire'&&x.d>=a&&x.d<=b),x=>x.m),t=total(S,a,b);return m?{m,pct:t.rec>0?Math.round(m/ht(S,t.rec,'v')*100):null}:null};
+/* recettes à atteindre dans le mois pour couvrir les dépenses. Les charges du mois pas encore tombées sont comptées ; la marge vient du mois et de celui d'avant */
+const seuil=(S,auj,k=0)=>{const[a,b]=mois(auj,k),t=total(S,a,b),u=total(S,mois(auj,k-1)[0],b),q=a.slice(0,7),reste=k?0:som(S.rep.filter(r=>r.der<q),r=>r.m),charges=c2(t.dep+reste);if(!charges||u.marge==null||u.marge<=0||u.jours<7)return null;const taux=u.marge/u.rec,m=c2(charges/taux);return{m,charges,reste,taux:Math.round(taux*100),fait:t.rec,pct:Math.min(100,Math.round(t.rec/m*100)),encore:Math.max(0,c2(m-t.rec))}};
+/* TVA : ce que les clients ont payé moins ce qui a été payé sur la marchandise, aux taux donnés par le commerçant */
+const tva=(S,a,b)=>{if(!S.tva)return null;const t=total(S,a,b);return{m:t.tva,col:c2(t.rec-ht(S,t.rec,'v')),ded:c2(t.ach-ht(S,t.ach,'a'))}};
+/* ce qui a été acheté, par rayon : d'après les produits ajoutés au stock avec leur prix (une facture, elle, ne dit pas ce qu'elle contient). 5 lignes au plus */
+const parRayon=(S,a,b)=>{const G={};for(const h of S.hist)if(h.k=='add'&&h.v>0&&!h.ex&&h.n&&h.d>=a&&h.d<=b){const r=rayon(S,h.n);G[r]=(G[r]||0)+h.v}const T=Object.entries(G).filter(x=>x[0]!='Autre').sort((x,y)=>y[1]-x[1]),L=T.slice(0,4),o=som(T.slice(4),x=>x[1])+(G.Autre||0),t=som(Object.values(G),x=>x);if(o)L.push(['Autres',o]);
+ return{total:t,L:L.map(([n,m])=>({n,m:c2(m),pct:Math.round(m/t*100)}))}};
+/* fournisseurs du plus gros au plus petit sur la période ; délai = jours entre la facture et le paiement, en moyenne */
+const parFournisseur=(S,a,b)=>{const L=S.ach.filter(x=>x.d>=a&&x.d<=b),t=som(L,x=>x.m),un=(id,A)=>{const m=som(A,x=>x.m);return{id,m,n:A.length,pct:t?Math.round(m/t*100):0}},ids=new Set(S.fou.map(f=>f.id)),sans=L.filter(x=>!ids.has(x.f));
+ return[...S.fou.map(f=>un(f.id,L.filter(x=>x.f==f.id))),...(sans.length?[un(null,sans)]:[])].sort((x,y)=>y.m-x.m)};
+const delai=(S,id)=>{const P=S.ach.filter(x=>x.f==id&&x.paye&&x.paye>=x.d);return P.length<2?null:Math.round(P.reduce((n,x)=>n+ecart(x.d,x.paye),0)/P.length)};
+
 /* factures pas encore payées, la plus urgente d'abord */
 const apayer=S=>S.ach.filter(x=>!x.paye).sort((x,y)=>(x.ech||'9999').localeCompare(y.ech||'9999'));
 
@@ -37,8 +63,10 @@ const mensuelles=(S,auj,uid)=>{let n=0;for(const r of S.rep){let[y,m]=r.der.spli
 /* prix d'achat vus à chaque ajout au stock : hausses, baisses et fournisseur le moins cher */
 const prix=S=>{const P={};for(const h of S.hist)if(h.k=='add'&&h.v!=null&&h.q>0&&!h.ex)(P[net(h.n)]??={n:h.n,L:[]}).L.push({d:h.d,p:c2(h.v/h.q),f:h.f||null});
  return Object.values(P).map(x=>{const L=x.L.slice().sort((a,b)=>a.d.localeCompare(b.d)),der=L.at(-1),av=L.slice(0,-1).reverse().find(y=>y.p!=der.p),F={};for(const y of L)if(y.f)F[y.f]=y;
-  const four=Object.entries(F).map(([f,y])=>({f:+f,p:y.p,d:y.d})).sort((a,b)=>a.p-b.p);return{n:x.n,L:L.length,p:der.p,d:der.d,f:der.f,av:av?.p??null,pct:av?Math.round((der.p-av.p)/av.p*100):null,four}})};
+  const pts=L.map(y=>y.p),four=Object.entries(F).map(([f,y])=>({f:+f,p:y.p,d:y.d})).sort((a,b)=>a.p-b.p);return{n:x.n,L:L.length,pts:pts.slice(-12),p:der.p,d:der.d,f:der.f,av:av?.p??null,pct:av?Math.round((der.p-av.p)/av.p*100):null,four}})};
 const hausses=S=>prix(S).filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct);
+/* hausses récentes de plus de 5 %, pas encore vues par le patron (S.hv garde celles déjà regardées) */
+const cleH=x=>net(x.n)+'|'+x.p,neuves=(S,auj)=>hausses(S).filter(x=>x.pct>5&&x.d>=plus(auj,-14)&&!(S.hv||[]).includes(cleH(x)));
 
 /* combien en reprendre : rythme de sortie noté sur 28 jours, seulement s'il y a assez de jours notés */
 // pendant un même affichage, les mêmes calculs ne sont faits qu'une fois (voir Pilotage.unefois)
@@ -133,5 +161,5 @@ const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace(
  const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:'')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
   ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
-return{TYPES,RAISON,RAYONS,net,montant,mois,avant,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
+return{TYPES,RAISON,RAYONS,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
 if(typeof module!='undefined')module.exports=Argent;
