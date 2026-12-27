@@ -45,11 +45,19 @@ const oral=p=>{let s=p.replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(RegExp
   .replace(/(\d) ?virgule ?(\d)/gi,'$1,$2').replace(/(\d) ?(?:centilitres?)\b/gi,'$1 cl').replace(/(\d) ?(?:millilitres?)\b/gi,'$1 ml').replace(/(\d) ?litres?\b/gi,'$1 L').replace(/(\d) ?(?:kilogrammes?|kilos?)\b/gi,'$1 kg').replace(/(\d) ?grammes?\b/gi,'$1 g')
   .replace(/\bpremier (?=janv|f[ée]v|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)/gi,'1 ').replace(/(\d) (?=[lL]$|[lL][ ,.])/g,'$1 ');
  return s.replace(/,? ?\b(?:s'il (?:te|vous) pla[iî]t|stp|svp|merci)\b/gi,' ').replace(/\s+/g,' ').trim()};
+const RESTE=RegExp(`^(?:bon |alors |ce soir )?(?:il )?(?:ne |n')?(?:me |m'en |nous |en )?reste(?:nt)?(?: plus)?(?: que| encore)? ((?:${nb})\\b.*)$`);
 const lire=(phrase,c)=>{phrase=oral(phrase);
  const s=net(phrase).replace(/(\d)[.,](\d{1,3})(?= ?(?:l|cl|ml|g|kg)\b)/g,'$1¤$2').replace(/\b(?:qui )?(?:(?:se )?perime|expire|finit|finissent)(?:nt|s)?(?= (?:le|au|dans|demain|apres|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|\d))/g,' ').replace(/\s+/g,' ').replace(/[!?.]+$/,'').trim(),L=c.produits;
  // choses à retenir
  const mem=phrase.trim().match(/^(?:retiens|note bien|souviens-toi)(?:\s+que)?\s+(.{3,})$/i)?.[1]||(/^(?:je suis|on est) (?:livre|ferme|ouvert)/.test(s)?phrase.trim():'');
  if(mem)return{etat:'happy',fiches:[{outil:'retenir',args:{fait:mem.replace(/[.!]+$/,'')}}],texte:'C’est bon, je m’en souviendrai.'};
+ // « il me reste 12 steaks et 3 coca » : on compte ce qui reste, la différence est sortie. Les dates les plus proches partent d'abord
+ const rs=!/\?\s*$/.test(phrase)&&s.match(RESTE);
+ if(rs){const F=[],T=[];let vu=0,non=0;for(const b of rs[1].split(RegExp(`(?:,| et | puis )\\s*(?=(?:${nb})\\b)`)).filter(Boolean)){const Q=quantite(b.trim()),nom=Q.reste.replace(/^\s*(?:de |d'|du |des )/,'').replace(/[.,;:]/g,' ').trim(),R=nom?cherche(nom,L):[],N=[...new Set(R.map(l=>l.nom))];if(Q.q==null||/^(?:jours?|euros?|semaines?|mois|heures?)\b/.test(nom))return null;
+   if(!R.length){non++;T.push(`Je ne trouve pas « ${joli(phrase,nom)} » dans ton stock.`);continue}if(N.length>1){non++;T.push(`Tu parles duquel : ${N.join(' ou ')} ?`);continue}
+   const B=R.filter(l=>!(l.mention=='DLC'&&l.jours<0)),n=B.reduce((t,l)=>t+l.quantite,0);let x=n-Q.q;if(x<0){non++;T.push(`Je n’en compte que ${n} pour « ${N[0]} ». Corrige le stock si tu en as plus.`);continue}if(!x){T.push(`${N[0]} : c’est déjà ce que j’ai noté.`);continue}
+   vu+=x;for(const l of B){if(x<1)break;const m=Math.min(x,l.quantite);F.push({outil:'preparer_traitement',args:{id:l.id,action:/fast/i.test(c.type)?'utilise':'vendu',quantite:m}});x-=m}}
+  return{etat:non&&!F.length?'thinking':'happy',...(F.length?{fiches:F}:{}),texte:[F.length?`Donc ${vu} ${/fast/i.test(c.type)?'utilisé':'vendu'}${vu>1?'s':''}. Vérifie et confirme.`:'',...T].filter(Boolean).join(' '),boutons:[{t:'Compter tout le stock',va:'reste'}]}}
  // questions simples sur le stock
  let m=s.match(/^(?:il )?(?:me |m'en )?(?:combien|reste|est-ce qu'il (?:me )?reste|j'ai encore|j'ai combien)\b(.*)$/);
  if(m&&!/\b(prix|marge|vendre|commander|coute)\b/.test(s)){const nom=m[1].replace(/\b(?:est-ce|que|qu'|il|me|m'en|reste|t-il|-t-il|ai-je|j'ai|encore|de|d'|du|en stock|des|la|le|les)\b ?/g,' ').replace(/[-']/g,' ').trim(),R=cherche(nom,L);
@@ -98,6 +106,9 @@ lire.argent=(phrase,c)=>{const p=oral(phrase),s=net(p).replace(/(\d) (?=\d{3}\b)
  if(four||!poste&&/\b(?:marchandises?|fournisseurs?|facture|grossiste)\b|\bachats?\b/.test(s)){let nom=four;if(!nom){const x=sans.match(/\b(?:chez|a|fournisseur|facture)\s+(?!payer\b|la\b|le\b|les\b|de\b|du\b|un)([a-z][a-z0-9' -]{1,30}?)(?=\s+(?:de|du|a|avant|pour|pas|le|hier)\b|\s*$)/);nom=x?joli(p,x[1]):''}return F('preparer_achat',{montant,fournisseur:nom,a_payer:du,echeance:du?j:undefined,date:passee})}
  if(poste&&/\b(?:depens\w*|paye\w*|regle\w*|coute\w*|facture|loyer|ajoute|note)\b/.test(s)||/\b(?:depense|depenses|depenser)\b|\b(?:j'ai|on a) (?:paye|regle|depense)\b/.test(s)){const note=poste?'':joli(p,sans.replace(/\b(?:ajoute|note|enregistre|j'ai|jai|on a|depense|paye|regle|une?|de|d'|du|des|pour|la|le|les|en|hier|aujourd'hui|euros?|nouvelle)\b|€/g,' ').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim());return F('preparer_depense',{montant,type:poste,note,date:passee})}
  return null};
-lire.oral=oral;return lire
+lire.oral=oral;
+// « il me reste 12 steaks » parle du stock, pas de l'argent qui reste
+lire.compte=p=>{const m=!/\?\s*$/.test(p)&&net(oral(p)).match(RESTE);return!!m&&!/^(?:\S+ )(?:€|euros?|balles|jours?|semaines?|mois)(?![a-z])|^\d+ ?€/.test(m[1])};
+return lire
 })();
 if(typeof module!='undefined')module.exports=Comprendre;

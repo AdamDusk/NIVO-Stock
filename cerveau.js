@@ -54,8 +54,8 @@ const Cerveau=(()=>{
   async demander(question,c,outils){
    if(rapide[question]){await new Promise(r=>setTimeout(r,350));return rapide[question](c)}
    const k=Reponses.carnet(question,c);if(k){await new Promise(r=>setTimeout(r,350));return k}
-   if(c.employe&&(Comprendre.argent(question,c)||finances(question,c))){await new Promise(r=>setTimeout(r,350));return{etat:'speaking',texte:'L’argent, c’est ton patron qui le suit. Moi, je t’aide pour le stock et les dates.',boutons:[{t:'Que faire maintenant ?',demande:'Conseils'},{t:'Voir le stock',va:'stock'}]}}
-   const u=!Comprendre.argent(question,c)&&(finances(question,c)||usuel(question,c));if(u){await new Promise(r=>setTimeout(r,350));return u}
+   if(c.employe&&!Comprendre.compte(question)&&(Comprendre.argent(question,c)||finances(question,c))){await new Promise(r=>setTimeout(r,350));return{etat:'speaking',texte:'L’argent, c’est ton patron qui le suit. Moi, je t’aide pour le stock et les dates.',boutons:[{t:'Que faire maintenant ?',demande:'Conseils'},{t:'Voir le stock',va:'stock'}]}}
+   const u=!Comprendre.argent(question,c)&&!Comprendre.compte(question)&&(finances(question,c)||usuel(question,c));if(u){await new Promise(r=>setTimeout(r,350));return u}
    const o=Comprendre.argent(question,c)||Comprendre(question,c);
    if(o){await new Promise(r=>setTimeout(r,300));for(const f of o.fiches||[])await outils.find(x=>x.name==f.outil).execute(f.args);return o}
    const v=Savoir(question,c);if(v){await new Promise(r=>setTimeout(r,350));return v}

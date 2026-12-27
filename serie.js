@@ -2,7 +2,7 @@
    Ce n'est pas une caisse : rien n'est encaissé, on dit seulement au stock ce qui est parti. Les dates les plus proches sortent d'abord.
    Rien n'est noté avant « Tout noter ». Serie(env) reçoit les outils d'app.js. */
 const Serie=e=>{
-const{esc,pl,ic,I,net,toast}=e,S=()=>e.S();let k='ok',L=[],r='';
+const{esc,uni,pl,ic,I,net,toast}=e,S=()=>e.S();let k='ok',L=[],r='';
 const mort=l=>e.dead(l),lots=n=>S().lots.filter(l=>net(l.n)==net(n)&&!(k=='ok'&&mort(l))).sort((a,b)=>mort(b)-mort(a)||a.e.localeCompare(b.e)),reste=n=>lots(n).reduce((s,l)=>s+l.q,0);
 const total=()=>L.reduce((s,x)=>s+x.q,0),mot=n=>k=='jet'?pl(n,'jeté'):pl(n,e.ff()?'utilisé':'vendu');
 /* un code lu : renvoie ce que le scanner affiche */
@@ -14,7 +14,7 @@ const lu=async c=>{const s=S();let n=s.codes[e.cle(c)];
 const lance=g=>{if(g!=k){L=[];r=''}k=g;e.scanner(lu,{titre:g=='jet'?'Scanne ce que tu jettes':e.ff()?'Scanne ce que tu utilises':'Scanne ce que tu vends',n:total(),fin:()=>{if(L.length)montre()}},g)};
 const texte=n=>ic(I.code)+(n?`Reprendre ma liste (${n})`:'Scanner à la suite'),derriere=()=>{const b=document.querySelector('[data-serie]');if(b)b.innerHTML=texte(total())};
 const montre=()=>{L=L.filter(x=>reste(x.n));derriere();if(L.length)e.montre({b:'serie',x:{}})};
-const panneau=()=>`<h2 id="st" tabindex="-1">${mot(total())} ?</h2><p class="s">Vérifie les nombres. Rien n’est encore noté.</p><ul class="srl">${L.map((x,i)=>`<li class="${x.q?'':'zero'}"><div><strong>${esc(x.n)}</strong><span class="s">${reste(x.n)} en stock</span></div><div class="pas"><button data-sq="-1" data-i="${i}" aria-label="Un de moins">${ic(I.moins)}</button><input data-i="${i}" inputmode="numeric" maxlength="4" aria-label="Quantité : ${esc(x.n)}" value="${x.q}"><button data-sq="1" data-i="${i}" aria-label="Un de plus">${ic(I.plus)}</button></div></li>`).join('')}</ul>
+const panneau=()=>`<h2 id="st" tabindex="-1">${mot(total())} ?</h2><p class="s">Vérifie les nombres. Rien n’est encore noté.</p><ul class="srl">${L.map((x,i)=>`<li class="${x.q?'':'zero'}"><div><strong>${uni(x.n)}</strong><span class="s">${reste(x.n)} en stock</span></div><div class="pas"><button data-sq="-1" data-i="${i}" aria-label="Un de moins">${ic(I.moins)}</button><input data-i="${i}" inputmode="numeric" maxlength="4" aria-label="Quantité : ${esc(x.n)}" value="${x.q}"><button data-sq="1" data-i="${i}" aria-label="Un de plus">${ic(I.plus)}</button></div></li>`).join('')}</ul>
  ${k=='jet'?`<div class="sug cen" role="group" aria-label="Pourquoi">${Object.entries(Argent.RAISON).map(([v,t])=>`<button data-sr="${v}" aria-pressed="${r==v}">${t}</button>`).join('')}</div>`:''}<div class="act"><button class="p" data-sz="ok" ${total()?'':'disabled'}>Tout noter</button><button class="one" data-sz="plus">Scanner encore</button></div><div class="bas"><button class="t x" data-sz="vide">Ne rien noter</button></div>`;
 const maj=()=>{derriere();e.sh.querySelector('h2').textContent=mot(total())+'\u00a0?';e.sh.querySelector('[data-sz=ok]').disabled=!total();e.sh.querySelectorAll('.srl li').forEach((li,i)=>li.classList.toggle('zero',!L[i].q))};
 const regle=(i,v)=>{const m=reste(L[i].n);L[i].q=Math.max(0,Math.min(m,v));if(v>m)toast(`Il n’en reste que ${m} dans NIVO.`);maj();return L[i].q};
