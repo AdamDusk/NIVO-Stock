@@ -10,14 +10,14 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
-`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 ## Fichiers
 | Fichier | Rôle |
 |---|---|
 | `app.js` | écrans, stock, dates |
 | `gestion.js`, `argent.js` | recettes, dépenses, achats, marge, sauvegarde |
-| `cerveau.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
+| `cerveau.js`, `reponses.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
 | `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |
 | `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
 | `wrangler.jsonc`, `.assetsignore`, `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare |

@@ -35,10 +35,10 @@ const quand=j=>j<0?'date dépassée':j==0?'dernier jour':j==1?'demain':'dans '+j
 const UN={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,vingts:20,trente:30,quarante:40,cinquante:50,soixante:60,cent:100,cents:100,mille:1000};
 const MOT=Object.keys(UN).sort((a,b)=>b.length-a.length).join('|');
 const lireNombre=w=>{let t=0,c=0;for(const x of w){const v=UN[x];if(v==1000){t+=(c||1)*1000;c=0}else if(v==100)c=(c||1)*100;else if(v==20&&c%100==4)c+=76;else c+=v}return t+c};
-const oral=p=>{let s=p.replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(RegExp(`(?<![\\p{L}\\d'])(?:${MOT})(?:(?:[- ]et[- ]|[- ])(?:${MOT}))*(?![\\p{L}'])(?! up\\b)`,'giu'),m=>{const w=net(m).split(/[- ]/).filter(x=>x!='et');
+const oral=p=>{let s=p.replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(RegExp(`(^|[^\\p{L}\\d'])((?:${MOT})(?:(?:[- ]et[- ]|[- ])(?:${MOT}))*)(?![\\p{L}'])(?! up\\b)`,'giu'),(_,av,m)=>{const w=net(m).split(/[- ]/).filter(x=>x!='et');
   // « deux cinq » n'est pas un nombre : on ne regroupe que ce qui se dit ensemble
   const bon=w.every((x,i)=>!i||UN[x]>=100||UN[w[i-1]]>=20&&UN[x]<20||UN[w[i-1]]>=100||UN[x]==20&&UN[w[i-1]]==4||UN[w[i-1]]==10&&UN[x]>6&&UN[x]<10);
-  if(w.length==1&&UN[w[0]]==1)return m;return bon?String(lireNombre(w)):w.map(x=>UN[x]).join(' ')});
+  if(w.length==1&&UN[w[0]]==1)return av+m;return av+(bon?String(lireNombre(w)):w.map(x=>UN[x]).join(' '))});
  const U='(litres?|l|kilos?|kilogrammes?|kg)';
  s=s.replace(/\b(?:un |1 )?demi[- ]litres?\b/gi,'50 cl').replace(/\b(?:un |1 )?demi[- ](?:kilos?|kg)\b|\bune livre\b/gi,'500 g').replace(RegExp(`\\bune? (?=${U}\\b|gramme|centilitre)`,'gi'),'1 ')
   .replace(RegExp(`\\b(\\d+) ?${U} (?:et )?(?:demie?|1/2)\\b`,'gi'),'$1,5 $2').replace(RegExp(`\\b(\\d) ?${U} (\\d{1,2})\\b(?! ?(?:${MOIS.join('|')}|fevrier|décembre|février|août|cl|g|kg|l|ml|x|/|jours?))`,'gi'),(m,a,u,b)=>`${a},${b.replace(/0$/,'')||'0'} ${u}`)
@@ -84,9 +84,13 @@ const lire=(phrase,c)=>{phrase=oral(phrase);
 /* ordres d'argent : « ajoute une dépense de 45 € électricité », « recette du jour 420 », « facture Metro 300 euros à payer ». Rien n'est écrit sans Confirmer. */
 const POSTES=[['loyer',/\bloyers?\b|\bbail\b/],['energie',/electricite|\bedf\b|engie|\bgaz\b|\beau\b|energie/],['salaire',/salaires?|\bpaie\b|\bpayes? (?:de|d')|employes?|urssaf/],['tel',/telephone|internet|forfait|\bbox\b/],['assur',/assurances?|mutuelle/],['impot',/impots?|taxes?|\btva\b|\bcfe\b/],['materiel',/materiel|reparation|entretien|frigo|outils?|nettoyage|menage|travaux/],['transport',/essence|gasoil|diesel|parking|transport|livraison|camion|peage/]];
 lire.argent=(phrase,c)=>{const p=oral(phrase),s=net(p).replace(/(\d) (?=\d{3}\b)/g,'$1');if(/\?\s*$/.test(phrase)||/^(?:combien|quel|quelle|quoi|comment|pourquoi|est-ce|montre|ou )/.test(s))return null;
- const m=s.match(/(\d{1,7})(?:[.,](\d{1,2}))?\s?(?:€|euros?\b|e\b|balles\b)(?:\s?(?:et )?(\d{1,2})\b(?! ?(?:janv|fev|mars|avr|mai|juin|juil|aou|sept|oct|nov|dec|[/.-]\d|jours?)))?/)||(/\b(?:recette|depense|encaisse)\b/.test(s)?s.match(/\b(\d{1,7})(?:[.,](\d{1,2}))?(?![\d/]| ?(?:janv|fev|mars|avr|mai|juin|juil|aou|sept|oct|nov|dec|jours?))/):null);
+ // « le 12 », « du 1er » : un jour, pas un montant. Sans (?<=…), que les iPhone d'avant iOS 16.4 ne lisent pas
+ const jour=s.replace(/\b(?:le|du|au) \d{1,2}(?:er)?\b(?![.,]\d)|\b1er\b/g,x=>x.replace(/\d/g,'#'));
+ const m=s.match(/(\d{1,7})(?:[.,](\d{1,2}))?\s?(?:€|euros?\b|e\b|balles\b)(?:\s?(?:et )?(\d{1,2})\b(?! ?(?:janv|fev|mars|avr|mai|juin|juil|aou|sept|oct|nov|dec|[/.-]\d|jours?)))?/)||(/\b(?:recette|depense|encaisse)\b/.test(s)||/^(?:(?:ajoute|note|enregistre) )?(?:une? |la |l')?(?:facture|achat)\b(?!.*\bnumero\b)[^\d]*\d{1,6}(?:[.,]\d{1,2})?(?: (?:a payer|pas payee?|payee?|hier))?$/.test(s)?jour.match(/\b(\d{1,7})(?:[.,](\d{1,2}))?(?![\d/]| ?(?:janv|fev|mars|avr|mai|juin|juil|aou|sept|oct|nov|dec|jours?))/):null);
  const vide=/^(?:ajoute|note|enregistre|je veux (?:ajouter|noter)|nouvelle?)\b.*\b(?:depense|recette|achat de marchandises?|facture)\b/.test(s);if(!m&&!vide)return null;
- const montant=m?+(m[1]+'.'+(m[2]||m[3]||'0').padEnd(2,'0')):null,sans=m?s.replace(m[0],' '):s;let j;if(/\bhier\b/.test(s)){j=iso(plus(-1))}else{const D=date(sans);j=D.date}
+ const montant=m?+(m[1]+'.'+(m[2]||m[3]||'0').padEnd(2,'0')):null,sans=m?s.slice(0,m.index)+' '+s.slice(m.index+m[0].length):s;let j;if(/\bhier\b/.test(s)){j=iso(plus(-1))}else{const D=date(sans);j=D.date;
+  // « le 12 », « du 1er » : le dernier passé, ou le prochain pour une facture à payer
+  const x=!j&&sans.match(/\b(?:le|du|au) (\d{1,2}|premier)(?:er)?\b(?![/.,-]\d)/);if(x){const k=parseInt(x[1])||1,du=/a payer|echeance|avant|pour le/.test(s),t=plus(0),a=t.getDate();if(k<32){const d=new Date(t.getFullYear(),t.getMonth()+(du&&k<a?1:!du&&k>a?-1:0),k,12);if(d.getDate()==k)j=iso(d)}}}
  if(j&&j>iso(plus(0))){const d=new Date(j+'T12:00');const passe=/\bavant\b|a payer|echeance|pour le/.test(s);if(!passe){if(JOURS.some(x=>sans.includes(x)))d.setDate(d.getDate()-7);else d.setFullYear(d.getFullYear()-1);j=iso(d)}}
  const F=(outil,args)=>({etat:'happy',fiches:[{outil,args}],texte:montant==null?'Mets le montant et confirme.':'C’est prêt. Vérifie et confirme.'}),passee=j&&j<=iso(plus(0))?j:undefined;
  const poste=POSTES.find(x=>x[1].test(s))?.[0],four=(c.argent?.fournisseurs||[]).find(f=>(' '+net(sans)+' ').includes(' '+net(f)+' ')),du=/\b(?:a payer|pas (?:encore )?paye\w*|impaye\w*|je dois)\b/.test(s);
