@@ -15,6 +15,8 @@ const plus=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)},ecart=(
 /* « 1 250,50 € » → 1250.5 ; tout ce qui est ambigu est refusé (null) */
 const montant=(v,zero)=>{const t=String(v??'').replace(/[\s\u00a0\u202f€]/g,'');if(!/^\d{1,7}([.,]\d{1,2})?$/.test(t))return null;const n=parseFloat(t.replace(',','.'));return n>0||zero?n:null};
 const TYPES={loyer:'Loyer',energie:'Électricité, eau',salaire:'Salaires',tel:'Téléphone, internet',assur:'Assurance',impot:'Impôts, taxes',materiel:'Matériel, entretien',transport:'Transport',autre:'Autre'};
+/* catégories d'un achat (facultatif) : cinq au plus. « Viandes » en fast-food, « Frais » en épicerie : même case */
+const CATS={viande:'Viandes',boisson:'Boissons',epicerie:'Épicerie',emballage:'Emballages',autre:'Autres'},MODES={carte:'Carte',especes:'Espèces',virement:'Virement',prelevement:'Prélèvement',cheque:'Chèque'},nomCat=(S,k)=>k=='viande'&&S.a.type!='ff'?'Frais':CATS[k]||'';
 const RAISON={date:'Date passée',abime:'Abîmé',vol:'Volé',autre:'Autre'};
 
 /* mois k : 0 = en cours, -1 = le précédent… ; le mois en cours s'arrête aujourd'hui */
@@ -49,6 +51,11 @@ const tva=(S,a,b)=>{if(!S.tva)return null;const t=total(S,a,b);return{m:t.tva,co
 /* ce qui a été acheté, par rayon : d'après les produits ajoutés au stock avec leur prix (une facture, elle, ne dit pas ce qu'elle contient). 5 lignes au plus */
 const parRayon=(S,a,b)=>{const G={};for(const h of S.hist)if(h.k=='add'&&h.v>0&&!h.ex&&h.n&&h.d>=a&&h.d<=b){const r=rayon(S,h.n);G[r]=(G[r]||0)+h.v}const T=Object.entries(G).filter(x=>x[0]!='Autre').sort((x,y)=>y[1]-x[1]),L=T.slice(0,4),o=som(T.slice(4),x=>x[1])+(G.Autre||0),t=som(Object.values(G),x=>x);if(o)L.push(['Autres',o]);
  return{total:t,L:L.map(([n,m])=>({n,m:c2(m),pct:Math.round(m/t*100)}))}};
+/* les achats par catégorie, d'après les factures classées ; null si moins de la moitié du montant est classée */
+const parCategorie=(S,a,b)=>{const L=S.ach.filter(x=>x.d>=a&&x.d<=b),C=L.filter(x=>CATS[x.cat]),t=som(C,x=>x.m);if(!t||t<som(L,x=>x.m)/2)return null;
+ return{total:t,n:C.length,sur:L.length,L:Object.keys(CATS).map((k,i)=>({k,i,n:nomCat(S,k),m:som(C.filter(x=>x.cat==k),x=>x.m)})).filter(x=>x.m).sort((x,y)=>y.m-x.m).map(x=>({...x,pct:Math.round(x.m/t*100)}))}};
+/* ticket moyen : seulement sur les jours où la recette et le nombre de tickets sont notés */
+const ticket=(S,a,b)=>{const J=Object.entries(S.tk||{}).filter(([d,n])=>d>=a&&d<=b&&n>0&&S.rec[d]>0),n=J.reduce((s,x)=>s+x[1],0);return n?{m:c2(som(J,x=>S.rec[x[0]])/n),n,jours:J.length}:null};
 /* fournisseurs du plus gros au plus petit sur la période ; délai = jours entre la facture et le paiement, en moyenne */
 const parFournisseur=(S,a,b)=>{const L=S.ach.filter(x=>x.d>=a&&x.d<=b),t=som(L,x=>x.m),un=(id,A)=>{const m=som(A,x=>x.m);return{id,m,n:A.length,pct:t?Math.round(m/t*100):0}},ids=new Set(S.fou.map(f=>f.id)),sans=L.filter(x=>!ids.has(x.f));
  return[...S.fou.map(f=>un(f.id,L.filter(x=>x.f==f.id))),...(sans.length?[un(null,sans)]:[])].sort((x,y)=>y.m-x.m)};
@@ -148,18 +155,19 @@ const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!
  const nb=(src)=>Object.fromEntries(O(src).map(([k,v])=>[k,NB(v)]).filter(x=>x[1]!=null&&x[1]>=0));S.min=nb(o.min);S.pv=nb(o.pv);S.ray=Object.fromEntries(O(o.ray).map(([k,v])=>[k,T(v,30)]));S.codes=Object.fromEntries(O(o.codes).filter(([k])=>/^\d{4,16}$/.test(k)).map(([k,v])=>[k,T(v,80)]));
  S.cat=Object.fromEntries(O(o.cat).filter(([,c])=>c&&c.n).map(([k,c])=>[k,{n:T(c.n,80),t:c.t=='DLC'?'DLC':'DDM',p:NB(c.p),...(E(c.f)?{f:c.f}:{})}]));
  S.rec=Object.fromEntries(O(o.rec).filter(([k,v])=>DT(k)&&NB(v)>=0&&NB(v)!=null).map(([k,v])=>[k,NB(v)]));
- S.fou=L(o.fou).map(f=>({id:E(f?.id),n:T(f?.n,40),tel:T(f?.tel,20),j:T(f?.j,40)})).filter(f=>f.id&&f.n);
+ S.tk=Object.fromEntries(O(o.tk).filter(([k,v])=>S.rec[k]!=null&&Number.isInteger(v)&&v>0&&v<1e5));
+ S.fou=L(o.fou).map(f=>({id:E(f?.id),n:T(f?.n,40),tel:T(f?.tel,20),j:T(f?.j,40),...(f?.mail?{mail:T(f.mail,80)}:{})})).filter(f=>f.id&&f.n);
  const cat=c=>Object.hasOwn(TYPES,c)?c:'autre';S.dep=L(o.dep).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),c:cat(x?.c),n:T(x?.n,60),...(E(x?.r)?{r:x.r}:{}),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
  S.rep=L(o.rep).map(x=>({id:E(x?.id),m:NB(x?.m),c:cat(x?.c),n:T(x?.n,60),j:Math.max(1,Math.min(31,Math.round(NB(x?.j)||1))),der:/^20\d\d-(0[1-9]|1[0-2])$/.test(x?.der)?x.der:null})).filter(x=>x.id&&x.m>0&&x.der);
- S.ach=L(o.ach).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),f:E(x?.f),paye:DT(x?.paye),ech:DT(x?.ech),num:T(x?.num,30),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
+ S.ach=L(o.ach).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),f:E(x?.f),paye:DT(x?.paye),ech:DT(x?.ech),num:T(x?.num,30),...(Object.hasOwn(CATS,x?.cat)?{cat:x.cat}:{}),...(Object.hasOwn(MODES,x?.mp)?{mp:x.mp}:{}),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
  S.cde=L(o.cde).map(c=>({id:E(c?.id),d:DT(c?.d),f:E(c?.f),L:L(c?.L).map(l=>({n:T(l?.n,80),q:Math.max(0,Math.min(99999,Math.round(NB(l?.q)||0)))})).filter(l=>l.n&&l.q),rec:DT(c?.rec)})).filter(c=>c.id&&c.d&&c.L.length);
  S.inv=L(o.inv).map(x=>({d:DT(x?.d),v:NB(x?.v),q:NB(x?.q)||0,ec:NB(x?.ec)||0,sans:NB(x?.sans)||0})).filter(x=>x.d&&x.v!=null);
  const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
 
 /* tableau pour Excel : point-virgule, virgule décimale, et aucune cellule qui se prendrait pour une formule */
 const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace('.',',');v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},M={ok:S.a.type=='ff'?'Utilisé':'Vendu',jet:'Jeté',add:'Ajouté au stock',inv:'Écart d’inventaire'};
- const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:'')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
+ const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,S.tk?.[d]?S.tk[d]+' tickets':'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,[x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:''),MODES[x.mp],nomCat(S,x.cat)].filter(Boolean).join(', ')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
   ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
-return{TYPES,RAISON,RAYONS,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
+return{TYPES,CATS,MODES,nomCat,parCategorie,ticket,RAISON,RAYONS,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
 if(typeof module!='undefined')module.exports=Argent;

@@ -29,7 +29,7 @@ const DATA={epi:[['Jambon blanc 4 tranches','DLC',-1,2,2.1],['Yaourt nature x4',
 ff:[['Tomates coupées (bac)','DLC',-1,1,3.1],['Sauce blanche (bac)','DLC',0,1,4.2],['Poulet mariné (bac)','DLC',0,2,9.5],['Salade émincée (bac)','DLC',1,2,2.8],['Steaks décongelés','DLC',1,14,.9],['Fromage râpé (sachet)','DLC',3,2,6.4],['Pains burger (sachet)','DDM',12,1,2.6]]};
 const KEY='nivo-apercu-1';
 const exemples=t=>DATA[t].map(x=>({id:uid(),n:x[0],t:x[1],e:iso(day(x[2])),q:x[3],p:x[4],ex:1}));
-const fresh=()=>({v:2,day:now(),nid:1000,step:0,a:{},draft:'',done:0,lots:[],hist:[],out:[],buy:[],min:{},cat:{},codes:{},mem:[],h:[],note:'',form:null,per:'j',rec:{},dep:[],rep:[],fou:[],ach:[],cde:[],inv:[],cpt:null,ray:{},pv:{},sauve:'',tva:null});
+const fresh=()=>({v:2,day:now(),nid:1000,step:0,a:{},draft:'',done:0,lots:[],hist:[],out:[],buy:[],min:{},cat:{},codes:{},mem:[],h:[],note:'',form:null,per:'j',rec:{},tk:{},dep:[],rep:[],fou:[],ach:[],cde:[],inv:[],cpt:null,ray:{},pv:{},sauve:'',tva:null});
 // données illisibles : elles sont mises de côté telles quelles, jamais écrasées par un NIVO vide
 let S;{const t=(()=>{try{return localStorage.getItem(KEY)}catch{}})();if(t)try{S=Memoire.ouvre(t)}catch{try{localStorage.setItem(KEY+'-abime',t)}catch{}}}
 const uid=()=>++S.nid;
@@ -74,7 +74,7 @@ const ajouter=(n,t,e,q,p,f)=>{n=complet(n);const m=manque(n,t,e)||(t=='DLC'&&jou
 const cle=c=>c.length==13&&c[0]=='2'?c.slice(0,7):c;
 const corriger=(l,c)=>{const m=manque(c.n,c.t,c.e);if(m)return m;if(c.e!=l.e||c.t!=l.t)delete l.ok;if(net(c.n)!=net(l.n)&&!S.lots.some(x=>x!=l&&net(x.n)==net(l.n)))for(const o of[S.pv,S.ray,S.min]){const a=net(l.n),b=net(c.n);if(a in o){o[b]??=o[a];delete o[a]}}if(c.n!=l.n)for(const k in S.codes)if(net(S.codes[k])==net(l.n)&&!S.lots.some(x=>x!=l&&net(x.n)==net(l.n)))S.codes[k]=c.n;const w=c.q-l.q;Object.assign(l,c);connu(c.n,c.t,c.p);note('cor',c.n,c.q,null,l.ex,lien(l,w));return''};
 const veut=n=>{if(!S.buy.some(x=>net(x)==net(n)))S.buy.push(n);S.out=S.out.filter(x=>net(x)!=net(n))};
-let gel=0;const snap=()=>{const K=['lots','hist','out','buy','min','cat','form','codes','rec','dep','rep','fou','ach','cde','inv','cpt','ray','pv'],w=JSON.stringify(K.map(k=>k=='hist'?Memoire.serre(S.hist):S[k])),cu=S.cu;gel=Date.now()+5500;return()=>{gel=0;if(S.cu!==cu)return toast('Trop tard pour annuler : c’est déjà en ligne.');JSON.parse(w).forEach((v,i)=>S[K[i]]=K[i]=='hist'?Memoire.deplie(v):v);draw()}};
+let gel=0;const snap=()=>{const K=['lots','hist','out','buy','min','cat','form','codes','rec','dep','rep','fou','ach','cde','inv','cpt','ray','pv','tk','tkon'],w=JSON.stringify(K.map(k=>k=='hist'?Memoire.serre(S.hist):S[k])),cu=S.cu;gel=Date.now()+5500;return()=>{gel=0;if(S.cu!==cu)return toast('Trop tard pour annuler : c’est déjà en ligne.');JSON.parse(w).forEach((v,i)=>S[K[i]]=K[i]=='hist'?Memoire.deplie(v):v);draw()}};
 
 /* --- Presque fini : seuil réglable produit par produit --- */
 const seuil=n=>S.min[net(n)]??(ff()?1:2);
@@ -318,7 +318,7 @@ const petit=()=>{const n=cur.bas||cur.achat;return`<h2 id="st" tabindex="-1">${e
 // quantité baissée à la main : on demande où c'est parti, sinon le bilan ne le saurait pas
 const moins=()=>{const m=cur.moins;return`<h2 id="st" tabindex="-1">${m.q} de moins en stock</h2><p>${esc(m.n)}. ${m.q>1?'Où sont-ils passés':'Où est-il passé'} ? Je le note dans ton bilan.</p><div class="act">${m.jete?'':`<button class="p" data-mv="ok">${USE()}${m.q>1?'s':''}</button>`}<button class="${m.jete?'p':'x one'}" data-mv="jet">Jeté${m.q>1?'s':''}</button><button class="one" data-mv="">Erreur de saisie</button></div>`};
 const fill=()=>{const ed=cur.c||cur.moi||cur.plus||cur.avis||cur.g||cur.b||cur.k||B.grand();sh.classList.toggle('ed',!!ed);sh.innerHTML='<div class="grip"><button data-ferme aria-label="Fermer">'+ic(B.PI.x)+'</button></div>'+(cur.k?Compte.panneau():cur.b?B.panneau():cur.g?G.panneau():cur.moins?moins():cur.moi?moi():cur.plus?menu():cur.avis?avisP():cur.quoi?quoi():cur.l?(cur.c?edition():fiche()+(B.grand()?B.infos(cur.l):'')):petit());sh.scrollTop=0;dates()};
-const montre=c=>{cur=c;hush();fill();const was=sh.hidden;sh.hidden=dim.hidden=false;H=haut();if(was){y=H;vy=0}put();lock(true);spring(0);$('st').focus({preventScroll:true})};
+const montre=c=>{cur=c;hush();fill();const was=sh.hidden;sh.hidden=dim.hidden=false;sh.scrollTop=0;H=haut();if(was){y=H;vy=0}put();lock(true);spring(0);$('st').focus({preventScroll:true})};
 const copie=l=>({n:couper(l.n).b,v:couper(l.n).v,u:couper(l.n).u,t:l.t,e:l.e,q:l.q,p:l.p==null?'':String(l.p).replace('.',','),min:seuil(l.n),pv:S.pv[net(l.n)]==null?'':String(S.pv[net(l.n)]).replace('.',','),ry:Argent.rayon(S,l.n)});
 const open=(id,ed)=>{const l=S.lots.find(x=>x.id==id);if(l)montre({l,q:choix=='ok'?1:l.q,...(ed||filtre=='prix'?{c:copie(l),seul:1}:{})})};
 const suite=()=>{while(cur.file?.length){const l=S.lots.find(x=>x.id==cur.file[0]);cur.file=cur.file.slice(1);if(l){cur={l,q:l.q,file:cur.file,tot:cur.tot};fill();H=haut();if(!calm())[...sh.children].slice(1).forEach(x=>x.animate([{opacity:0,transform:'translateX(28px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}));$('st').focus({preventScroll:true});return true}}return false};
