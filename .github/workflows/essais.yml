@@ -1,0 +1,49 @@
+# Tous les essais, à chaque envoi. Gratuit : le dépôt est public.
+# Pas ici : outils/compte.js et serveur/essais.js, qui demandent une base Supabase locale.
+name: Essais
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: essais-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  TZ: Europe/Paris
+  NIVO_ESSAIS: /tmp/nivo
+jobs:
+  calculs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: La version est à jour
+        run: node outils/version.js verifie
+      - name: Calculs, sans navigateur
+        run: node outils/tous.js sans-ecran
+  ecrans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lot:
+          - accueil bureau t6 flash clavier
+          - t5 t7 appli date serie
+          - t8 bilan clair t9 barre reste semaine ventes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Navigateur d'essai
+        run: |
+          mkdir -p /tmp/outil /tmp/nivo && cd /tmp/outil && npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Écrans
+        env: { NODE_PATH: /tmp/outil/node_modules }
+        run: node outils/tous.js ${{ matrix.lot }}
