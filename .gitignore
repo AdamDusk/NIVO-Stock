@@ -5,3 +5,4 @@ node_modules/
 # planches de contrôle du site, jamais en ligne
 vitrine/pl-*
 __pycache__/
+vitrine/grandbilan-clair*
