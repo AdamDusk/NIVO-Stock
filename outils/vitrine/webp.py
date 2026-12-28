@@ -14,7 +14,9 @@ def range_(im, nom, w):
 
 
 for f in sorted(glob.glob(os.path.join(S, '*-light.png')) + glob.glob(os.path.join(S, '*-dark.png'))):
-    n, m = os.path.basename(f)[:-4].rsplit('-', 1); im = Image.open(f).convert('RGB')
+    n, m = os.path.basename(f)[:-4].rsplit('-', 1)
+    if n.split('-')[0] in ('pl', 's'): continue  # planches de contrôle, pas des captures
+    im = Image.open(f).convert('RGB')
     if n == 'leo':  # la discussion avec Léo est noire dans les deux modes : une image suffit
         if m == 'light': range_(im, 'leo', 780)
         continue

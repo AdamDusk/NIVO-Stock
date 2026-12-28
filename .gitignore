@@ -2,3 +2,6 @@
 node_modules/
 *.log
 .wrangler/
+# planches de contrôle du site, jamais en ligne
+vitrine/pl-*
+__pycache__/
