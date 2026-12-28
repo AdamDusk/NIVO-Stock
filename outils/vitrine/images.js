@@ -16,26 +16,35 @@ const etat = () => {
   return { v: 2, day: D, nid: 900, step: 4, done: 1, note: D, sauve: D, a: { nom: 'Alex', shop: 'Le marché d’Alex', type: 'epi', need: 'tout' }, hist, rec,
     dep: [{ id: 300, d: '2027-01-05', m: 780, c: 'loyer', n: '' }, { id: 301, d: '2026-12-05', m: 780, c: 'loyer', n: '' }], rep: [], buy: [], codes: { '3000000000014': 'Lait frais 1 L' },
     fou: [{ id: 10, n: 'Grossiste du matin', tel: '', j: 'mardi' }, { id: 11, n: 'Crèmerie centrale', tel: '', j: 'jeudi' }],
-    ach: [{ id: 100, d: J(-2), m: 412.3, f: 10, paye: J(-2), num: 'F-1042' }, { id: 101, d: J(-5), m: 186.4, f: 11, paye: J(-5), num: '887' }, { id: 102, d: J(-9), m: 365, f: 10, paye: J(-9), num: 'F-1031' }, { id: 103, d: J(-20), m: 540, f: 10, paye: J(-20), num: 'F-1019' }],
+    ach: [{ id: 100, d: J(-2), m: 1412.3, f: 10, paye: J(-2), num: 'F-1042' }, { id: 101, d: J(-5), m: 986.4, f: 11, paye: J(-5), num: '887' }, { id: 102, d: J(-9), m: 1965, f: 10, paye: J(-9), num: 'F-1031' }, { id: 103, d: J(-20), m: 2140, f: 10, paye: J(-20), num: 'F-1019' }],
     lots: LOTS.map(([n, t, e, q, p], i) => ({ id: i + 1, n, t, e: J(e), q, p })) };
 };
+
+// un autre métier : ses exemples à lui, sans marque
+const M = require('../../metiers.js'), metier = k => { const e = etat(), m = M.de(k); return { ...e, a: { ...e.a, type: k, shop: m.nom }, hist: [], rec: {}, ach: [], dep: [], lots: m.ex.filter(x => !/coca/i.test(x[0]) && x[2] >= 0).map(([n, t, j, q, p], i) => ({ id: i + 1, n, t, e: J(j), q, p })) }; };
 
 (async () => {
   const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = R + (u == '/' ? '/index.html' : u); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('content-type', T[f.split('.').pop()] || ''); r.end(u == '/serveur.js' ? "const SERVEUR={url:'',cle:''}" : fs.readFileSync(f)); });
   await new Promise(f => srv.listen(0, f)); const U = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const page = async (mode, w, h, dpr) => {
-    const c = await b.newContext({ serviceWorkers: 'block', locale: 'fr-FR', timezoneId: 'Europe/Paris', colorScheme: mode, viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: w < 500, isMobile: w < 500, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => console.log('ERREUR JS', e.message));
+  const page = async (mode, w, h, s = etat(), leo = 1) => {
+    const c = await b.newContext({ serviceWorkers: 'block', locale: 'fr-FR', timezoneId: 'Europe/Paris', colorScheme: mode, viewport: { width: w, height: h }, deviceScaleFactor: w < 500 ? 3 : 2, hasTouch: w < 500, isMobile: w < 500, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(12000); p.on('pageerror', e => console.log('ERREUR JS', e.message));
     await p.clock.setFixedTime(new Date(D + 'T09:12:00+01:00'));
-    await p.addInitScript(s => { localStorage.setItem('nivo-installe', 'vu'); if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('nivo-apercu-1', s); } Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: () => Promise.reject(new DOMException('n', 'NotAllowedError')) } }); }, JSON.stringify(etat()));
-    await p.goto(U); await p.waitForSelector('#sum'); await p.waitForTimeout(1500); return p;
+    await p.addInitScript(s => { localStorage.setItem('nivo-installe', 'vu'); if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('nivo-apercu-1', s); } Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: () => Promise.reject(new DOMException('n', 'NotAllowedError')) } }); }, JSON.stringify(s));
+    await p.goto(U); await p.waitForSelector('#sum', { state: 'attached' }); await p.waitForTimeout(leo ? 1500 : 500); return p;
   };
-  const vue = (p, n) => p.screenshot({ path: O + n + '.png' });
-  const mode = async m => {
-    let p = await page(m, 390, 844, 3); await vue(p, 'accueil-' + m); await p.context().close();
-    p = await page(m, 390, 640, 3); await p.locator('#sum .p').tap(); await p.waitForTimeout(700); await vue(p, 'dates-' + m); await p.context().close();
-    p = await page(m, 390, 844, 3); await p.locator('#tabs [data-t="2"]:visible, #tabs button:visible >> nth=1').first().tap(); await p.waitForTimeout(700); await vue(p, 'stock-' + m);
-    await p.locator('#tabs [data-t="3"]:visible').tap(); await p.waitForTimeout(900); await vue(p, 'argent-' + m); await p.context().close();
-    p = await page(m, 1360, 850, 2); await vue(p, 'ordi-' + m); await p.context().close();
+  const vue = async (p, n, o = {}) => { await p.waitForTimeout(500); await p.screenshot({ path: O + n + '.png', ...o }); }, onglet = async (p, t) => { await p.locator(`#tabs [data-t="${t}"]:visible, #tabs button:visible >> nth=${t}`).first().tap(); await p.waitForTimeout(500); }, fin = p => p.context().close();
+  const stock = async p => { await p.locator('#tabs button:visible').nth(1).tap(); await p.waitForTimeout(600); };
+  const S = {
+    async ordi(m) { const p = await page(m, 1440, 900); await vue(p, 'ordi-' + m); await fin(p); },
+    async accueil(m) { const p = await page(m, 390, 844); await vue(p, 'accueil-' + m); await p.locator('#sum .p').tap(); await vue(p, 'dates-' + m); await fin(p); },
+    async livraison(m) { const p = await page(m, 390, 844); await p.locator('#app [data-do=ajout]:visible').first().tap(); await p.locator('#bs').tap(); await p.waitForTimeout(400); await p.fill('#sc', '3000000000014'); await p.locator('#sf button').tap(); await p.waitForTimeout(1200); await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await vue(p, 'livraison-' + m); await fin(p); },
+    async soir(m) { const s = etat(); s.rec[D] = 612; const p = await page(m, 390, 844, s); await p.locator('#tabs [data-t="3"]:visible').tap(); await vue(p, 'soir-' + m); console.log(m, 'BILAN', (await p.locator('#app').innerText()).replace(/\n+/g, ' | ').slice(0, 700)); await fin(p); },
+    async equipe(m) { const e = etat(), p = await page(m, 390, 844, { ...e, a: { ...e.a, nom: 'Sam' }, role: 'employe', rec: {}, dep: [], ach: [], fou: [], lots: e.lots.map(l => ({ ...l, p: null })), hist: e.hist.map(h => ({ ...h, v: null })) }); /* le serveur n'envoie aucun prix à un employé */ await vue(p, 'employe-' + m); await fin(p); },
+    async ventes(m) { const p = await page(m, 390, 844, { ...etat(), codes: { '3000000000014': 'Lait frais 1 L', '3000000000021': 'Pâtes 500 g', '3000000000038': 'Jus d’orange 1 L' } }); await p.locator('#app [data-do=vente]:visible').first().tap(); await p.waitForTimeout(400); await p.locator('[data-serie]').tap(); await p.waitForTimeout(300); for (const c of ['3000000000014', '3000000000014', '3000000000021', '3000000000038']) { await p.fill('#sc', c); await p.locator('#sf button').tap(); await p.waitForTimeout(250); } await p.locator('#sz').tap(); await vue(p, 'ventes-' + m); await fin(p); },
+    async leo(m) { const p = await page(m, 390, 844); await p.locator('#tabs [data-t="1"]:visible, #tabs button:visible >> nth=2').first().tap(); await p.waitForSelector('#chat:not([hidden]) input, #chat:not([hidden]) textarea'); const i = p.locator('#chat input:visible, #chat textarea:visible').first(); for (const q of ['Qu’est-ce qui périme bientôt ?', 'Combien j’ai encaissé ce mois-ci ?']) { await i.fill(q); await i.press('Enter'); await p.waitForTimeout(2500); } await p.evaluate(() => document.activeElement.blur()); await vue(p, 'leo-' + m); console.log((await p.locator('#chat').innerText()).replace(/\n+/g, ' | ').slice(0, 500)); await fin(p); },
+    async metiers(m) { for (const k of Object.keys(M.noms).filter(k => k != 'aut')) { const p = await page(m, 390, 600, metier(k), 0); await stock(p); await vue(p, 'metier-' + k + '-' + m); await fin(p); } },
   };
-  await Promise.all(['light', 'dark'].map(mode)); await b.close(); srv.close();
+  const veut = process.argv[3]?.split(',') || Object.keys(S);
+  for (const L of [veut.filter(x => x != 'metiers'), veut.filter(x => x == 'metiers')]) for (let i = 0; i < L.length; i += 2) await Promise.all(L.slice(i, i + 2).flatMap(n => ['light', 'dark'].map(m => S[n](m).catch(e => console.log('RATÉ', n, m, e.message.slice(0, 200))))));
+  await b.close(); srv.close();
 })().catch(e => { console.log(e.message.slice(0, 600)); process.exit(1); });

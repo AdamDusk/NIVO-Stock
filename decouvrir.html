@@ -1,136 +1,261 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>NIVO : dates, stock et argent de ton commerce</title>
-<meta name="description" content="NIVO suit les dates, le stock et l’argent des petits commerces alimentaires, sur téléphone, tablette et ordinateur. Gratuit pendant la phase d’essai.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src 'self';font-src 'self';base-uri 'none';form-action 'none'">
+<title>NIVO : dates, stock, ventes et argent de ton commerce</title>
+<meta name="description" content="NIVO réunit les dates, le stock, les ventes et l’argent des petits commerces alimentaires, sur téléphone, tablette et ordinateur. Gratuit pendant la phase d’essai.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self';font-src 'self';base-uri 'none';form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://nivo-stock.nivocorporation.workers.dev/decouvrir">
 <link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><meta name="theme-color" content="#080808">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NIVO"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Ce qui périme demain, tu le vois aujourd’hui"><meta property="og:description" content="Dates, stock et argent de ton commerce, sur ton téléphone.">
+<meta property="og:title" content="Ce qui périme demain, tu le vois aujourd’hui"><meta property="og:description" content="Dates, stock, ventes et argent de ton commerce, au même endroit.">
 <meta property="og:url" content="https://nivo-stock.nivocorporation.workers.dev/decouvrir"><meta property="og:image" content="https://nivo-stock.nivocorporation.workers.dev/vitrine/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="L’accueil de NIVO sur un téléphone"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vitrine/inter-titre.woff2" as="font" type="font/woff2" crossorigin>
+<script src="vitrine/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NIVO","url":"https://nivo-stock.nivocorporation.workers.dev/","description":"Dates, stock, ventes et argent des petits commerces alimentaires.","applicationCategory":"BusinessApplication","operatingSystem":"Navigateur web","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Gratuit pendant la phase d’essai"}}</script>
 <style>
-/* La page qui présente NIVO. Sans programme, sans traceur, sans rien d'extérieur. Images : outils/vitrine/. Essai : outils/decouvrir.js */
-@font-face{font-family:Inter;src:url(polices/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--bg:#f3f1ed;--ink:#141414;--soft:#5a5a5a;--or:#80590c;--card:#fff;--bord:#e0dcd4;--line:#dcd8cf;--cadre:#141414}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101010;--ink:#f5f5f5;--soft:#a9a9a9;--or:#d9ad63;--card:#191919;--bord:#2b2b2b;--line:#2b2b2b;--cadre:#3a3a3a}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 Inter,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-img{display:block;max-width:100%;height:auto}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
-a{color:var(--or);text-underline-offset:4px}:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
-.l{max-width:1120px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
-h1,h2{text-wrap:balance}h1 span{display:block}h1{font-size:clamp(1.6rem,8.9vw,4rem);line-height:1.04;letter-spacing:-.038em;font-weight:680}
-h2{font-size:clamp(1.875rem,1.4rem + 2vw,2.875rem);line-height:1.08;letter-spacing:-.03em;font-weight:660}
-p{text-wrap:pretty}.n{white-space:nowrap}.s{color:var(--soft)}
-.p{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 32px;border-radius:16px;background:#e6b969;color:#141414;font-size:1.125rem;font-weight:650;text-decoration:none;transition:background .15s,transform .15s}
-.p:hover{background:#efc985}.p:active{transform:scale(.975)}
+/* ===== Le site de NIVO =====
+   L'idée : le niveau. Des filets, une étagère, des écrans vrais ; aucun décor. Le noir ouvre, coupe et ferme la page.
+   Mêmes couleurs que l'appli : le doré ne sert qu'à l'action et au niveau qui monte. Images : outils/vitrine/. Essai : outils/decouvrir.js */
+@font-face{font-family:"Inter N";src:url(vitrine/inter-titre.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#f3f1ed;--ink:#141414;--soft:#5a5a5a;--or:#80590c;--card:#fff;--line:#d6d1c7;--cadre:#141414;--red:#c62018;--org:#a04a00;--bloc:#8f8b82;--plein:#141414;--vite:cubic-bezier(.2,.8,.2,1);--h:76px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101010;--ink:#f5f5f5;--soft:#a9a9a9;--or:#e6b969;--card:#171717;--line:#2c2c2c;--cadre:#3a3a3a;--red:#ff6e66;--org:#f59e0b;--bloc:#5d5a54;--plein:#f5f5f5}}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--h)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 "Inter N",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{display:block;width:100%;height:auto}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:var(--or);text-underline-offset:4px;text-decoration-thickness:1px}:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:6px}
+.l{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}.n{white-space:nowrap}.s{color:var(--soft)}
+h1{font-size:clamp(2.375rem,12.6vw,4.25rem);line-height:.99;letter-spacing:-.048em;font-weight:620}h1 span{display:block}
+h2{font-size:clamp(2.125rem,1.35rem + 3.5vw,4.25rem);line-height:1.03;letter-spacing:-.042em;font-weight:600}
+.f h3{font-size:clamp(1.75rem,1.3rem + 2vw,2.875rem);line-height:1.07;letter-spacing:-.035em;font-weight:600}
+.f .t p,.chapo{font-size:clamp(1.125rem,1.05rem + .3vw,1.3125rem);line-height:1.5;color:var(--soft);margin-top:18px;max-width:44ch}
+.leg{font-size:1rem;color:var(--soft)}
+.p{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border-radius:14px;background:#e6b969;color:#141414;font-size:1.0625rem;font-weight:620;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,transform .25s var(--vite),color .18s,box-shadow .18s}
+.p:hover{background:#efc985}.p:active{transform:scale(.975);transition-duration:.06s}
+.fl{display:inline-flex;align-items:center;min-height:54px;color:var(--ink);font-weight:560;text-decoration-color:#8a7a5c}.fl:hover{text-decoration-color:var(--or)}
+.nuit{color-scheme:dark;--bg:#080808;--ink:#f5f5f5;--soft:#b8b4ad;--or:#e6b969;--card:#171717;--line:#2b2822;--cadre:#34302a;color:var(--ink);background:#080808}
+section{position:relative}.f,.met-s,.apropos,.jour{padding-block:clamp(84px,11vw,168px)}
 
-/* le noir de NIVO : en haut et en bas de page, dans les deux modes */
-.nuit{color-scheme:dark;--ink:#f5f5f5;--soft:#b8b4ad;--or:#e6b969;--cadre:#34302a;color:var(--ink);background:#080808 radial-gradient(90% 80% at 88% 100%,#2c2011 0,#08080800 70%)}
-.tete{display:flex;align-items:center;gap:12px;padding-block:calc(14px + env(safe-area-inset-top,0px)) 14px}
-.tete b{font-size:1.125rem;letter-spacing:.09em;font-weight:680}.tete img{border-radius:10px}
-.tete a{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:14px;border:1px solid #3a352d;color:var(--ink);font-weight:600;text-decoration:none}.tete a:hover{background:#ffffff14}
-.haut{overflow:hidden}.hero{display:grid;gap:44px;padding-top:36px}.hero p{font-size:1.1875rem;line-height:1.5;color:#d8d5cf;max-width:32ch;margin:20px 0 28px}.hero .s{font-size:1rem;margin:16px 0 0;color:var(--soft)}
-.tel{width:min(100%,300px);margin-inline:auto;border:7px solid var(--cadre);border-radius:46px;overflow:hidden;background:var(--card)}
-.hero .tel{height:440px;border-bottom:0;border-radius:46px 46px 0 0}
+/* en-tête */
+.barre{position:sticky;top:0;z-index:9;padding-top:env(safe-area-inset-top,0px);transition:background-color .25s}
+.barre .l{display:flex;align-items:center;gap:12px;height:var(--h)}.barre::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);opacity:0;transition:opacity .25s}
+.pose.barre::after{opacity:1}@supports(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.pose.barre{background:#080808f5;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
+.marque{display:flex;align-items:center;gap:12px;min-height:48px;margin-right:auto;color:var(--ink);text-decoration:none}.marque img{width:36px;border-radius:9px}.marque b{font-size:1.0625rem;letter-spacing:.09em;font-weight:680}
+.barre .p{min-height:48px;padding:8px 18px;font-size:1rem;background:#ffffff14;color:var(--ink)}.barre .p:hover{background:#ffffff24}.loin.barre .p{background:#e6b969;color:#141414}.loin.barre .p:hover{background:#efc985}
+.ouvre{display:none;min-height:48px;padding:8px 4px;font-weight:560}.js .ouvre{display:block}
+#menu{position:absolute;top:100%;left:0;right:0;height:calc(100vh - var(--h));height:calc(100dvh - var(--h));padding:20px 20px 40px;display:flex;flex-direction:column;background:#080808;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .3s var(--vite),visibility .2s}
+.menu #menu{visibility:visible;opacity:1;transform:none}.menu,.menu body{overflow:hidden}.menu .barre{background:#080808}
+#menu a{display:flex;align-items:center;min-height:68px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1.75rem;letter-spacing:-.03em;font-weight:560;text-decoration:none}#menu .co{color:var(--or)}
 
-main>section{padding-block:clamp(72px,10vw,128px)}
-/* dates, stock, argent */
-.trois{display:grid;gap:20px}.trois li{display:grid;background:var(--card);border:1px solid var(--bord);border-radius:28px;overflow:hidden}
-.trois .t{padding:32px 24px 0}.trois p{margin-top:12px;max-width:38ch;color:var(--soft);font-size:1.125rem}
-.trois .tel{height:430px;margin-top:28px;border-bottom:0;border-radius:46px 46px 0 0}
-.leg{margin-top:20px;font-size:1rem}
+/* ouverture */
+.haut{margin-top:calc(-1*var(--h));padding-top:var(--h);overflow:hidden;background:#080808 radial-gradient(70% 46% at 62% 100%,#33240e 0,#08080800 100%)}
+.hero{padding-top:clamp(44px,8vh,104px)}.hero .bas{display:grid;gap:26px;margin-top:26px}.hero .bas>p{font-size:clamp(1.1875rem,1.1rem + .4vw,1.4375rem);line-height:1.42;letter-spacing:-.012em;color:#d8d5cf;max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.scene{position:relative;margin-top:52px}.ecran{display:none}.tel{border:6px solid var(--cadre);border-radius:44px;overflow:hidden;background:var(--card)}
+.scene .tel{width:min(100%,320px);height:470px;margin:auto;border-bottom:0;border-radius:44px 44px 0 0}
 
-.large p{margin-top:16px;max-width:62ch;color:var(--soft);font-size:1.125rem}.large figure{margin-top:40px;border:1px solid var(--bord);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px #0000000d,0 30px 60px -40px #00000059}
-.large figure img{width:820px;max-width:none}.met{display:grid;margin-top:36px}.met li{padding:18px 0;border-top:1px solid var(--line)}.met h3{font-size:1.375rem;line-height:1.2;letter-spacing:-.018em;font-weight:640}.met p{color:var(--soft);margin-top:4px}
-.qr{display:grid;gap:32px}.qr dl{display:grid;gap:28px}.qr dt{font-weight:650;font-size:1.125rem;letter-spacing:-.01em}.qr dd{margin-top:6px;color:var(--soft);max-width:60ch}
+/* une journée : les moments défilent, l'écran reste */
+.jour .chapo{max-width:52ch}.journee{position:relative;margin-top:clamp(48px,6vw,72px)}
+.moment{padding-bottom:72px}.moment:last-child{padding-bottom:0}.moment h3{font-size:clamp(2.125rem,1.5rem + 3vw,4rem);line-height:1.02;letter-spacing:-.042em;font-weight:600;transition:color .35s}
+.moment p{margin-top:14px;font-size:clamp(1.125rem,1.05rem + .3vw,1.3125rem);line-height:1.5;color:var(--soft);max-width:36ch}.moment strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.012em}
+.ici{width:min(100%,320px);height:440px;margin:32px auto 0;border-bottom:0;border-radius:44px 44px 0 0;box-shadow:0 1px 0 var(--line)}.ici.bas{height:492px;-webkit-mask-image:linear-gradient(#0000,#000 40px);mask-image:linear-gradient(#0000,#000 40px);display:flex;flex-direction:column;justify-content:flex-end;border-bottom:6px solid var(--cadre);border-top:0;border-radius:0 0 44px 44px}
+.fixe,.niveau{display:none}
 
-/* Léo salue : ses vraies pièces, rigides, comme dans l'appli */
-.fin{overflow:hidden}.fin>.l{display:grid;gap:12px;padding-top:56px}.leo{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:auto}.leo img{position:absolute;inset:0}
+/* le stock : une étagère. Un bloc = une unité */
+.etagere{margin-top:44px;border-top:1px solid var(--line)}.etagere li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.etagere .rien{display:none}
+.etagere b{font-weight:560}.etagere .pr{display:block}.etagere .pr+.pr{margin-top:14px}.etagere em{font-style:normal;font-weight:620;margin-left:6px;font-variant-numeric:tabular-nums}
+.bl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.bl i{width:12px;height:12px;border-radius:3px;background:var(--bloc)}.r b,.r em{color:var(--red)}.r i{background:var(--red)}.o b,.o em{color:var(--org)}.o i{background:var(--org)}
+.etagere+.leg{margin-top:18px}
+
+/* les produits : un code-barres */
+.duo{display:grid;gap:44px}.code{max-width:520px}.lu{position:relative}.code svg{display:block;width:100%;height:clamp(150px,20vw,250px);fill:var(--plein)}.code>span{display:flex;justify-content:space-between;margin-top:10px;font-size:1.125rem;letter-spacing:.28em;font-variant-numeric:tabular-nums;color:var(--soft)}
+.code .trait{position:absolute;left:-3%;right:-3%;top:50%;height:3px;margin:0;background:#e6b969;box-shadow:0 0 18px 2px #e6b96999;border-radius:2px}
+.reconnu{margin-top:26px;border-radius:16px;overflow:hidden}
+
+/* l'argent : une addition */
+.compte{margin-top:44px}.compte div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.compte dt{font-size:clamp(1.125rem,1rem + .7vw,1.625rem);letter-spacing:-.02em}.compte dd{font-size:clamp(1.5rem,1.1rem + 2vw,2.75rem);letter-spacing:-.035em;font-weight:560;font-variant-numeric:tabular-nums;white-space:nowrap}
+.compte .tot{border-top:2px solid var(--ink);padding-top:22px}.compte .tot dd{font-size:clamp(3.25rem,14.5vw,10.5rem);line-height:.95;letter-spacing:-.06em;font-weight:600}
+
+/* deux téléphones, une seule différence */
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.paire figcaption{margin-bottom:14px;font-weight:600;letter-spacing:-.01em}.paire .tel{border-width:4px;border-bottom:0;border-radius:28px 28px 0 0;aspect-ratio:390/770}
+
+/* Léo */
+.bleo{overflow:hidden;background:#080808 radial-gradient(60% 60% at 78% 100%,#2c2011 0,#08080800 100%)}.bleo .l{display:grid;gap:48px;padding-top:clamp(84px,11vw,168px)}.bleo .tel{width:min(100%,320px);height:520px;margin:auto;border-bottom:0;border-radius:44px 44px 0 0}.bleo .chapo{color:#d8d5cf}
+
+/* les métiers */
+.met{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:28px}.met li{display:contents}.met button{min-height:48px;font-size:1.25rem;letter-spacing:-.02em;font-weight:560;color:var(--soft);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.met button:hover{color:var(--ink)}
+.met [aria-pressed=true]{color:var(--ink);border-color:var(--or)}.js .met p{display:none;order:1;flex-basis:100%;margin-top:18px;color:var(--soft)}.js .met [aria-pressed=true]+p{display:block}html:not(.js) .met p{flex-basis:60%}
+.met-vue{position:relative;width:min(100%,320px);aspect-ratio:640/900;margin:32px auto 0;border-bottom:0;border-radius:44px 44px 0 0}.met-vue picture{position:absolute;inset:0}.neuf{animation:fondu .4s var(--vite)}@keyframes fondu{from{opacity:0}}
+
+/* à propos */
+.apropos .chapo{max-width:56ch}.faits{margin-top:clamp(48px,6vw,88px);display:grid}.faits div{padding:22px 0;border-top:1px solid var(--line)}.faits dt{font-weight:600;font-size:1.25rem;letter-spacing:-.02em}.faits dd{margin-top:6px;color:var(--soft);max-width:46ch}
+
+/* fin : Léo salue, avec ses vraies pièces, comme dans l'appli */
+.fin{overflow:hidden;background:#080808 radial-gradient(70% 80% at 80% 100%,#33240e 0,#08080800 100%)}.fin>.l{display:grid;gap:20px;padding-block:72px 64px}.fin .chapo{color:#d8d5cf;margin-bottom:30px;max-width:34ch}.leo{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:auto}.leo img{position:absolute;inset:0}
 .leo .main{transform-origin:80.9% 73.3%;animation:salut 7s ease-in-out 1s infinite}@keyframes salut{0%,24%,to{transform:none}4%,12%,20%{transform:rotate(13deg)}8%,16%{transform:rotate(-7deg)}}
-.pas{counter-reset:n;margin:28px 0 32px;display:grid;gap:16px}.pas li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;align-items:baseline;font-size:1.125rem}.pas li::before{content:counter(n);color:var(--or);font-weight:680;font-size:1.375rem}
-.fin .txt{padding-bottom:64px}.fin .s{margin-top:18px}
-footer{border-top:1px solid #26231e;padding-block:28px calc(36px + env(safe-area-inset-bottom,0px))}footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}footer a{color:var(--ink);display:inline-flex;align-items:center;min-height:48px}footer p{font-size:1rem;color:var(--soft);margin-top:8px;max-width:75ch}
+footer{border-top:1px solid var(--line);padding-block:44px calc(40px + env(safe-area-inset-bottom,0px))}footer .l{display:grid;gap:32px}footer nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;max-width:460px}footer nav a{color:var(--ink);display:flex;align-items:center;min-height:48px;text-decoration:none}footer nav a:hover{text-decoration:underline}footer .leg{max-width:78ch}
 
-@media(min-width:860px){
-.large figure img{width:100%}
-.hero{grid-template-columns:1fr 340px;align-items:end;padding-top:24px}h1{font-size:clamp(2.6rem,5vw,4.375rem)}.hero>div:first-child{align-self:center;padding-bottom:72px}.hero .tel{width:340px;height:580px}
-.trois li{grid-template-columns:1.1fr 1fr;align-items:center;border-radius:36px;min-height:500px}.trois .t{padding:56px}.trois h2{font-size:3.25rem}.trois p{font-size:1.3125rem;line-height:1.45;margin-top:16px}.trois .tel{align-self:end;margin-top:56px;width:320px;height:470px}
-.met{grid-template-columns:repeat(3,1fr);column-gap:40px}.met li{padding:24px 0 28px}
-.qr{grid-template-columns:1fr 2fr}.qr dl{grid-template-columns:1fr 1fr;gap:36px 40px}
-.fin>.l{grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding-top:88px}.leo{order:1;width:100%;max-width:480px;align-self:end}.fin .txt{padding-bottom:88px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* apparitions : seulement avec le programme, et si le téléphone accepte le mouvement */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .9s var(--vite)}.js .vu[data-r]{opacity:1;transform:none}
+.js .etagere[data-r],.js .code[data-r]{opacity:1;transform:none}.js .bl i{opacity:0;transform:translateY(-14px);transition:opacity .4s,transform .55s var(--vite);transition-delay:calc(var(--i)*55ms)}.js .vu .bl i{opacity:1;transform:none}
+.js .code .trait{opacity:0}.js .vu.code .trait{animation:lit 2.2s var(--vite) .3s both}@keyframes lit{0%{top:4%;opacity:0}15%{opacity:1}70%{top:94%;opacity:1}to{top:50%;opacity:1}}
+.js .reconnu{opacity:0;transform:translateY(12px);transition:opacity .5s 1.5s,transform .7s var(--vite) 1.5s}.js .vu .reconnu{opacity:1;transform:none}
+.js .hero h1 span,.js .hero .bas,.js .scene{animation:monte .9s var(--vite) both}.js .hero h1 span+span{animation-delay:.08s}.js .hero .bas{animation-delay:.18s}.js .scene{animation-delay:.3s;animation-duration:1.2s}@keyframes monte{from{opacity:0;transform:translateY(34px)}}}
+
+@media(min-width:620px){h1{font-size:9.4vw}h1 span{white-space:nowrap}}
+@media(min-width:720px){.ici,.scene .tel,.bleo .tel{width:340px}.paire{gap:28px}.paire .tel{border-width:6px;border-radius:44px 44px 0 0}.faits{grid-template-columns:1fr 1fr;column-gap:48px}
+.moment{display:grid;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr;column-gap:40px}.moment h3{padding-top:40px}.moment .ici{grid-area:1/2/3/3;margin:0}.duo:not(.eq),.bleo .l{grid-template-columns:1fr 1fr;align-items:center}.duo.inv .t{order:1}.duo .ici{margin:0 auto}.bleo .l{gap:40px}}
+@media(min-width:960px){.l{padding-inline:40px}
+.ouvre,.js .ouvre{display:none}#menu{position:static;height:auto;padding:0;flex-direction:row;gap:30px;background:none;visibility:visible;opacity:1;transform:none;margin-right:14px}#menu a{min-height:48px;border:0;font-size:1rem;letter-spacing:-.005em;font-weight:500;color:#d8d5cf;transition:color .15s}#menu a:hover,#menu .co{color:#f5f5f5}#menu .co{margin-left:22px}
+h1{font-size:clamp(5rem,7.4vw,6.75rem)}.hero .bas{grid-template-columns:1fr auto;align-items:end;margin-top:32px}.scene{margin-top:64px;padding-bottom:0;height:clamp(420px,46vw,600px)}
+.ecran{display:block;margin-left:7%;border:1px solid #3d372d;border-radius:18px;overflow:hidden;box-shadow:0 -30px 90px -50px #e6b96959}.scene .tel{position:absolute;left:0;bottom:0;width:min(23%,272px);height:min(82%,500px);border-radius:40px 40px 0 0;box-shadow:0 0 0 1px #000,30px 0 70px -10px #000000b3}
+.journee{display:grid;grid-template-columns:1fr 2px 1fr;column-gap:clamp(40px,6vw,96px)}.moment .ici{display:none}.moment h3{padding:0}.moment,.moment:last-child{min-height:74vh;padding:0;display:flex;flex-direction:column;justify-content:center}.js .moment h3{color:var(--soft)}.js .moment.la h3{color:var(--ink)}
+.niveau{display:block;background:var(--line);border-radius:2px;position:relative}.niveau::after{content:"";position:absolute;inset:0;background:#e6b969;border-radius:2px;transform:scaleY(var(--n,0));transform-origin:0 0}
+.fixe{display:block;position:sticky;top:calc(var(--h) + (100vh - var(--h) - min(730px,100vh - var(--h) - 48px))/2);height:min(730px,calc(100vh - var(--h) - 48px));aspect-ratio:390/844;justify-self:center;border-radius:46px}.fixe picture{position:absolute;inset:0}.fixe img{opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.fixe img.la,html:not(.js) .fixe picture:first-child img{opacity:1;visibility:visible}
+.etagere{display:flex;align-items:flex-end;margin-top:36px;border:0}.etagere li,.etagere .rien{flex:1;display:flex;flex-direction:column;gap:0;padding:0;border:0}.etagere .d{flex:2}.etagere .r{flex:1.35}.etagere b{order:1;border-top:2px solid var(--ink);padding-top:12px;font-size:1rem;font-weight:500;white-space:nowrap}.etagere .rien b{color:var(--soft)}
+.etagere .prs{display:flex;align-items:flex-end;gap:10px;padding-right:12px}.etagere .pr{flex:1;max-width:84px}.etagere .pr+.pr{margin:0}.etagere .q{display:block;white-space:nowrap;line-height:1.25;margin-bottom:10px;font-size:1rem}.etagere em{display:block;margin:0;font-size:2rem;letter-spacing:-.04em;line-height:1.1}.bl{flex-direction:column-reverse;flex-wrap:nowrap;gap:3px;margin:0 0 3px}.bl i{width:100%;height:13px}
+.duo{grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,128px);align-items:center}.vend.ici.bas{height:600px;align-self:end}
+.compte div{padding:22px 0}.paire{gap:32px}.bleo .l{grid-template-columns:1fr 1fr;align-items:center}.bleo .t{padding-bottom:clamp(84px,11vw,168px)}.bleo .tel{width:360px;height:640px}
+.met-g{display:grid;grid-template-columns:1fr 360px;gap:clamp(48px,8vw,128px);align-items:end}.met{display:block;margin-top:48px}.met li{display:block;border-top:1px solid var(--line)}.met button{width:100%;min-height:60px;font-size:1.75rem;letter-spacing:-.03em;border:0}.js .met p{margin:-6px 0 18px}.met-vue{width:360px;margin:0}
+.apropos .g{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(40px,5vw,80px);align-items:end}.faits{grid-template-columns:repeat(3,1fr)}.faits div{padding:24px 0 34px}
+.fin>.l{grid-template-columns:1.15fr 1fr;align-items:center;padding-block:96px 0}.fin .t{padding-bottom:96px}.leo{order:1;width:100%;max-width:500px;align-self:end}footer .l{grid-template-columns:auto 1fr;column-gap:120px}footer nav{grid-template-columns:repeat(3,auto);justify-content:end;gap:0 56px;max-width:none}footer .leg{grid-column:1/3}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.pose.barre{background:#080808;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style></head><body>
 
-<div class="nuit haut">
-<header class="l tete"><img src="icones/180.png" width="40" height="40" alt=""><b>NIVO</b><a href="./">Ouvrir NIVO</a></header>
-<div class="l hero"><div>
-<h1><span>Ce qui périme demain, </span><span>tu le vois aujourd’hui.</span></h1>
-<p>NIVO suit les dates, le stock et l’argent de ton commerce, sur ton téléphone.</p>
+<header class="barre nuit" id="haut"><div class="l">
+<a class="marque" href="#haut"><img src="icones/180.png" width="36" height="36" alt=""><b>NIVO</b></a>
+<nav id="menu" aria-label="Menu"><a href="#produit">Produit</a><a href="#fonctions">Fonctions</a><a href="#commerces">Commerces</a><a href="#a-propos">À propos</a><a class="co" href="./">Se connecter</a></nav>
 <a class="p" href="./">Essayer NIVO</a>
-<p class="s">Gratuit pendant la phase d’essai. <span class="n">Un e-mail suffit.</span></p></div>
-<div class="tel"><picture><source srcset="vitrine/accueil-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/accueil-clair.webp" width="780" height="1688" alt="L’accueil de NIVO : 4 produits à traiter, avec des boutons pour scanner, noter une vente, une perte ou une dépense." fetchpriority="high"></picture></div></div>
-</div>
+<button type="button" class="ouvre" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
 
 <main>
-<section class="l" aria-label="Ce que fait NIVO">
-<ul class="trois">
-<li><div class="t"><h2>Tes dates</h2><p>NIVO met en premier ce qui presse le plus. Pour chaque produit, tu choisis : vendu, remisé ou jeté.</p></div>
-<div class="tel"><picture><source srcset="vitrine/dates-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/dates-clair.webp" width="780" height="1280" loading="lazy" alt="Des yaourts au dernier jour, avec trois choix : vendu, remiser de 30 %, jeté."></picture></div></li>
-<li><div class="t"><h2>Ton stock</h2><p>Tu scannes le code-barres, NIVO retrouve le nom du produit. Il en connaît déjà plus de 4 millions.</p></div>
-<div class="tel"><picture><source srcset="vitrine/stock-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/stock-clair.webp" width="780" height="1688" loading="lazy" alt="La liste du stock : le nombre, le produit et sa date, du plus urgent au moins urgent."></picture></div></li>
-<li><div class="t"><h2>Ton argent</h2><p>Tu notes ta recette du soir, tes achats et tes dépenses. NIVO estime ce qu’il te reste.</p></div>
-<div class="tel"><picture><source srcset="vitrine/argent-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/argent-clair.webp" width="780" height="1688" loading="lazy" alt="Le bilan du mois : le résultat estimé et les recettes de chaque jour."></picture></div></li>
-</ul>
-<p class="s leg">Ce sont de vrais écrans de NIVO, avec un commerce d’exemple.</p>
-</section>
+<section class="nuit haut"><div class="l hero">
+<h1><span>Ce qui périme demain, </span><span>tu le vois aujourd’hui.</span></h1>
+<div class="bas"><p>NIVO réunit les dates, le stock, les ventes et l’argent de ton commerce.</p>
+<div class="cta"><a class="p" href="./">Essayer NIVO</a><a class="fl" href="#produit">Voir une journée avec NIVO</a></div></div>
+<div class="scene">
+<div class="ecran"><picture><source srcset="vitrine/ordi-sombre-petit.webp 1240w,vitrine/ordi-sombre.webp 2400w" sizes="(min-width:1240px) 1080px,87vw" media="(prefers-color-scheme:dark)"><img src="vitrine/ordi-clair.webp" srcset="vitrine/ordi-clair-petit.webp 1240w,vitrine/ordi-clair.webp 2400w" sizes="(min-width:1240px) 1080px,87vw" width="2400" height="1500" loading="lazy" alt="NIVO sur un ordinateur : le stock, les recettes du mois, ce qui est à traiter et les alertes."></picture></div>
+<div class="tel"><picture><source srcset="vitrine/accueil-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/accueil-clair.webp" width="780" height="1688" alt="L’accueil de NIVO sur un téléphone : 4 produits à traiter, avec des boutons pour scanner, noter une vente, une perte ou une dépense." fetchpriority="high"></picture></div>
+</div></div></section>
 
-<section class="l large" style="padding-top:0">
-<h2>Sur ton téléphone, ta tablette et ton ordinateur</h2>
-<p>Un seul compte, le même stock partout. Sans internet, tu continues à noter : tout part en ligne au retour du réseau.</p>
-<figure><picture><source srcset="vitrine/ordi-sombre-petit.webp 1000w,vitrine/ordi-sombre.webp 2000w" sizes="(min-width:1160px) 1080px,(min-width:860px) calc(100vw - 40px),820px" media="(prefers-color-scheme:dark)"><img src="vitrine/ordi-clair.webp" srcset="vitrine/ordi-clair-petit.webp 1000w,vitrine/ordi-clair.webp 2000w" sizes="(min-width:1160px) 1080px,(min-width:860px) calc(100vw - 40px),820px" width="2000" height="1250" loading="lazy" alt="NIVO sur un ordinateur : le menu à gauche, les produits à traiter au centre."></picture></figure>
-</section>
+<section class="jour" id="produit"><div class="l">
+<div data-r><h2>Une journée avec NIVO</h2>
+<p class="chapo">Quatre gestes, de la livraison à la fermeture. Tous les écrans de cette page sont ceux de l’appli, avec un commerce d’exemple.</p></div>
+<div class="journee"><ol>
+<li class="moment"><h3>Centraliser</h3><p><strong>La livraison arrive.</strong> Tu scannes, NIVO retrouve le nom. Tu mets la date et le nombre. Tout va dans un seul stock, le même sur tous tes appareils.</p><div class="tel ici"><picture><source srcset="vitrine/livraison-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/livraison-clair.webp" width="780" height="1688" loading="lazy" alt="Ajouter un produit : lait frais 1 L, reconnu. Il reste à choisir la date et le nombre."></picture></div></li>
+<li class="moment"><h3>Comprendre</h3><p><strong>Le matin, tu ouvres NIVO.</strong> Ce qui presse est tout en haut, avec la somme que tu peux encore récupérer.</p><div class="tel ici"><picture><source srcset="vitrine/accueil-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/accueil-clair.webp" width="780" height="1688" loading="lazy" alt="L’accueil : 23,82 € à récupérer sur 4 produits."></picture></div></li>
+<li class="moment"><h3>Contrôler</h3><p><strong>Tu décides, produit par produit.</strong> Vendu, remisé ou jeté : le stock suit. Et quand la DLC est passée, il ne reste qu’un choix : jeté.</p><div class="tel ici bas"><picture><source srcset="vitrine/dates-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/dates-clair.webp" width="780" height="1688" loading="lazy" alt="Des yaourts au dernier jour, avec trois choix : vendu, remiser de 30 %, jeté."></picture></div></li>
+<li class="moment"><h3>Développer</h3><p><strong>Le soir, tu notes ta recette.</strong> NIVO estime ce qu’il te reste. Tu vois ce que tu jettes et ce que tes produits te rapportent, et tu ajustes tes commandes.</p><div class="tel ici"><picture><source srcset="vitrine/soir-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/soir-clair.webp" width="780" height="1688" loading="lazy" alt="Le bilan de janvier : 1 367,30 € de résultat estimé, et les recettes de chaque jour."></picture></div></li>
+</ol><div class="niveau" aria-hidden="true"></div>
+<div class="tel fixe"><picture><source srcset="vitrine/livraison-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/livraison-clair.webp" width="780" height="1688" loading="lazy" alt="Ajouter un produit : lait frais 1 L, reconnu. Il reste à choisir la date et le nombre."></picture>
+<picture><source srcset="vitrine/accueil-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/accueil-clair.webp" width="780" height="1688" loading="lazy" alt="L’accueil : 23,82 € à récupérer sur 4 produits."></picture>
+<picture><source srcset="vitrine/dates-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/dates-clair.webp" width="780" height="1688" loading="lazy" alt="Des yaourts au dernier jour, avec trois choix : vendu, remiser de 30 %, jeté."></picture>
+<picture><source srcset="vitrine/soir-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/soir-clair.webp" width="780" height="1688" loading="lazy" alt="Le bilan de janvier : 1 367,30 € de résultat estimé, et les recettes de chaque jour."></picture></div></div>
+</div></section>
 
-<section class="l large" style="padding-top:0">
-<h2>NIVO parle la langue de ton métier</h2>
-<p>Au départ, tu choisis ton commerce. Les rayons et les mots changent avec lui.</p>
-<ul class="met">
-<li><h3>Épicerie</h3><p>Boissons, frais, fruits et légumes, hygiène et maison</p></li>
-<li><h3>Fast-food</h3><p>Viandes, légumes, sauces, pain</p></li>
-<li><h3>Restaurant</h3><p>Viandes, poissons, fruits et légumes</p></li>
-<li><h3>Boulangerie</h3><p>Crèmerie, farine et épicerie, garnitures, pain et gâteaux</p></li>
-<li><h3>Café</h3><p>Café et thé, boissons, pain et gâteaux</p></li>
-<li><h3>Boucherie</h3><p>Bœuf et veau, agneau, volaille, préparations</p></li>
-<li><h3>Primeur</h3><p>Fruits, légumes, fruits secs</p></li>
-<li><h3>Fromagerie</h3><p>Fromages, crèmerie, charcuterie</p></li>
-<li><h3>Traiteur</h3><p>Plats préparés, viandes, poissons</p></li>
-</ul>
-<p>Un autre commerce qui vend à manger ? Choisis « Autre commerce », ça marche aussi.</p>
-</section>
+<section class="f" id="fonctions" style="padding-top:0"><div class="l">
+<div class="t" data-r><h2>Ton stock, rangé par date</h2>
+<p>Ce qui part en premier est devant, comme en rayon. Quand tu notes une vente ou une perte, la quantité baisse.</p></div>
+<ol class="etagere" data-r>
+<li class="r" style="--i:0"><b>Aujourd’hui</b><div class="prs"><span class="pr"><span class="q">Yaourts <em>6</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+<li class="o d" style="--i:1"><b>Demain</b><div class="prs"><span class="pr"><span class="q">Jambon <em>3</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pr"><span class="q">Salade <em>5</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+<li class="o" style="--i:2"><b>jeu. 14</b><div class="prs"><span class="pr"><span class="q">Crème <em>4</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></li>
+<li class="rien" aria-hidden="true"><b>ven. 15</b></li>
+<li class="" style="--i:4"><b>sam. 16</b><div class="prs"><span class="pr"><span class="q">Pain <em>8</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+<li class="" style="--i:5"><b>dim. 17</b><div class="prs"><span class="pr"><span class="q">Lait <em>18</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+<li class="rien" aria-hidden="true"><b>lun. 18</b></li>
+<li class="rien" aria-hidden="true"><b>mar. 19</b></li>
+<li class="rien" aria-hidden="true"><b>mer. 20</b></li>
+<li class="" style="--i:9"><b>jeu. 21</b><div class="prs"><span class="pr"><span class="q">Emmental <em>12</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+<li class="rien" aria-hidden="true"><b>ven. 22</b></li>
+<li class="" style="--i:11"><b>sam. 23</b><div class="prs"><span class="pr"><span class="q">Œufs <em>15</em></span><span class="bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+</ol>
+<p class="leg">Les 12 prochains jours de notre commerce d’exemple. Un bloc, une unité.</p>
+</div></section>
 
-<section class="l qr" style="padding-top:0">
-<h2>Avant de te lancer</h2>
-<dl>
-<div><dt>C’est payant ?</dt><dd>Non, pas pendant la phase d’essai. Aucune carte bancaire n’est demandée.</dd></div>
-<div><dt>Il faut télécharger une appli ?</dt><dd>Non. NIVO s’ouvre dans ton navigateur, puis tu l’ajoutes à ton écran d’accueil. Sur iPhone, ouvre cette page dans Safari.</dd></div>
-<div><dt>Mes employés voient mes chiffres ?</dt><dd>Non. Un employé ajoute et traite les produits, sans voir tes prix ni tes recettes.</dd></div>
-<div><dt>Et avec ma caisse ?</dt><dd>Tu peux reprendre tes ventes avec le fichier de ta caisse, Excel ou CSV. Le stock affiché reste une estimation.</dd></div>
-<div><dt>NIVO vérifie les dates à ma place ?</dt><dd>Non. Il t’aide à t’organiser, avec ce que tu notes. Regarde toujours la date sur l’emballage.</dd></div>
-<div><dt>Où vont mes données ?</dt><dd>Dans une base en ligne, à Paris. Pas de publicité, et tu peux tout effacer. <a class="n" href="donnees.html">Voir tes données</a></dd></div>
+<section class="f" style="padding-top:0"><div class="l duo">
+<div class="t" data-r><h3>Tu scannes, le nom s’écrit</h3>
+<p>NIVO connaît plus de 4 millions de <span class="n">codes-barres</span>, grâce à la base ouverte Open Food Facts. Un produit inconnu ? Tu le nommes une fois, il s’en souvient.</p></div>
+<div class="code" data-r><div class="lu" aria-hidden="true"><svg viewBox="0 0 95 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1v40h-1zM2 0h1v40h-1zM6 0h2v40h-2zM9 0h1v40h-1zM13 0h2v40h-2zM16 0h1v40h-1zM18 0h1v40h-1zM21 0h3v40h-3zM25 0h1v40h-1zM28 0h3v40h-3zM34 0h2v40h-2zM37 0h1v40h-1zM39 0h1v40h-1zM42 0h3v40h-3zM46 0h1v40h-1zM48 0h1v40h-1zM50 0h3v40h-3zM55 0h1v40h-1zM57 0h3v40h-3zM62 0h1v40h-1zM64 0h2v40h-2zM68 0h2v40h-2zM71 0h3v40h-3zM76 0h1v40h-1zM78 0h2v40h-2zM82 0h2v40h-2zM85 0h2v40h-2zM88 0h2v40h-2zM92 0h1v40h-1zM94 0h1v40h-1z"/></svg><div class="trait"></div></div><span aria-hidden="true"><i style="font-style:normal">2</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">0</i><i style="font-style:normal">1</i><i style="font-style:normal">0</i><i style="font-style:normal">1</i><i style="font-style:normal">2</i></span>
+<div class="reconnu"><picture><source srcset="vitrine/reconnu-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/reconnu-clair.webp" width="1074" height="270" loading="lazy" alt="Lait frais 1 L. Produit reconnu. Vérifie. Il reste à mettre la date."></picture></div></div>
+</div></section>
+
+<section class="f" style="padding-top:0"><div class="l duo inv">
+<div class="t" data-r><h3>Tes ventes, notées d’un coup</h3>
+<p>Scanne ce qui est sorti, vérifie les nombres, valide. Tu peux aussi reprendre le fichier de ta caisse, en Excel ou en CSV.</p></div>
+<div class="tel ici bas vend" data-r><picture><source srcset="vitrine/ventes-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/ventes-clair.webp" width="780" height="1688" loading="lazy" alt="4 vendus ? 2 laits, 1 paquet de pâtes, 1 jus d’orange, à vérifier avant de tout noter."></picture></div>
+</div></section>
+
+<section class="f" style="padding-top:0"><div class="l">
+<div class="t" data-r><h3>Ton mois, compté pour toi</h3>
+<p>Tu notes ta recette du soir, tes achats et tes dépenses. NIVO fait l’addition.</p></div>
+<dl class="compte" data-r>
+<div><dt>Recettes notées</dt><dd>6 511,00 €</dd></div>
+<div><dt>Marchandises</dt><dd>− 4 363,70 €</dd></div>
+<div><dt>Dépenses</dt><dd>− 780,00 €</dd></div>
+<div class="tot"><dt>Résultat estimé</dt><dd>1 367,30 €</dd></div>
 </dl>
-</section>
+<p class="leg">Janvier 2027, commerce d’exemple. Une estimation avant impôts, pas un bilan comptable.</p>
+</div></section>
+
+<section class="f" style="padding-block:0"><div class="l duo eq">
+<div class="t" data-r><h3>Ton équipe travaille, tes chiffres restent à toi</h3>
+<p>Un employé ajoute et traite les produits depuis son propre téléphone. Tes prix et tes recettes ne lui sont jamais envoyés.</p></div>
+<div class="paire" data-r>
+<figure><figcaption>Toi</figcaption><div class="tel"><picture><source srcset="vitrine/accueil-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/accueil-clair.webp" width="780" height="1688" loading="lazy" alt="L’accueil du patron : 23,82 € à récupérer sur 4 produits."></picture></div></figure>
+<figure><figcaption>Ton employé</figcaption><div class="tel"><picture><source srcset="vitrine/employe-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/employe-clair.webp" width="780" height="1688" loading="lazy" alt="L’accueil de l’employé : 4 produits à traiter, sans aucun montant."></picture></div></figure>
+</div></div></section>
+
+<section class="nuit bleo"><div class="l">
+<div class="t" data-r><h2>Une question&nbsp;? Demande à Léo</h2>
+<p class="chapo">Écris-lui ou parle-lui. Il répond avec ce que tu as noté dans NIVO. Quand il ne sait pas, il te le dit.</p></div>
+<div class="tel" data-r><img src="vitrine/leo.webp" width="780" height="1688" loading="lazy" alt="Deux questions à Léo : ce qui périme bientôt, et la recette du mois. Il répond avec les chiffres du commerce."></div>
+</div></section>
+
+<section class="met-s" id="commerces" style="padding-bottom:0"><div class="l">
+<div data-r><h2>Réglé pour ton commerce</h2>
+<p class="chapo">Au départ, tu choisis ton métier. Les rayons et les mots changent avec lui. Le tien n’y est pas ? « Autre commerce » marche aussi.</p></div>
+<div class="met-g"><ul class="met" data-r>
+<li><button type="button" data-m="epi" aria-pressed="true">Épicerie</button><p>Boissons, frais, fruits et légumes, hygiène et maison</p></li>
+<li><button type="button" data-m="ff" aria-pressed="false">Fast-food</button><p>Viandes, légumes, sauces, pain</p></li>
+<li><button type="button" data-m="resto" aria-pressed="false">Restaurant</button><p>Viandes, poissons, fruits et légumes</p></li>
+<li><button type="button" data-m="boul" aria-pressed="false">Boulangerie</button><p>Crèmerie, farine et épicerie, garnitures, pain et gâteaux</p></li>
+<li><button type="button" data-m="cafe" aria-pressed="false">Café</button><p>Café et thé, boissons, pain et gâteaux</p></li>
+<li><button type="button" data-m="bouch" aria-pressed="false">Boucherie</button><p>Bœuf et veau, agneau, volaille, préparations</p></li>
+<li><button type="button" data-m="prim" aria-pressed="false">Primeur</button><p>Fruits, légumes, fruits secs</p></li>
+<li><button type="button" data-m="from" aria-pressed="false">Fromagerie</button><p>Fromages, crèmerie, charcuterie</p></li>
+<li><button type="button" data-m="trai" aria-pressed="false">Traiteur</button><p>Plats préparés, viandes, poissons</p></li>
+</ul>
+<div class="tel met-vue"><picture><source srcset="vitrine/metier-epi-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/metier-epi-clair.webp" width="640" height="985" loading="lazy" alt="Le stock dans NIVO, réglé pour : Épicerie."></picture></div></div>
+</div></section>
+
+<section class="apropos" id="a-propos" style="border-top:1px solid var(--line)"><div class="l">
+<div class="g"><h2 data-r>Les petits commerces méritent de bons outils</h2>
+<p class="chapo" data-r>Suivre ses dates, son stock et son argent, beaucoup le font de tête ou sur un cahier. NIVO veut rendre ce travail plus clair et plus simple, avec un outil qui se comprend du premier coup.</p></div>
+<dl class="faits">
+<div data-r><dt>Gratuit pendant l’essai</dt><dd>NIVO est en phase d’essai. Aucune carte bancaire n’est demandée.</dd></div>
+<div data-r><dt>Rien à télécharger</dt><dd>NIVO s’ouvre dans ton navigateur, puis tu l’ajoutes à ton écran d’accueil. Sur iPhone, passe par Safari.</dd></div>
+<div data-r><dt>Même sans internet</dt><dd>Tu continues à noter. Tout part en ligne au retour du réseau.</dd></div>
+<div data-r><dt>Un stock estimé</dt><dd>NIVO n’est pas relié à ta caisse. Il compte avec ce que tu notes.</dd></div>
+<div data-r><dt>Une aide, pas un contrôle</dt><dd>NIVO t’aide à t’organiser. Regarde toujours la date sur l’emballage.</dd></div>
+<div data-r><dt>Tes données t’appartiennent</dt><dd>Elles sont dans une base en ligne, à Paris. Pas de publicité, et tu peux tout effacer. <a class="n" href="donnees.html">Voir tes données</a></dd></div>
+</dl>
+</div></section>
 </main>
 
 <div class="nuit">
 <section class="fin"><div class="l">
 <div class="leo" role="img" aria-label="Léo, l’assistant de NIVO, te salue."><img src="img/accueil-corps.webp" width="1024" height="1024" loading="lazy" alt=""><img src="img/accueil-tete.webp" width="1024" height="1024" loading="lazy" alt=""><img src="img/accueil-yeux.webp" width="1024" height="1024" loading="lazy" alt=""><img class="main" src="img/accueil-main.webp" width="1024" height="1024" loading="lazy" alt=""></div>
-<div class="txt"><h2>Commence avec un seul produit</h2>
-<ol class="pas"><li><span>Crée ton compte avec ton <span class="n">e-mail</span>.</span></li><li>Dis à Léo quel est ton commerce.</li><li>Scanne un produit et mets sa date.</li></ol>
-<a class="p" href="./">Essayer NIVO</a>
-<p class="s">Une question ? Écris-nous : <!--email_off--><a href="mailto:nivocorporation@gmail.com?subject=NIVO%20%3A%20une%20question">nivocorporation@gmail.com</a><!--/email_off--></p></div>
+<div class="t" data-r><h2>Commence avec un seul produit</h2>
+<p class="chapo">Ton <span class="n">e-mail</span>, ton métier, un premier scan. Tu verras vite si NIVO te sert.</p>
+<a class="p" href="./">Essayer NIVO</a></div>
 </div></section>
-<footer><div class="l"><nav aria-label="Pied de page"><a href="./">Ouvrir NIVO</a><a href="donnees.html">Tes données</a><!--email_off--><a href="mailto:nivocorporation@gmail.com">Nous écrire</a><!--/email_off--></nav>
-<p>Site édité par NIVO, en phase d’essai. Hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Noms des produits : Open Food Facts et ses bases sœurs, licence ODbL.</p></div></footer>
+<footer><div class="l"><a class="marque" href="#haut"><img src="icones/180.png" width="36" height="36" loading="lazy" alt=""><b>NIVO</b></a>
+<nav aria-label="Pied de page"><a href="#produit">Produit</a><a href="#fonctions">Fonctions</a><a href="#commerces">Commerces</a><a href="#a-propos">À propos</a><a href="donnees.html">Tes données</a><a href="./">Se connecter</a></nav>
+<p class="leg">Une question ? <!--email_off--><a href="mailto:nivocorporation@gmail.com?subject=NIVO%20%3A%20une%20question">nivocorporation@gmail.com</a><!--/email_off--><br>Site édité par NIVO, en phase d’essai. Hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Noms des produits : Open Food Facts et ses bases sœurs, licence ODbL.</p></div></footer>
 </div>
 </body></html>
