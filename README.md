@@ -10,7 +10,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
-`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 À chaque envoi sur `main`, GitHub relance tout seul ces essais (`.github/workflows/essais.yml`, onglet « Actions »). À la main : `node outils/tous.js sans-ecran`, puis `node outils/tous.js t5 t7 ventes`…
 
@@ -23,6 +23,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `cerveau.js`, `reponses.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
 | `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |
 | `caisse.js`, `ventes.js` | lire le fichier des ventes de la caisse (CSV, Excel) : la lecture et les calculs, puis l'écran |
+| `liaison.js`, `serveur/relais.mjs` | relier la caisse ou le TPE (SumUp, Square, Zettle), en lecture seule : l'écran, puis le petit programme chez Cloudflare |
 | `resultat.js` | « sauvé à temps » : ce qui compte, et ce qui ne compte pas |
 | `reste.js` | compter ce qu'il reste : la différence est notée vendue ou utilisée |
 | `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
@@ -35,6 +36,16 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 ## Licences des éléments repris
 - `base/` : Open Food Facts et ses bases sœurs, licence ODbL (voir `base/LISEZMOI.txt`). Fabriqué par `outils/produits.py` puis `outils/mots.js`.
 - `lecteur/` : voir `lecteur/LICENCE.txt`.
+
+## Relier une caisse
+
+`serveur/relais.mjs` tourne chez Cloudflare, seulement pour les adresses `/relais/…` (gratuit jusqu'à 100 000 demandes par jour). Il n'enregistre rien. Il sert aussi à chercher dans Open Food Facts un code-barres absent de `base/`.
+
+Une caisse n'apparaît dans l'appli que si ses deux réglages existent. Pour en ouvrir une :
+1. Créer une application chez la caisse, avec l'adresse de retour `https://nivo-stock.nivocorporation.workers.dev/` (barre oblique comprise), et seulement ces droits : SumUp `transactions.history` et `user.profile_readonly`, Square `ORDERS_READ` et `MERCHANT_PROFILE_READ`, Zettle `READ:PURCHASE`.
+2. Dans Cloudflare : projet `nivo-stock`, Settings, Variables and Secrets, type « Secret » : `SUMUP_ID` et `SUMUP_SECRET` (ou `SQUARE_…`, `ZETTLE_…`). Jamais dans ce dépôt.
+
+Essais : `node outils/relais.mjs` (sans navigateur) et `node outils/liaison.js` (à l'écran), avec de fausses caisses faites d'après les documentations officielles.
 
 ## Comptes en ligne
 

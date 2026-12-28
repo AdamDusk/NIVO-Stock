@@ -1,5 +1,7 @@
 /* Reconnaître un produit, sans IA. Données : Open Food Facts et ses bases sœurs, hygiène, maison, animaux (licence ODbL), fabriquées par outils/produits.py puis outils/mots.js.
    Produits.chercher(code) -> {n,v,u,m} (nom, poids, unité, mention probable DLC/DDM) ou null si inconnu ; erreur si la base ne se charge pas.
+   Produits.enLigne(code)  -> pareil, mais dans la base mondiale telle qu'elle est aujourd'hui : pour un produit trop récent pour être installé ici.
+                              null si elle ne le connaît pas, sans internet, sans compte, ou après 5 secondes. Jamais d'erreur, jamais de mention devinée.
    Produits.marque(code)   -> marque probable d'un code inconnu, d'après le début du code.
    Produits.reconnait(nom) -> la marque écrite dans ce nom, ou '' (après Produits.pret()).
    Produits.proches(texte) -> les produits dont le nom ressemble, les plus simples et les plus courants d'abord. Une faute de frappe est corrigée.
@@ -18,6 +20,8 @@ const ligne=(t,c)=>{const i=t.indexOf('\n'+c+'\t');return i<0?null:t.slice(i+1,t
 // un code maison (2…) ne veut rien dire hors du magasin qui l'a imprimé
 const maison=c=>c.length==13&&c[0]=='2';
 const chercher=async c=>{if(maison(c))return null;const l=ligne(await bloc('c'+ +c%FICHIERS),c);return l?lire(l):null};
+const enligne={},enLigne=async c=>{if(maison(c)||typeof Compte=='undefined'||!Compte.moi()||navigator.onLine===false)return null;if(c in enligne)return enligne[c];
+ try{const p=await Promise.race([(async()=>{const r=await fetch('/relais/produit/'+c,{headers:{authorization:'Bearer '+await Compte.jeton()}});if(!r.ok)throw Error('relais');return(await r.json()).p})(),new Promise((r,non)=>setTimeout(()=>non(Error('lent')),5000))]);return enligne[c]=p?.n?{n:String(p.n),v:String(p.v||''),u:String(p.u||''),m:''}:null}catch{return null}};
 const marque=async c=>{if(c.length!=13||maison(c))return'';const t=await bloc('marques');for(let n=10;n>6;n--){const l=ligne(t,c.slice(0,n));if(l)return l.split('\t')[1]}return''};
 
 /* --- La marque écrite dans un nom : « Lait Lactel 1 L » -> Lactel. Le groupe de mots le plus long gagne (« Bonne Maman » avant « Bonne ») --- */
@@ -56,5 +60,5 @@ const proches=async(q,max=5)=>{let[W]=mots(q);if(!W.length)W=net(q).split(' ').f
  if(X.length>1)for(let i=X.length-1;i>=0;i--){const Y=X.filter((_,j)=>j!=i);if(Y.join('').length>3){R=await essai(Y,max);if(R.length)return nets(R)}}
  return[]};
 const mention=async q=>{const R=(await proches(q,12)).filter(p=>!p.s),C=R.filter(p=>p.m),m=C[0]?.m;return C.length>1&&C.length*2>=R.length&&C.every(p=>p.m==m)?m:''};
-return{chercher,marque,pret,reconnait,proches,mention,recu,outils:{mots,rangs,LONG,net,avec:f=>{source=f}}}})();
+return{chercher,enLigne,marque,pret,reconnait,proches,mention,recu,outils:{mots,rangs,LONG,net,avec:f=>{source=f}}}})();
 if(typeof module!='undefined')module.exports=Produits;

@@ -8,7 +8,7 @@ const total=()=>L.reduce((s,x)=>s+x.q,0),mot=n=>k=='jet'?pl(n,'jeté'):pl(n,e.ff
 /* un code lu : renvoie ce que le scanner affiche */
 const lu=async c=>{const s=S();let n=s.codes[e.cle(c)];
  // code jamais vu, mais le produit est en stock sous exactement ce nom : on fait le lien
- if(!n){const p=await Produits.chercher(c).catch(()=>null);const x=p&&e.complet(p.n,p.v,p.u),l=x&&s.lots.find(l=>net(l.n)==net(x)&&!l.ex);if(l){n=l.n;s.codes[e.cle(c)]=n;e.save()}else return{t:(x||'Ce code')+' : pas dans ton stock.',mal:1}}
+ if(!n){const p=await Produits.chercher(c).then(p=>p||Produits.enLigne(c)).catch(()=>null);const x=p&&e.complet(p.n,p.v,p.u),l=x&&s.lots.find(l=>net(l.n)==net(x)&&!l.ex);if(l){n=l.n;s.codes[e.cle(c)]=n;e.save()}else return{t:(x||'Ce code')+' : pas dans ton stock.',mal:1}}
  const q=reste(n);if(!q)return{t:k=='ok'&&s.lots.some(l=>net(l.n)==net(n))?n+' : date dépassée, il faut le jeter.':n+' : plus en stock.',mal:1};
  const x=L.find(x=>net(x.n)==net(n));if(x&&x.q>=q)return{t:`${n} : il n’en reste que ${q} dans NIVO.`,mal:1};if(x)x.q++;else L.push({n,q:1});return{t:`${n} : ${x?x.q:1}`,n:total()}};
 const lance=g=>{if(g!=k){L=[];r=''}k=g;e.scanner(lu,{titre:g=='jet'?'Scanne ce que tu jettes':e.ff()?'Scanne ce que tu utilises':'Scanne ce que tu vends',n:total(),fin:()=>{if(L.length)montre()}},g)};

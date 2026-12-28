@@ -1,4 +1,5 @@
 /* L'écran « Ventes de ta caisse » : choisir le fichier, vérifier, noter d'un coup. Les calculs sont dans caisse.js.
+   Quand une caisse est reliée (liaison.js), ses ventes arrivent ici de la même façon, sans fichier.
    Le fichier ne quitte pas l'appareil et n'est pas gardé. Rien n'est noté avant le bouton du bas, et tout s'annule.
    Ventes(env) reçoit les outils d'app.js. */
 const Ventes = e => {
@@ -38,6 +39,18 @@ const ouvre = async f => {
   e.draw(); scrollTo(0, 0);
 };
 
+/* les ventes d'une caisse reliée deviennent un tableau, comme un fichier : la suite est exactement la même */
+const relie = async d => {
+  const nom = Liaison.nom(), moi = F = { nom, attente: 1, relie: 1 }; e.draw();
+  try {
+    const L = await Liaison.produits(d);
+    if (F !== moi) return;
+    F = L.length ? { nom, relie: 1, lignes: [['Article', 'Format', 'Code', 'Quantité', 'Jour'], ...L.map(x => [x.n, x.v || '', x.c || '', String(x.q), d])], col: { ligne: 0, nom: 0, plus: 1, code: 2, qte: 3, jour: 4 }, per: { a: d, b: d, k: 'j' } }
+      : { nom, mal: `${nom} n’a donné aucun produit pour ce jour. Si tu tapes seulement le montant sur ta caisse, elle ne sait pas ce qui est vendu.` };
+  } catch (x) { if (F !== moi) return; F = { nom, mal: Liaison.dit(x.k) }; }
+  e.draw(); scrollTo(0, 0);
+};
+
 const pret = () => F?.lignes && F.col.nom != null && F.col.qte != null;
 const calcule = () => {
   const V = Caisse.ventes(F.lignes, F.col, now(), F.per);
@@ -47,10 +60,11 @@ const aNoter = R => R.sur.reduce((t, g) => t + g.note, 0);
 
 /* --- L'écran --- */
 const choisir = (t, p) => `<label class="bt ${p ? 'dore' : 'gris'}" for="vf">${t}</label><input id="vf" type="file" accept=".csv,.txt,.tsv,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="cache">`;
-const accueil = () => `${F?.mal ? `<div class="ex"><p>${esc(F.mal)}</p></div>` : ''}
+const accueil = () => { const n = Liaison.nom(); return `${F?.mal ? `<div class="ex"><p>${esc(F.mal)}</p></div>` : ''}
+ ${n ? `<h3>${esc(n)}</h3><button class="p large" data-vl="0">Reprendre les ventes du jour</button><button class="large" data-vl="1">Celles d’hier</button><h3>Ou avec un fichier</h3>` : ''}
  <ol class="pas3"><li>Dans ta caisse, ou sur son site, ouvre les ventes <b>par article</b>.</li><li>Choisis la journée, puis « Exporter », en CSV ou en Excel.</li><li>Ouvre ce fichier ici. Je te montre tout avant de noter.</li></ol>
- ${choisir('Choisir le fichier', 1)}
- <p class="s note">Le fichier reste sur ton appareil : il n’est ni envoyé, ni gardé. Ta caisse n’est pas reliée à NIVO.</p>`;
+ ${choisir('Choisir le fichier', !n)}
+ <p class="s note">Le fichier reste sur ton appareil : il n’est ni envoyé, ni gardé.${n ? '' : ' Ta caisse n’est pas reliée à NIVO.'}</p>${n || !Compte.actif ? '' : '<button class="large" data-do="relie">Relier ma caisse</button>'}`; };
 
 const exemple = c => { const l = F.lignes.slice(F.col.ligne + 1).find(l => l[c]); return l ? ' : ' + String(l[c]).slice(0, 24) : ''; };
 const colonne = (k, t, vide) => `<label for="vc-${k}">${t}</label><select id="vc-${k}" data-vc="${k}"><option value="">${vide}</option>${F.lignes[F.col.ligne].map((h, i) => `<option value="${i}" ${F.col[k] === i ? 'selected' : ''}>${esc((h || 'Colonne ' + (i + 1)) + exemple(i))}</option>`).join('')}</select>`;
@@ -85,7 +99,7 @@ let tous = 0;
 const apercu = () => {
   const { V, R } = calcule(), n = aNoter(R), L = noms(), deja = R.sur.length && !n, inc = R.inconnu.slice(0, tous ? 1e3 : 30);
   e.titre('Vérifie avant de noter', [periode(V), F.nom].filter(Boolean).join(' · '), 'Stock');
-  if (!V.L.length && !V.poids.length) return `<div class="ex"><p>${V.futur ? 'Toutes les ventes de ce fichier sont dans le futur. Vérifie la date de ta caisse.' : 'Aucune vente dans ce fichier.'}</p></div>${choisir('Choisir un autre fichier', 1)}`;
+  if (!V.L.length && !V.poids.length) return `<div class="ex"><p>${V.futur ? 'Toutes les ventes de ce fichier sont dans le futur. Vérifie la date de ta caisse.' : F.relie ? 'Aucune vente ce jour-là.' : 'Aucune vente dans ce fichier.'}</p></div>${choisir('Choisir un autre fichier', 1)}`;
   return `${jours(V)}
  ${R.doute.length ? `<h3>C’est bien le même produit ?</h3><ul class="vqs">${R.doute.slice(0, 40).map(x => question(x, L)).join('')}</ul>` : ''}
  ${R.sur.length ? `<h3>Dans ton stock</h3><ul>${R.sur.map(ligne).join('')}</ul>` : ''}
@@ -99,9 +113,9 @@ const apercu = () => {
 };
 
 const ecran = () => {
-  if (F?.attente) { e.titre('Ventes de ta caisse', 'Je lis le fichier…', 'Stock'); return '<p class="s rien">Un instant…</p>'; }
+  if (F?.attente) { e.titre('Ventes de ta caisse', F.relie ? `Je lis les ventes de ${F.nom}…` : 'Je lis le fichier…', 'Stock'); return '<p class="s rien">Un instant…</p>'; }
   if (pret()) return apercu();
-  e.titre('Ventes de ta caisse', F?.lignes ? F.nom : 'Un fichier, et toutes les ventes du jour sont notées.', 'Stock');
+  e.titre('Ventes de ta caisse', F?.lignes ? F.nom : Liaison.nom() ? 'Tu vérifies, puis tout est noté d’un coup.' : 'Un fichier, et toutes les ventes du jour sont notées.', 'Stock');
   return F?.lignes ? demande() : accueil();
 };
 
@@ -123,7 +137,8 @@ const valide = () => {
 const repond = (n, v) => { memo().n[Caisse.simple(n)] = v == '-' ? '' : v; e.save(); e.draw(); };
 
 const clic = d => {
-  if ('vok' in d) valide();
+  if (d.vl) relie(Liaison.recule(Liaison.auj(), +d.vl));
+  else if ('vok' in d) valide();
   else if (d.vo) repond(d.vo, d.vn);
   else if ('vp' in d) { tous = 1; e.draw(); }
   else if ('vr' in d) { const m = memo().n; for (const k in m) if (m[k] === '') delete m[k]; e.save(); e.draw(); }
