@@ -59,7 +59,7 @@ addEventListener('DOMContentLoaded', () => {
     e.addEventListener('pointerdown', v => { if (!v.isPrimary || v.button || !peut(v)) return; g = { id: v.pointerId, p: P(v), q: Q(v), H: [[v.timeStamp, P(v)]] }; if (o.x != o.but && !v.target.closest('button')) { o.tient(); tenu = 1; } });
     e.addEventListener('pointermove', v => {
       if (!g || v.pointerId != g.id) return; const d = P(v) - g.p; g.H.push([v.timeStamp, P(v)]); g.H = g.H.slice(-8);
-      if (!g.va) { if (Math.abs(Q(v) - g.q) > Math.abs(d) + 4) { repart(); return; } if (Math.abs(d) < 8) return; g.va = 1; g.p = P(v); e.setPointerCapture(g.id); e.classList.add('tenu'); prend(); return; } suit(d);
+      if (!g.va) { if (Math.abs(Q(v) - g.q) > Math.abs(d) + 4) { repart(); return; } if (Math.abs(d) < 8) return; g.va = 1; g.p += Math.sign(d) * 8; e.setPointerCapture(g.id); e.classList.add('tenu'); prend(); } suit(P(v) - g.p);
     });
     const fini = v => { if (!g || v.pointerId != g.id) return; const { va, H } = g; if (!va) { repart(); return; } g = null; tenu = 0; e.classList.remove('tenu'); e.addEventListener('click', stop, true); setTimeout(() => e.removeEventListener('click', stop, true)); lache(v.type == 'pointerup' ? vitesse(H, v.timeStamp) : 0); }, stop = v => { v.stopPropagation(); v.preventDefault(); };
     e.addEventListener('pointerup', fini); e.addEventListener('pointercancel', fini); e.addEventListener('dragstart', v => v.preventDefault());
