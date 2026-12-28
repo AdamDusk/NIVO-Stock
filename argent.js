@@ -162,12 +162,12 @@ const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!
  S.ach=L(o.ach).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),f:E(x?.f),paye:DT(x?.paye),ech:DT(x?.ech),num:T(x?.num,30),...(Object.hasOwn(CATS,x?.cat)?{cat:x.cat}:{}),...(Object.hasOwn(MODES,x?.mp)?{mp:x.mp}:{}),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
  S.cde=L(o.cde).map(c=>({id:E(c?.id),d:DT(c?.d),f:E(c?.f),L:L(c?.L).map(l=>({n:T(l?.n,80),q:Math.max(0,Math.min(99999,Math.round(NB(l?.q)||0)))})).filter(l=>l.n&&l.q),rec:DT(c?.rec)})).filter(c=>c.id&&c.d&&c.L.length);
  S.inv=L(o.inv).map(x=>({d:DT(x?.d),v:NB(x?.v),q:NB(x?.q)||0,ec:NB(x?.ec)||0,sans:NB(x?.sans)||0})).filter(x=>x.d&&x.v!=null);
- const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
+ const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.semv=DT(o.semv)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
 
 /* tableau pour Excel : point-virgule, virgule décimale, et aucune cellule qui se prendrait pour une formule */
 const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace('.',',');v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},M={ok:S.a.type=='ff'?'Utilisé':'Vendu',jet:'Jeté',add:'Ajouté au stock',inv:'Écart d’inventaire'};
  const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,S.tk?.[d]?S.tk[d]+' tickets':'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,[x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:''),MODES[x.mp],nomCat(S,x.cat)].filter(Boolean).join(', ')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
-  ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
+  ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?h.k=='ok'?'À temps':RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
 return{TYPES,CATS,MODES,nomCat,parCategorie,ticket,RAISON,RAYONS,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
 if(typeof module!='undefined')module.exports=Argent;
