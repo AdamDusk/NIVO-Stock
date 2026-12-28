@@ -8,6 +8,7 @@
    - Pertes : montrées à part, jamais retirées une 2e fois (elles sont déjà dans les marchandises achetées)
    - Trésorerie = ce qui est entré − ce qui est vraiment payé ; le reste à payer est montré à côté */
 const Argent=(()=>{
+const Mt=typeof Metiers!='undefined'?Metiers:require('./metiers.js');
 const c2=n=>Math.round(n*100)/100,som=(L,f)=>c2(L.reduce((s,x)=>s+(f(x)||0),0));
 const vus=new Map(),net=s=>{let r=vus.get(s);if(r==null){r=String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u00a0/g,' ').trim();if(vus.size>2e4)vus.clear();vus.set(s,r)}return r}; // gardé en mémoire : appelé des milliers de fois
 const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),at=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
@@ -15,8 +16,8 @@ const plus=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)},ecart=(
 /* « 1 250,50 € » → 1250.5 ; tout ce qui est ambigu est refusé (null) */
 const montant=(v,zero)=>{const t=String(v??'').replace(/[\s\u00a0\u202f€]/g,'');if(!/^\d{1,7}([.,]\d{1,2})?$/.test(t))return null;const n=parseFloat(t.replace(',','.'));return n>0||zero?n:null};
 const TYPES={loyer:'Loyer',energie:'Électricité, eau',salaire:'Salaires',tel:'Téléphone, internet',assur:'Assurance',impot:'Impôts, taxes',materiel:'Matériel, entretien',transport:'Transport',autre:'Autre'};
-/* catégories d'un achat (facultatif) : cinq au plus. « Viandes » en fast-food, « Frais » en épicerie : même case */
-const CATS={viande:'Viandes',boisson:'Boissons',epicerie:'Épicerie',emballage:'Emballages',autre:'Autres'},MODES={carte:'Carte',especes:'Espèces',virement:'Virement',prelevement:'Prélèvement',cheque:'Chèque'},nomCat=(S,k)=>k=='viande'&&S.a.type!='ff'?'Frais':CATS[k]||'';
+/* catégories d'un achat (facultatif) : cinq au plus. « Viandes » en fast-food, « Frais » en épicerie, « Fromages » en fromagerie : même case */
+const CATS={viande:'Viandes',boisson:'Boissons',epicerie:'Épicerie',emballage:'Emballages',autre:'Autres'},MODES={carte:'Carte',especes:'Espèces',virement:'Virement',prelevement:'Prélèvement',cheque:'Chèque'},nomCat=(S,k)=>k=='viande'?Mt.de(S.a.type).frais:CATS[k]||'';
 const RAISON={date:'Date passée',abime:'Abîmé',vol:'Volé',autre:'Autre'};
 
 /* mois k : 0 = en cours, -1 = le précédent… ; le mois en cours s'arrête aujourd'hui */
@@ -99,7 +100,7 @@ const tasser=(S,auj,max=12000)=>{if(S.hist.length<=max)return false;const lim=pl
    On lit le nom comme un épicier : le premier mot connu dit ce que c'est (« confiture de fraise » est une confiture). Un fruit ou un légume ne compte
    que si rien d'autre n'est reconnu, sinon ce n'est qu'un parfum. À la même place, la ligne du haut gagne : les cas particuliers d'abord.
    Mots sans accent, en minuscules. Vérifié par outils/calculs.js */
-const RAYONS={epi:['Boissons','Frais','Fruits et légumes','Épicerie','Surgelés','Hygiène et maison','Autre'],ff:['Viandes','Frais','Légumes','Sauces','Pain','Surgelés','Boissons','Autre']};
+const rayons=S=>Mt.de(S.a.type).rayons;
 const HYG='Hygiène et maison',EPI='Épicerie',mots=L=>new RegExp('\\b(?:'+L.map(x=>'('+x[1].trim().replace(/\s*\n\s*/g,'|')+')').join('|')+')\\b');
 const FROID=/\b(?:surgel\w*|congel\w*|picard|mccain|findus|glacons?|pommes? (?:dauphines?|duchesses?|rissolees?)|rondelles? d oignons?|onion rings?|sorbets?|esquimaux?|magnum|cornetto|ben (?:and )?jerry s?|haagen dazs|ice cream)\b|^(?!.*\b(?:thes?|tea|cafe|cappuccino|infusions?|rooibos|tisanes?|boissons?|sucre|marrons?|cerises|fruits|citron) (?:\w+ ){0,3}?glace).*\bglace(?:s|e|es)?\b/,
  PROPRE=/\b(?:\w*shampo\w*|\w*savons?|dentifrice|javel|gels? douche|lessive|vaisselle|deodorant\w*|eaux? de (?:parfum|toilette)|papiers? toilettes?)\b/;
@@ -143,12 +144,12 @@ const genre=k=>{let r=lus.get(k);if(r==null){const p=' '+k.replace(/œ/g,'oe').r
  if(!r){r=lire(c,PRIMEUR,PRIMEUR_RE);if(r&&CONSERVE.test(p))r=EPI}if(lus.size>2e4)lus.clear();lus.set(k,r)}return r};
 // « thé » et le « the » anglais, « pâté » et « pâte » s'écrivent pareil une fois l'accent retiré : on garde la différence
 const net2=n=>net(String(n).normalize('NFC').replace(/\bthés?(?![a-zà-ÿ])/gi,'thes').replace(/\bp[âa]tés?(?![a-zà-ÿ]| (?:à tartiner|de fruits?|d.amandes?))/gi,'terrine'));
-const rayon=(S,n)=>{const k=net(n),t=S.a.type=='ff'?'ff':'epi',L=RAYONS[t];if(S.ray[k]&&L.includes(S.ray[k]))return S.ray[k];const m=genre(net2(n));if(!m)return'Autre';if(L.includes(m))return m;return t=='epi'?{Viandes:'Frais',Sauces:'Épicerie',Pain:'Épicerie','Légumes':'Fruits et légumes',Fruits:'Fruits et légumes'}[m]||'Autre':{Fruits:'Légumes'}[m]||'Autre'};
+const rayon=(S,n)=>{const k=net(n);if(S.ray[k]&&rayons(S).includes(S.ray[k]))return S.ray[k];const x=net2(n);return Mt.rayon(S.a.type,genre(x),x.replace(/œ/g,'oe').replace(/[^a-z0-9%]+/g,' ').trim())};
 
 /* sauvegarde relue : on ne reprend que ce qui a la bonne forme (un fichier abîmé ou trafiqué ne passe pas) */
 const T=(v,n)=>String(v??'').slice(0,n),NB=(v,m=1e7)=>typeof v=='number'&&isFinite(v)?Math.max(-m,Math.min(m,v)):null,DT=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')&&iso(at(v))==v?v:null,L=v=>Array.isArray(v)?v:[],O=v=>v&&typeof v=='object'&&!Array.isArray(v)?Object.entries(v).filter(([k])=>k!='__proto__'&&k.length<=90):[];
 const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!Array.isArray(o.lots)||!Array.isArray(o.hist))return null;const E=x=>Number.isInteger(x)&&x>0&&x<1e9?x:null,S=vide;
- S.a={nom:T(o.a.nom,40),shop:T(o.a.shop,40),type:o.a.type=='ff'?'ff':'epi',need:['jeter','dates','stock','tout'].includes(o.a.need)?o.a.need:'tout'};S.step=4;S.done=1;
+ S.a={nom:T(o.a.nom,40),shop:T(o.a.shop,40),type:Mt.est(o.a.type)?o.a.type:'epi',need:['jeter','dates','stock','tout'].includes(o.a.need)?o.a.need:'tout'};S.step=4;S.done=1;
  S.lots=L(o.lots).map(l=>({id:E(l?.id),n:T(l?.n,80),t:l?.t=='DLC'?'DLC':'DDM',e:DT(l?.e),q:Math.max(1,Math.min(99999,Math.round(NB(l?.q)||0))),p:NB(l?.p),...(l?.r?{r:1}:{}),...(l?.ok?{ok:1}:{}),...(l?.ex?{ex:1}:{})})).filter(l=>l.id&&l.n&&l.e);
  S.hist=L(o.hist).map(h=>({d:DT(h?.d),k:['ok','jet','add','rem','ver','sup','cor','inv'].includes(h?.k)?h.k:null,n:T(h?.n,80),q:Math.round(NB(h?.q)||0),v:NB(h?.v),...(h?.ex?{ex:1}:{}),...(E(h?.f)?{f:h.f}:{}),...(Object.hasOwn(RAISON,h?.r)?{r:h.r}:{})})).filter(h=>h.d&&h.k);
  S.out=L(o.out).map(x=>T(x,80));S.buy=L(o.buy).map(x=>T(x,80));S.mem=L(o.mem).slice(-30).map(x=>T(x,140));S.h=[];
@@ -165,9 +166,9 @@ const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!
  const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.imp={n:Object.fromEntries(Object.entries(O(o.imp?.n)).slice(-5e3).map(([k,v])=>[T(k,80),T(v,80)])),c:Object.fromEntries(Object.entries(O(o.imp?.c)).slice(-20).filter(([,v])=>Array.isArray(v)&&v.every(x=>x==null||Number.isInteger(x)&&x>=0&&x<200)))};S.semv=DT(o.semv)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
 
 /* tableau pour Excel : point-virgule, virgule décimale, et aucune cellule qui se prendrait pour une formule */
-const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace('.',',');v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},M={ok:S.a.type=='ff'?'Utilisé':'Vendu',jet:'Jeté',add:'Ajouté au stock',inv:'Écart d’inventaire'};
+const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace('.',',');v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},M={ok:Mt.cuisine(S.a.type)?'Utilisé':'Vendu',jet:'Jeté',add:'Ajouté au stock',inv:'Écart d’inventaire'};
  const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,S.tk?.[d]?S.tk[d]+' tickets':'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,[x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:''),MODES[x.mp],nomCat(S,x.cat)].filter(Boolean).join(', ')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
   ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?h.k=='ok'?'À temps':RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
-return{TYPES,CATS,MODES,nomCat,parCategorie,ticket,RAISON,RAYONS,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
+return{TYPES,CATS,MODES,nomCat,parCategorie,ticket,RAISON,rayons,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
 if(typeof module!='undefined')module.exports=Argent;

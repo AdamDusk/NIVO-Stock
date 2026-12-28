@@ -1,6 +1,7 @@
 /* Léo comprend les ordres du quotidien SANS IA : gratuit, immédiat, rien n'est envoyé nulle part.
    Comprendre(phrase, contexte) -> null si ce n'est pas un ordre connu, sinon { fiches:[{outil,args}], texte, etat }. */
 const Comprendre=(()=>{
+const cuisine=c=>c.metier?!!c.metier.cuisine:/fast/i.test(c.type); // « utilisé » plutôt que « vendu »
 const net=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
 const N={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,quinze:15,vingt:20,trente:30};
 const nb='\\d+|'+Object.keys(N).join('|'),val=x=>N[x]??+x;
@@ -56,8 +57,8 @@ const lire=(phrase,c)=>{phrase=oral(phrase);
  if(rs){const F=[],T=[];let vu=0,non=0;for(const b of rs[1].split(RegExp(`(?:,| et | puis )\\s*(?=(?:${nb})\\b)`)).filter(Boolean)){const Q=quantite(b.trim()),nom=Q.reste.replace(/^\s*(?:de |d'|du |des )/,'').replace(/[.,;:]/g,' ').trim(),R=nom?cherche(nom,L):[],N=[...new Set(R.map(l=>l.nom))];if(Q.q==null||/^(?:jours?|euros?|semaines?|mois|heures?)\b/.test(nom))return null;
    if(!R.length){non++;T.push(`Je ne trouve pas « ${joli(phrase,nom)} » dans ton stock.`);continue}if(N.length>1){non++;T.push(`Tu parles duquel : ${N.join(' ou ')} ?`);continue}
    const B=R.filter(l=>!(l.mention=='DLC'&&l.jours<0)),n=B.reduce((t,l)=>t+l.quantite,0);let x=n-Q.q;if(x<0){non++;T.push(`Je n’en compte que ${n} pour « ${N[0]} ». Corrige le stock si tu en as plus.`);continue}if(!x){T.push(`${N[0]} : c’est déjà ce que j’ai noté.`);continue}
-   vu+=x;for(const l of B){if(x<1)break;const m=Math.min(x,l.quantite);F.push({outil:'preparer_traitement',args:{id:l.id,action:/fast/i.test(c.type)?'utilise':'vendu',quantite:m}});x-=m}}
-  return{etat:non&&!F.length?'thinking':'happy',...(F.length?{fiches:F}:{}),texte:[F.length?`Donc ${vu} ${/fast/i.test(c.type)?'utilisé':'vendu'}${vu>1?'s':''}. Vérifie et confirme.`:'',...T].filter(Boolean).join(' '),boutons:[{t:'Compter tout le stock',va:'reste'}]}}
+   vu+=x;for(const l of B){if(x<1)break;const m=Math.min(x,l.quantite);F.push({outil:'preparer_traitement',args:{id:l.id,action:cuisine(c)?'utilise':'vendu',quantite:m}});x-=m}}
+  return{etat:non&&!F.length?'thinking':'happy',...(F.length?{fiches:F}:{}),texte:[F.length?`Donc ${vu} ${cuisine(c)?'utilisé':'vendu'}${vu>1?'s':''}. Vérifie et confirme.`:'',...T].filter(Boolean).join(' '),boutons:[{t:'Compter tout le stock',va:'reste'}]}}
  // questions simples sur le stock
  let m=s.match(/^(?:il )?(?:me |m'en )?(?:combien|reste|est-ce qu'il (?:me )?reste|j'ai encore|j'ai combien)\b(.*)$/);
  if(m&&!/\b(prix|marge|vendre|commander|coute)\b/.test(s)){const nom=m[1].replace(/\b(?:est-ce|que|qu'|il|me|m'en|reste|t-il|-t-il|ai-je|j'ai|encore|de|d'|du|en stock|des|la|le|les)\b ?/g,' ').replace(/[-']/g,' ').trim(),R=cherche(nom,L);
@@ -82,7 +83,7 @@ const lire=(phrase,c)=>{phrase=oral(phrase);
   const R=cherche(nom,L),noms=[...new Set(R.map(l=>l.nom))];
   if(!R.length){T2.push(`Je ne trouve pas « ${joli(phrase,nom)} » dans ton stock.`);etat='thinking';continue}
   if(noms.length>1){T2.push(`Tu parles duquel : ${noms.join(' ou ')} ?`);etat='thinking';continue}
-  let l=R[0],act=acte=='vendu'&&/fast/i.test(c.type)?'utilise':acte;
+  let l=R[0],act=acte=='vendu'&&cuisine(c)?'utilise':acte;
   if(act!='jete'){const bon=R.find(x=>!(x.mention=='DLC'&&x.jours<0));if(!bon){T2.push(`Non, la date de « ${l.nom} » est dépassée. Il faut le jeter.`);etat='warning';F.push({outil:'preparer_traitement',args:{id:l.id,action:'jete',quantite:l.quantite}});continue}l=bon}
   if(Q.q>l.quantite)T2.push(`Je n’en compte que ${l.quantite} pour cette date.`);
   F.push({outil:'preparer_traitement',args:{id:l.id,action:act,quantite:tout?l.quantite:Q.q||l.quantite}})}

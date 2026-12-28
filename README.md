@@ -10,7 +10,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
-`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 À chaque envoi sur `main`, GitHub relance tout seul ces essais (`.github/workflows/essais.yml`, onglet « Actions »). À la main : `node outils/tous.js sans-ecran`, puis `node outils/tous.js t5 t7 ventes`…
 
@@ -19,6 +19,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 |---|---|
 | `app.js` | écrans, stock, dates |
 | `gestion.js`, `argent.js` | recettes, dépenses, achats, marge, sauvegarde |
+| `metiers.js` | les dix commerces (épicerie, fast-food, restaurant, boulangerie, café, boucherie, primeur, fromagerie, traiteur, autre) : rayons, mots, exemples. En ajouter un : une fiche ici, rien d'autre |
 | `cerveau.js`, `reponses.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
 | `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |
 | `caisse.js`, `ventes.js` | lire le fichier des ventes de la caisse (CSV, Excel) : la lecture et les calculs, puis l'écran |
@@ -44,4 +45,5 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 - `outils/ligne.js` : trois appareils au hasard, avec coupures, sans base ni navigateur.
 - `serveur/03-equipe.sql` : l'équipe, à coller une fois après la deuxième (codes d'invitation, retrait d'un employé, prix posés par la base sur ce que note un employé). Sans elle, tout marche sauf « Mon équipe », qui le dit.
 - `serveur/04-achats.sql` : quatre cases en plus, à coller une fois après la troisième (catégorie et moyen de paiement d'un achat, mail d'un fournisseur, nombre de tickets du jour). Sans elle, ces quatre-là restent sur l'appareil, « Mon compte » le dit, et tout part le jour où la base les a. `ligne.js` le vérifie tout seul.
+- `serveur/05-commerces.sql` : accepter les autres commerces que l'épicerie et le fast-food, à coller une fois après la quatrième. Sans elle, le vrai métier reste sur l'appareil, les autres appareils affichent le plus proche, « Mon compte » le dit, et tout part le jour où la base l'accepte.
 - `serveur/essais.js` (accès entre commerces, employés, DLC) et `outils/compte.js` (écran) : seulement sur un Supabase d'essai local, lancé avec `supabase start`.

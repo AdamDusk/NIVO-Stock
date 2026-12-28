@@ -1,7 +1,7 @@
 // Lance des essais à la suite et dit la vérité : node outils/tous.js calculs t5 …
 // Un essai est bon seulement s'il finit, annonce « 0 problème » et n'a écrit aucune ligne RATÉ ou ARRÊT.
 const { spawnSync } = require('child_process'), path = require('path');
-const LOTS = { calculs: ['calculs', 'pilotage', 'savoir', 'oral', 'memoire', 'ligne', 'dateur', 'leo_argent', 'reponses', 'resultat', 'caisse'] };
+const LOTS = { calculs: ['calculs', 'pilotage', 'savoir', 'oral', 'memoire', 'ligne', 'dateur', 'leo_argent', 'reponses', 'resultat', 'caisse', 'metiers'] };
 const L = process.argv.slice(2).flatMap(x => x == 'sans-ecran' ? LOTS.calculs : x);
 let rates = [];
 for (const f of L) {
