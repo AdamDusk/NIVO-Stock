@@ -48,8 +48,20 @@ const M = require('../../metiers.js'), metier = k => { const e = etat(), m = M.d
     async grand(m) { const e = etat(); e.rec[D] = 612; const p = await page(m, 1440, 900, e); for (const [n, t] of [['stock', 'Stock'], ['bilan', 'Bilan']]) { await p.locator('#tabs button:visible, nav button:visible').filter({ hasText: new RegExp('^\\s*' + t + '\\s*$') }).first().click(); await p.waitForTimeout(700); await vue(p, `grand${n}-` + m); } await fin(p); },
     // l'argent, page par page (toujours en sombre sur le site) : ordinateur, puis téléphone
     async finances(m) { if (m == 'light') return; for (const [w, h, g] of [[1440, 900, 'grand'], [390, 844, '']]) for (const [n, t] of [['achats', 'Achats'], ['depenses', 'Dépenses'], ['marges', 'Marges']]) { const e = etat(); e.rec[D] = 612; const p = await page(m, w, h, e, 0); if (g) await p.locator('nav button:visible').filter({ hasText: new RegExp('^\\s*' + t + '\\s*$') }).first().click(); else await p.evaluate(n => { const b = document.createElement('button'); b.dataset.do = { achats: 'factures', depenses: 'depenses', marges: 'marge' }[n]; document.getElementById('app').append(b); b.click(); b.remove(); }, n); await p.waitForTimeout(600); await vue(p, `${g}${n}-` + m); await fin(p); } },
-    // la démonstration : on traite les quatre produits du jour, écran après écran ; Z = l'endroit à toucher, en pour cent
-    async demo(m) { const p = await page(m, 390, 844), Z = []; for (const [i, s] of ['#sum .p', '#sheet .p', '#sheet button:has-text("Remiser")', '#sheet .p', '#sheet .p', ''].entries()) { await p.waitForTimeout(700); await vue(p, `demo${i}-` + m); if (!s) break; const x = p.locator(s).first(), r = await x.boundingBox(); Z.push([(await x.innerText()).trim(), +(r.x / 3.9).toFixed(1), +(r.y / 8.44).toFixed(1), +(r.width / 3.9).toFixed(1), +(r.height / 8.44).toFixed(1)]); await x.tap(); } if (m == 'light') console.log('DEMO', JSON.stringify(Z)); await fin(p); },
+    // la démonstration, en couches comme dans l'appli : l'accueil (demo0 à 4), la feuille sans sa poignée (feuille1 à 4), le message (mot1 à 4). On traite les quatre produits du jour.
+    // Écrit aussi la place de chaque couche et des boutons à toucher, en pour cent : c'est COUCHES dans vitrine/site.js
+    async demo(m) {
+      const p = await page(m, 390, 844), Z = { accueil: [], feuille: [], mot: [] }, box = async s => p.locator(s).first().boundingBox(), pc = (r, d) => [(r.x - d.x) / d.width, (r.y - d.y) / d.height, r.width / d.width, r.height / d.height].map(x => +(x * 100).toFixed(2)), ecran = { x: 0, y: 0, width: 390, height: 844 };
+      const montre = (s, o) => p.evaluate(([s, o]) => document.querySelectorAll(s).forEach(e => e.style.visibility = o ? '' : 'hidden'), [s, o]), dit = async s => (await p.locator(s).first().innerText()).trim();
+      for (const [i, s] of ['', '#sheet .p', '#sheet button:has-text("Remiser")', '#sheet .p', '#sheet .p'].entries()) {
+        if (i) { await p.locator(s).first().tap(); await p.waitForTimeout(600); const t = await box('#toast'); await vue(p, `mot${i}-` + m, { clip: t }); Z.mot.push([await dit('#toast span'), pc(t, ecran), pc(await box('#toast button'), t)]); }
+        await montre('#sheet,#dim,#toast', 0); await vue(p, `demo${i}-` + m); await montre('#sheet,#dim,#toast', 1); Z.accueil.push([await dit('#sum .p'), pc(await box('#sum .p'), ecran)]);
+        if (i == 4) break; if (!i) { await p.locator('#sum .p').tap(); await p.waitForTimeout(600); }
+        const f = await box('#sheet'), g = await box('#sheet .grip'), haut = g.y + g.height, c = { x: 0, y: haut, width: 390, height: 844 - haut }, b = ['#sheet .p', '#sheet button:has-text("Remiser")', '#sheet .p', '#sheet .p'][i];
+        await montre('#toast', 0); await vue(p, `feuille${i + 1}-` + m, { clip: c }); await montre('#toast', 1); Z.feuille.push([await dit(b), pc(await box(b), c), { haut: +(f.y / 8.44).toFixed(2), poignee: haut - f.y }]);
+      }
+      if (m == 'light') console.log('COUCHES', JSON.stringify(Z)); await fin(p);
+    },
     async metiers(m) { for (const k of Object.keys(M.noms).filter(k => k != 'aut')) { const p = await page(m, 390, 844, metier(k), 0); await stock(p); await vue(p, 'metier-' + k + '-' + m); await fin(p); } },
   };
   const veut = process.argv[3]?.split(',') || Object.keys(S);
