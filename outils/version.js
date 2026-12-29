@@ -1,6 +1,6 @@
 // à lancer avant chaque mise en ligne : node outils/version.js → fabrique sw.js avec la liste des fichiers et un numéro de version
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
-const F=['index.html','donnees.html','manifest.webmanifest',...fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/^sw/.test(f)),...['img','icones','lecteur','polices'].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f!='LICENCE.txt'&&f!='secours.js').map(f=>d+'/'+f)),'base/marques.js','base/table.js','base/mots.js','base/courants.js','base/connues.js'].sort();
+const F=['index.html','donnees.html','manifest.webmanifest',...fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/^(sw|demo)/.test(f)),...['img','icones','lecteur','polices'].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f!='LICENCE.txt'&&f!='secours.js').map(f=>d+'/'+f)),'base/marques.js','base/table.js','base/mots.js','base/courants.js','base/connues.js'].sort();
 // l'appli n'a le droit de parler qu'à elle-même et à la base écrite dans serveur.js
 const url=/url:'([^']*)'/.exec(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))[1],I=path.join(R,'index.html'),page=fs.readFileSync(I,'utf8'),juste=page.replace(/connect-src [^;]*;/,"connect-src 'self' blob:"+(url?' '+new URL(url).origin:'')+';');
 if(/sb_secret_|service_role'|eyJ[\w-]{20}/.test(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))){console.log('RATÉ : clé interdite dans serveur.js');process.exit(1)}
@@ -8,8 +8,18 @@ if(/sb_secret_|service_role'|eyJ[\w-]{20}/.test(fs.readFileSync(path.join(R,'ser
 const wr=fs.readFileSync(path.join(R,'wrangler.jsonc'),'utf8'),cle=/cle:'([^']*)'/.exec(fs.readFileSync(path.join(R,'serveur.js'),'utf8'))[1];
 if(!wr.includes(`"SUPABASE_URL": "${url}"`)||!wr.includes(`"SUPABASE_CLE": "${cle}"`)||/"(SUMUP|SQUARE|ZETTLE)_\w+"\s*:|sb_secret_|eyJ[\w-]{20}/.test(wr)){console.log('RATÉ : wrangler.jsonc ne va pas avec serveur.js');process.exit(1)}
 if(juste!=page){if(process.argv[2]=='verifie'){console.log('RATÉ : relance node outils/version.js');process.exit(1)}fs.writeFileSync(I,juste)}
+// la démonstration : la même page, sans la base (demo.js à la place de serveur.js), et une ligne en haut qui dit que c'en est une
+let demo=juste;const change=(a,b)=>{if(demo.split(a).length!=2){console.log('RATÉ : demo.html,',a);process.exit(1)}demo=demo.replace(a,()=>b)};
+change('<title>NIVO</title>','<title>NIVO, la démonstration</title>\n<meta property="og:title" content="NIVO, la démonstration"><meta property="og:description" content="L’application, sans compte, avec un commerce d’exemple."><meta property="og:image" content="https://nivo-stock.nivocorporation.workers.dev/vitrine/partage.jpg">');
+change(/connect-src [^;]*;/,"connect-src 'self' blob:;");change('<link rel="manifest" href="manifest.webmanifest">','');change('src="serveur.js"','src="demo.js"');
+change('</style></head><body>',`
+/* la démonstration */
+:root{--top:calc(env(safe-area-inset-top,0px) + 49px)}#demo{position:fixed;z-index:30;top:0;left:0;right:0;height:var(--top);padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--g1);border-bottom:1px solid var(--line);color:var(--soft);white-space:nowrap}#demo a{display:flex;align-items:center;min-height:48px;color:var(--or);font-weight:600;text-decoration:none}@media(max-width:559px){#demo span span{display:none}}[data-v="installer"],[data-do="installer"]{display:none!important}
+</style></head><body>
+<div id="demo"><span>Démonstration<span>, avec un commerce d’exemple</span></span><a href="./">Créer mon compte</a></div>`);
+demo=demo.replace(/(<script defer src="[^"]+\.js)"/g,'$1?demo"').replace('<!DOCTYPE html>','<!DOCTYPE html>\n<!-- fabriqué par outils/version.js à partir de index.html : ne pas modifier à la main -->');
 const h=require('crypto').createHash('sha256');for(const f of F)h.update(f).update(fs.readFileSync(path.join(R,f)));const s=fs.readFileSync(path.join(R,'sw.src.js'),'utf8');h.update(s);
 const v=h.digest('hex').slice(0,10),L=['./',...F.filter(f=>f!='index.html')];
 const out=s.replace('@@VERSION@@',v).replace('@@FICHIERS@@',JSON.stringify(L)),a=path.join(R,'sw.js');
-if(process.argv[2]=='verifie'){const ok=fs.existsSync(a)&&fs.readFileSync(a,'utf8')==out;console.log(ok?'version à jour':'RATÉ : relance node outils/version.js');process.exit(ok?0:1)}
-fs.writeFileSync(a,out);console.log('version',v,L.length+' fichiers,',Math.round(F.reduce((n,f)=>n+fs.statSync(path.join(R,f)).size,0)/1024)+' Ko');
+if(process.argv[2]=='verifie'){const lu=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):'',ok=lu(a)==out&&lu(path.join(R,'demo.html'))==demo;console.log(ok?'version à jour':'RATÉ : relance node outils/version.js');process.exit(ok?0:1)}
+fs.writeFileSync(a,out);fs.writeFileSync(path.join(R,'demo.html'),demo);console.log('version',v,L.length+' fichiers,',Math.round(F.reduce((n,f)=>n+fs.statSync(path.join(R,f)).size,0)/1024)+' Ko');

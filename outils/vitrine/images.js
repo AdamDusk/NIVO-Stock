@@ -4,23 +4,8 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
 const R = path.join(__dirname, '../..'), O = (process.argv[2] || require('os').tmpdir()) + '/', T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
 const D = '2027-01-12', J = (k, b = D) => new Date(Date.UTC(...b.split('-').map((x, i) => i == 1 ? x - 1 : +x)) + k * 864e5).toISOString().slice(0, 10);
 
-const NET = require('../../argent.js').net;
-// un petit commerce plausible, sans aucune marque : nom, type, jours restants, nombre, prix d'achat, prix de vente
-const LOTS = [['Yaourt nature x4', 'DLC', 0, 6, 1.35, 2.1], ['Jambon blanc 4 tranches', 'DLC', 1, 3, 2.1, 3.4], ['Salade en sachet', 'DLC', 1, 5, 1.1, 1.9], ['Crème fraîche 20 cl', 'DLC', 2, 4, .98, 1.6], ['Lait frais 1 L', 'DLC', 5, 18, .95, 1.35], ['Emmental râpé 200 g', 'DLC', 9, 12, 1.6, 2.7], ['Beurre doux 250 g', 'DLC', 16, 14, 1.9, 2.95],
-  ['Pain de mie', 'DDM', 4, 8, 1.2, 1.99], ['Œufs x6', 'DDM', 11, 15, 1.45, 2.45], ['Compote de pomme x4', 'DDM', 60, 10, 1.3, 2.2], ['Chips nature 150 g', 'DDM', 75, 22, .99, 1.89], ['Eau de source 1,5 L', 'DDM', 210, 36, .28, 0.65], ['Jus d’orange 1 L', 'DDM', 95, 16, 1.25, 2.3], ['Pâtes 500 g', 'DDM', 320, 30, .7, 1.3], ['Riz long 1 kg', 'DDM', 400, 17, 1.4, 2.6], ['Café moulu 250 g', 'DDM', 260, 11, 2.6, 4.5]];
-const etat = () => {
-  const rec = {}, jour = [310, 0, 420, 455, 470, 640, 710]; // lundi fermé l'après-midi, dimanche… : par jour de semaine, dimanche = 0
-  for (let i = 1; i <= 42; i++) { const d = J(-i), w = new Date(d + 'T12:00').getDay(); rec[d] = w == 0 ? 0 : Math.round(jour[w == 6 ? 6 : w] * (.93 + ((i * 7) % 11) / 70) * (i < 12 ? 1.3 : 1)) || 310; }
-  const hist = [], vend = ['Lait frais 1 L', 'Pain de mie', 'Yaourt nature x4', 'Œufs x6', 'Chips nature 150 g', 'Jus d’orange 1 L'], prix = Object.fromEntries(LOTS.map(l => [l[0], l[4]]));
-  for (let i = 28; i >= 1; i--) vend.forEach((n, k) => { if ((i + k) % 3) hist.push({ d: J(-i), k: 'ok', n, q: 1 + (i * (k + 2)) % 5, v: +(prix[n] * (1 + (i * (k + 2)) % 5)).toFixed(2), l: 1, ...((i + k) % 4 == 1 ? { r: 1 } : {}) }); });
-  hist.push({ d: J(-8), k: 'jet', n: 'Salade en sachet', q: 2, v: 2.2, l: 1 });
-  return { v: 2, day: D, nid: 900, step: 4, done: 1, note: D, sauve: D, a: { nom: 'Alex', shop: 'Le marché d’Alex', type: 'epi', need: 'tout' }, hist, rec,
-    pv: Object.fromEntries(LOTS.map(([n, , , , p, v]) => [NET(n), v])),
-    dep: ['2027-01', '2026-12'].flatMap((m, k) => [['05', 780, 'loyer'], ['07', 142, 'energie'], ['10', 58, 'assur']].map(([j, x, c], i) => ({ id: 300 + k * 10 + i, d: m + '-' + j, m: x, c, n: '' }))), rep: [], buy: [], codes: { '3000000000014': 'Lait frais 1 L' },
-    fou: [{ id: 10, n: 'Grossiste du matin', tel: '', j: 'mardi' }, { id: 11, n: 'Crèmerie centrale', tel: '', j: 'jeudi' }],
-    ach: [{ id: 100, d: J(-2), m: 1412.3, f: 10, paye: J(-2), num: 'F-1042' }, { id: 101, d: J(-5), m: 986.4, f: 11, paye: J(-5), num: '887' }, { id: 102, d: J(-9), m: 1965, f: 10, paye: J(-9), num: 'F-1031' }, { id: 103, d: J(-20), m: 2140, f: 10, paye: J(-20), num: 'F-1019' }],
-    lots: LOTS.map(([n, t, e, q, p], i) => ({ id: i + 1, n, t, e: J(e), q, p })) };
-};
+// le commerce d'exemple est celui de la démonstration (/demo)
+const etat = () => require('../../demo.js').etat(D);
 
 // un autre métier : ses exemples à lui, sans marque
 const M = require('../../metiers.js'), metier = k => { const e = etat(), m = M.de(k); return { ...e, a: { ...e.a, type: k, shop: m.nom }, hist: [], rec: {}, ach: [], dep: [], lots: m.ex.filter(x => !/coca/i.test(x[0]) && x[2] >= 0).map(([n, t, j, q, p], i) => ({ id: i + 1, n, t, e: J(j), q, p })) }; };

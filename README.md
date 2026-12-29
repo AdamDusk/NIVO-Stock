@@ -10,7 +10,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
-`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente NIVO), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente NIVO), `demo.js` (la démonstration sans compte), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 À chaque envoi sur `main`, GitHub relance tout seul ces essais (`.github/workflows/essais.yml`, onglet « Actions »). À la main : `node outils/tous.js sans-ecran`, puis `node outils/tous.js t5 t7 ventes`…
 
@@ -29,6 +29,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
 | `wrangler.jsonc`, `.assetsignore`, `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare |
 | `decouvrir.html`, `vitrine/` | le site qui présente NIVO (`/decouvrir`) : une page, son petit programme (`vitrine/site.js`, le mouvement seulement) et ses images, à part de l'appli. Images refaites par `outils/vitrine/images.js`, `webp.py` puis `partage.js`, à relancer si l'appli change de visage |
+| `demo.html`, `demo.js` | la démonstration en libre accès (`/demo`) : la même appli sans compte, avec un commerce d'exemple, dans une mémoire à part qui s'efface avec l'onglet. `demo.html` est fabriqué par `outils/version.js`, ne pas le modifier à la main |
 | `aide.js`, `donnees.html` | « Un souci ? », et la page sur les données personnelles (à relire dès qu'une donnée nouvelle est gardée) |
 | `scanner.js`, `produits.js`, `base/` | codes-barres et noms des produits |
 | `installe.js`, `sw.src.js`, `manifest.webmanifest` | installation, hors connexion, mises à jour |
