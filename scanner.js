@@ -43,21 +43,24 @@ const trouve=c=>{if(serie){navigator.vibrate?.(60);$('sc').value='';const o=seri
  const f=suite;navigator.vibrate?.(60);fermer();f?.(c)};
 // vidéo refusée d'office : on ouvre tout de suite l'appareil photo du téléphone, sans bouton de plus
 const sansVideo=()=>{direct=false;photo();if(matchMedia('(pointer:coarse)').matches)try{$('sp').click()}catch{}};
+const PLACE='Place le code-barres dans le cadre.',NOIRE='La caméra ne démarre pas. Prends le code en photo ou tape les chiffres.';
 const video=async()=>{const me=++tour,t1=Date.now();if(!direct||!navigator.mediaDevices?.getUserMedia)return sansVideo();
- dire('J’ouvre la caméra…');let s;
+ // quelque chose ne démarre pas : on le dit au lieu de laisser attendre, et on reprend si ça finit par venir. photo : elle peut aider, son bouton passe devant
+ const veille=(ms,t,photo)=>{let dit=0;const id=setTimeout(()=>{if(me!=tour)return;dit=1;$('scan').classList.toggle('bloque',!!photo);dire(t)},ms);return()=>{clearTimeout(id);if(dit&&me==tour){$('scan').classList.remove('bloque');dire(PLACE)}}};
+ dire('J’ouvre la caméra…');let s;const accord=veille(8000,'Pas d’image ? Autorise la caméra, ou prends le code en photo.',1);
  try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}})}
- catch(e){if(me!=tour)return;if(Date.now()-t1<700)return sansVideo();direct=false;photo();return}
- if(me!=tour||$('scan').hidden){s.getTracks().forEach(t=>t.stop());return}
- flux=s;const v=$('sv'),piste=s.getVideoTracks()[0];v.srcObject=s;$('scan').classList.add('direct');dire('Place le code-barres dans le cadre.');
+ catch(e){accord();if(me!=tour)return;if(Date.now()-t1<700)return sansVideo();direct=false;photo();return}
+ accord();if(me!=tour||$('scan').hidden){s.getTracks().forEach(t=>t.stop());return}
+ flux=s;const v=$('sv'),piste=s.getVideoTracks()[0];v.srcObject=s;$('scan').classList.add('direct');dire(PLACE);
  const a={};piste.getCapabilities&&(()=>{const c=piste.getCapabilities();if(c.focusMode?.includes('continuous'))a.focusMode='continuous';if(c.zoom?.max>=2&&c.zoom.min<=2)a.zoom=2;if(Object.keys(a).length)piste.applyConstraints({advanced:[a]}).catch(()=>{})})(); // zoom ×2 : on reste à la distance où l'image est nette
  // flash. Certains téléphones annoncent leur lampe en retard, ou jamais : sur un téléphone on montre donc le bouton, et on essaie. Tablette, ordinateur : seulement si la lampe est annoncée.
  let refus=false;const annonce=()=>!!piste.getCapabilities?.().torch,tel=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600,montre=()=>{if(me==tour)$('sl').hidden=refus||!(annonce()||tel)};montre();for(const t of[600,2000])setTimeout(montre,t);
  $('sl').onclick=async()=>{const on=$('sl').getAttribute('aria-pressed')!='true',sur=annonce(),mets=L=>piste.applyConstraints({advanced:L});$('sl').disabled=true;
   // le zoom et la mise au point sont redonnés avec la lampe, sinon le téléphone les oublie
   try{await(sur?mets([{...a,torch:on}]).catch(()=>mets([{torch:on}])):mets([{torch:on},...(Object.keys(a).length?[a]:[])]));if(me!=tour)return;lampe(on);
-   if(on)dire(sur||piste.getSettings?.().torch?'Place le code-barres dans le cadre.':'Rien ne s’allume ? Ce téléphone ne laisse pas NIVO utiliser le flash. Prends le code en photo.')}
+   if(on)dire(sur||piste.getSettings?.().torch?PLACE:'Rien ne s’allume ? Ce téléphone ne laisse pas NIVO utiliser le flash. Prends le code en photo.')}
   catch{if(me==tour){refus=true;$('sl').hidden=true;dire('Ce téléphone ne laisse pas NIVO utiliser le flash. Prends le code en photo.')}}finally{$('sl').disabled=false}};
- try{await v.play();await charger()}catch(e){if(me==tour){stop();photo('Le lecteur n’a pas pu démarrer.')}return}
+ try{const image=veille(5000,NOIRE,1);await v.play();image();const lecteur=veille(8000,'Le lecteur met du temps à démarrer. Tape les chiffres écrits sous les barres.');await charger();lecteur()}catch(e){if(me==tour){stop();photo('Le lecteur n’a pas pu démarrer.')}return}
  let vu='',n=0,k=0;const Z=[[1280,.85],[1280,.55],[960,1],[1280,.85,35],[1280,.55,0,2,2],[1280,.7,18,2,2],[1280,.55],[1280,.7,-12],[960,1],[1280,.85,-35]];let t0=Date.now(),aide=0,sombre=0,der='',vuA=0;
  while(me==tour){ // deux lectures identiques d'affilée pour être sûr
   if(v.videoWidth){const[m,z,a,r,f]=Z[k++%Z.length];let d=pixels(v,v.videoWidth,v.videoHeight,m,z,a);
@@ -66,7 +69,8 @@ const video=async()=>{const me=++tour,t1=Date.now();if(!direct||!navigator.media
    if(r)d=net2(d,r,f);const c=await decode(d).catch(()=>null);if(me!=tour)return;if(c){n=c==vu?n+1:1;vu=c;
    // à la suite : le même produit ne recompte que s'il a quitté l'image un moment
    if(serie){if(c==der&&Date.now()-vuA<1300)vuA=Date.now();else if(n>1){der=c;vuA=Date.now();n=0;await trouve(c);t0=Date.now();aide=1}}else if(n>1)return trouve(c)}
-   const s=(Date.now()-t0)/1000;if(aide<1&&s>4){aide=1;dire('Je cherche… Mets les barres bien à plat face à toi, à 20 cm.')}if(aide<2&&s>10){aide=2;$('scan').classList.add('bloque');dire('Je n’y arrive pas. Prends-le en photo ou tape les chiffres.')}}
+   const s=(Date.now()-t0)/1000,noire=!v.videoWidth||piste.muted; // muted : le téléphone a coupé la caméra (appel, bug d'iOS)
+   if(noire){if(aide<3&&s>4){aide=3;$('scan').classList.add('bloque');dire(NOIRE)}}else if(aide==3){aide=0;t0=Date.now();$('scan').classList.remove('bloque');dire(PLACE)}else if(aide<1&&s>4){aide=1;dire('Je cherche… Mets les barres bien à plat face à toi, à 20 cm.')}else if(aide<2&&s>10){aide=2;$('scan').classList.add('bloque');dire('Je n’y arrive pas. Prends-le en photo ou tape les chiffres.')}}
   await new Promise(r=>setTimeout(r,40))}};
 const photo=t=>{stop();dire(t||'Prends la photo à 20 cm du code, puis touche « Utiliser la photo ».',!!t);charger().catch(()=>{})};
 const recu=async f=>{if(!f)return;stop();const me=tour;$('scan').classList.add('lit');dire('Je lis le code…');let i;
