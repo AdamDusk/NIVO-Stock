@@ -11,13 +11,16 @@ if(juste!=page){if(process.argv[2]=='verifie'){console.log('RATÉ : relance node
 // la démonstration : la même page, sans la base (demo.js à la place de serveur.js), et une ligne en haut qui dit que c'en est une
 let demo=juste;const change=(a,b)=>{if(demo.split(a).length!=2){console.log('RATÉ : demo.html,',a);process.exit(1)}demo=demo.replace(a,()=>b)};
 change('<title>NIVO</title>','<title>NIVO, la démonstration</title>\n<meta property="og:title" content="NIVO, la démonstration"><meta property="og:description" content="L’application, sans compte, avec un commerce d’exemple."><meta property="og:image" content="https://nivo-stock.nivocorporation.workers.dev/vitrine/partage.jpg">');
-change(/connect-src [^;]*;/,"connect-src 'self' blob:;");change('<link rel="manifest" href="manifest.webmanifest">','');change('src="serveur.js"','src="demo.js"');
+change(/connect-src [^;]*;/,"connect-src 'self' blob:;");change('<link rel="manifest" href="manifest.webmanifest">','');
 change('</style></head><body>',`
 /* la démonstration */
 :root{--top:calc(env(safe-area-inset-top,0px) + 49px)}#demo{position:fixed;z-index:30;top:0;left:0;right:0;height:var(--top);padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--g1);border-bottom:1px solid var(--line);color:var(--soft);white-space:nowrap}#demo a{display:flex;align-items:center;min-height:48px;color:var(--or);font-weight:600;text-decoration:none}@media(max-width:559px){#demo span span{display:none}}[data-v="installer"],[data-do="installer"]{display:none!important}
+#panne{position:fixed;z-index:29;inset:40% 24px auto;margin:0;text-align:center;animation:panne 0s 12s both}#panne a{display:inline-flex;align-items:center;min-height:48px;color:var(--or);font-weight:600}#panne.vu{animation:none}@keyframes panne{from{visibility:hidden}}
 </style></head><body>
-<div id="demo"><span>Démonstration<span>, avec un commerce d’exemple</span></span><a href="./">Créer mon compte</a></div>`);
-demo=demo.replace(/(<script defer src="[^"]+\.js)"/g,'$1?demo"').replace('<!DOCTYPE html>','<!DOCTYPE html>\n<!-- fabriqué par outils/version.js à partir de index.html : ne pas modifier à la main -->');
+<div id="demo"><span>Démonstration<span>, avec un commerce d’exemple</span></span><a href="./">Créer mon compte</a></div><p id="panne" role="status">La démonstration n’a pas pu s’ouvrir.<br><a href="./demo">Réessayer</a></p>`);
+// demo.js est seul dans la page : c'est lui qui charge la suite, une fois la mémoire à part en place. S'il manque, rien d'autre ne tourne
+const suite=[...demo.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(x=>x[1]).filter(f=>f!='serveur.js');if(suite.length<20||!demo.includes('serveur.js')){console.log('RATÉ : demo.html, scripts');process.exit(1)}
+demo=demo.replace(/(<script defer src="[^"]+"><\/script>)+/,`<script defer src="demo.js?demo" data-suite="${suite.join(' ')}"></script>`).replace('<!DOCTYPE html>','<!DOCTYPE html>\n<!-- fabriqué par outils/version.js à partir de index.html : ne pas modifier à la main -->');
 const h=require('crypto').createHash('sha256');for(const f of F)h.update(f).update(fs.readFileSync(path.join(R,f)));const s=fs.readFileSync(path.join(R,'sw.src.js'),'utf8');h.update(s);
 const v=h.digest('hex').slice(0,10),L=['./',...F.filter(f=>f!='index.html')];
 const out=s.replace('@@VERSION@@',v).replace('@@FICHIERS@@',JSON.stringify(L)),a=path.join(R,'sw.js');

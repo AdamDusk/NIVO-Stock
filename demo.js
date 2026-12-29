@@ -37,4 +37,7 @@ if (typeof window != 'undefined') (() => {
   if (!met(window, 'localStorage', memoire) || !met(window, 'indexedDB', photos) || ('serviceWorker' in navigator && !met(navigator, 'serviceWorker', seul))) { location.replace('./decouvrir'); throw Error('démonstration impossible ici'); }
   const d = new Date(), D = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   memoire.setItem('nivo-installe', 'vu'); if (!memoire.getItem('nivo-apercu-1')) memoire.setItem('nivo-apercu-1', JSON.stringify(Exemple.etat(D)));
+  // tout est à part : l'appli peut se charger, dans le même ordre que index.html
+  const panne = document.getElementById('panne'), suite = document.currentScript.dataset.suite.split(' '); let reste = suite.length;
+  for (const f of suite) { const s = document.createElement('script'); s.async = false; s.src = f + '?demo'; s.onload = () => { if (!--reste) panne.remove(); }; s.onerror = () => panne.classList.add('vu'); document.body.append(s); }
 })();
