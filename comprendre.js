@@ -20,7 +20,7 @@ const date=s=>{let m,d;const pre="(?:(?:la )?date(?: au| du| le)?|pour le|jusqu'
 const quantite=s=>{let m;
  if(m=s.match(RegExp(`\\b(?:(${nb}) )?(?:packs?|lots?|cartons?|caisses?|paquets?) de (${nb})\\b`)))return{q:val(m[1]||1)*val(m[2]),reste:s.replace(m[0],' ')};
  if(m=s.match(RegExp(`\\b(?:(${nb}) )?(demi-)?douzaines?\\b`)))return{q:val(m[1]||1)*(m[2]?6:12),reste:s.replace(m[0],' ')};
- if(m=s.match(RegExp(`^\\W*(?:(?:les|mes|encore|environ) )?(${nb})\\b(?! ?(?:l|cl|g|kg|ml|%)\\b)`)))return{q:val(m[1]),reste:s.replace(m[0],' ')};
+ if(m=s.match(RegExp(`^\\W*(?:(?:les|mes|encore|environ) )?(${nb})\\b(?!¤| ?(?:l|cl|g|kg|ml|%)\\b)`)))return{q:val(m[1]),reste:s.replace(m[0],' ')};
  return{reste:s}};
 const VIDE=/\b(?:s'il te plait|stp|svp|merci|leo|moi|me|j'ai|jai|on a|il y a|je|a|au stock|en stock|dans le stock|du stock|du rayon|en rayon|a la poubelle|poubelle|a|la|le|les|l'|un|une|des|du|de la|de|d'|mes|mon|ma|bouteilles?|canettes?|briques?|unites?|pieces?|encore|aussi|avec|date|dlc|ddm|normal|normale|tous|toutes|tout|toute|presque|plus|il|n'y|y|en|ne|reste|que)\b ?/g;
 // « 1,5 L » et « 33 cl » deviennent un seul mot : on ne confond pas deux formats
@@ -76,7 +76,9 @@ const lire=(phrase,c)=>{phrase=oral(phrase);
   const tout=/\b(?:tous|toutes|tout|toute)\b/.test(b),brut=Q.reste.replace(/[.,;:]/g,' ').replace(/\s+/g,' ').trim();
   // on retire les petits mots au début et à la fin, pas au milieu (« pain de mie »)
   const vide=x=>!x||(x+' ').replace(VIDE,'').trim()==''||/^[ld]'$/.test(x);let W=brut.replace(/\b(?:au|en|dans le|du) (?:stock|rayon)\b|\b(?:a la )?poubelle\b/g,' ').split(/\s+/).filter(Boolean);
-  while(W.length&&vide(W[0]))W.shift();while(W.length&&vide(W.at(-1)))W.pop();if(W[0])W[0]=W[0].replace(/^[ld]'/,'');const nom=W.join(' ');
+  while(W.length&&vide(W[0]))W.shift();while(W.length&&vide(W.at(-1)))W.pop();if(W[0])W[0]=W[0].replace(/^[ld]'/,'');
+  // « 1,5 L d'eau » : le nom d'abord, le format après
+  const f=/^\d+(?:¤\d+)?(?:l|cl|ml|g|kg)$/.test(W[0]||'')?1:/^\d+(?:¤\d+)?$/.test(W[0]||'')&&/^(?:l|cl|ml|g|kg)$/.test(W[1]||'')?2:0;if(f&&W.length>f){const t=W.splice(0,f);while(W.length&&vide(W[0]))W.shift();if(W[0])W[0]=W[0].replace(/^[ld]'/,'');W.push(...t)}const nom=W.join(' ');
   if(!nom)return null;
   if(acte=='ajout'){const k=cherche(nom,L).find(l=>mots(nom).every(x=>mots(l.nom).some(y=>y.startsWith(x))));F.push({outil:'preparer_ajout',args:{produit:k?.nom||joli(phrase,nom),quantite:Q.q||1,mention,date:D.date}});continue}
   if(acte=='rachat'){F.push({outil:'preparer_rachat',args:{produit:cherche(nom,L)[0]?.nom||joli(phrase,nom)}});continue}

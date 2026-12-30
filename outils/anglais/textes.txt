@@ -1,0 +1,2133 @@
+AbortError	=
+iPhone	=
+iPad	=
+téléphone	phone
+Android	=
+Mac	=
+ordinateur Windows	Windows computer
+Snapchat	=
+Instagram	=
+Facebook	=
+TikTok	=
+WhatsApp	=
+Edge	=
+Firefox	=
+Opera	=
+Samsung Internet	=
+Chrome	=
+Safari	=
+appli installée	installed app
+dans un navigateur	in a browser
+Envoyé depuis NIVO : {0}.	Sent from NIVO: {0}.
+avec un compte	with an account
+sans compte	without an account
+sans internet	offline
+Bug noté le {0} à {1} h {2}, pour le réparer : {3} ({4}{5})	Bug noted on {0} at {1}:{2}, so it can be fixed: {3} ({4}{5})
+fr-FR	=
+, version	=
+Un souci ?	Something wrong?
+Raconte avec tes mots. Une capture d’écran aide aussi beaucoup.	Tell us in your own words. A screenshot helps a lot too.
+Qu’est-ce qui s’est passé ?	What happened?
+Ex. : j’ai scanné un lait et rien ne s’est passé	e.g. I scanned some milk and nothing happened
+Envoyer par e-mail	Send by email
+Envoyer autrement	Send another way
+Adresse : {0}	Address: {0}
+Ce que j’ajoute à ton message	What I add to your message
+Rien sur ton stock ni ton argent.	Nothing about your stock or your money.
+Mes données personnelles	My personal data
+Écris d’abord ce qui s’est passé.	First, write what happened.
+NIVO, un souci :\n	NIVO, a problem:\n
+mailto:{0}?subject={1}&body={2}	=
+NIVO : un souci	NIVO: a problem
+EUR	=
+L	=
+Le poids n’est pas clair. Écris par exemple 250 ou 1,5.	That weight isn’t clear. Type 250 or 1.5, for example.
+Choisis l’unité : g, kg, ml, cl ou L.	Choose the unit: g, kg, ml, cl or L.
+Attention : ce téléphone n’arrive pas à enregistrer.	Careful: this phone can’t save anything.
+Seul ton patron voit ça.	Only the owner can see that.
+Utilisé	Used
+Vendu	Sold
+DLC	=
+DDM	=
+Dépassé	Past its date
+À vérifier	To check
+Vérifié	Checked
+Dernier jour	Last day
+Demain	Tomorrow
+Dans	In
+Il manque le nom.	The name is missing.
+Choisis ce qui est écrit sur l’emballage.	Choose what’s written on the pack.
+Il manque la date.	The date is missing.
+DLC dépassée : la seule action possible est « jete ».	Past its use-by date: the only possible action is “jete”.
+Cette date est dépassée : ce produit ne doit pas aller en rayon.	This date has passed: this product must not go on sale.
+Trop tard pour annuler : c’est déjà en ligne.	Too late to undo: it’s already online.
+Aujourd’hui	Today
+7 jours	7 days
+les 7 jours d’avant	the 7 days before
+Ce mois	This month
+le mois dernier à la même date	the same point last month
+Moins jeter	Waste less
+On va s’y mettre ensemble. Chaque matin, je te montre ce qui doit partir en premier.	We’ll get there together. Every morning, I show you what needs to go first.
+Ne plus oublier les dates	Stop missing dates
+Ça, tu peux me le laisser. Je garde un œil sur les dates que tu me donnes et je te préviens avant.	You can leave that to me. I keep an eye on the dates you give me, and I warn you in time.
+Savoir ce qu’il me reste	Know what I have left
+On va y voir clair. Tu ajoutes tes produits petit à petit, et je garde le compte avec toi.	We’ll get a clear picture. Add your products bit by bit, and I’ll keep count with you.
+Un peu tout	A bit of everything
+Ça me va ! On commence par les dates, et on avance à ton rythme.	Works for me! We’ll start with the dates and go at your pace.
+Salut, moi c’est Léo !	Hi, I’m Leo!
+Je suis là pour te donner un coup de main, tous les jours. Comment tu t’appelles ?	I’m here to give you a hand, every day. What’s your name?
+Ton prénom	Your first name
+Enchanté {0} !	Nice to meet you, {0}!
+Pas de souci !	No problem!
+Et ton commerce, c’est quoi son nom ?	And what’s your business called?
+Le nom de ton commerce	Your business name
+« {0} », j’aime bien !	“{0}”, I like it!
+On verra ça plus tard.	We’ll sort that out later.
+C’est quel type de commerce ?	What kind of business is it?
+Ça marche. Tu as déjà assez de boulot comme ça. Par quoi je commence pour t’aider ?	Got it. You already have enough on your plate. Where should I start?
+Ton stock est toujours là. On reprend ?	Your stock is still here. Shall we carry on?
+On commence par un produit de ton rayon ? Ça prend quelques secondes.	Shall we start with one product from your shelf? It takes a few seconds.
+Passer	Skip
+two dix	=
+Continuer	Continue
+J’ai un code d’équipe	I have a team code
+Voir ma journée	See my day
+Ajouter mon premier produit	Add my first product
+Essayer avec des exemples	Try it with examples
+translateY(-100%)	=
+Il ne te reste que {0} × {1}.	You only have {0} × {1} left.
+Tu n’as plus de {0}.	You’re out of {0}.
+À racheter	To reorder
+Corriger le stock	Correct the stock
+Ajouter au stock	Add to stock
+Plus tard	Later
+: noté à racheter	: added to your reorder list
+{0}, {1} en stock, {2}	{0}, {1} in stock, {2}
+Vedette	Best seller
+sans prix	no price
+Stock	=
+Produit	Product
+Date	=
+data-bas="{0}"	=
+Plus que {0}	Only {0} left
+Épuisé	Out of stock
+data-veut="{0}" aria-label="Noter {1} à racheter"	data-veut="{0}" aria-label="Add {1} to the reorder list"
+le poids	the weight
+ce qui est écrit sur l’emballage	what’s written on the pack
+la date	the date
+Produit trouvé	Product found
+Produit reconnu.	Product recognised.
+Vérifie, puis ajoute au stock.	Check it, then add it to stock.
+Vérifie. Il reste à mettre {0}.	Check it. Still needed: {0}.
+Ce n’est pas ça	That’s not it
+Je cherche le produit…	Looking up the product…
+Code	=
+La recherche n’a pas marché	The search didn’t work
+Vérifie ta connexion, ou tape le nom.	Check your connection, or type the name.
+Réessayer	Try again
+Marque reconnue	Brand recognised
+Complète le nom une fois, je m’en souviendrai.	Complete the name once and I’ll remember it.
+Code lu, produit inconnu	Code read, unknown product
+Code {0}. Donne-lui un nom une fois, je m’en souviendrai.	Code {0}. Name it once and I’ll remember it.
+Enlever	Remove
+Bonjour	Hello
+{0}Ajouter	{0}Add
+Ton stock est vide	Your stock is empty
+Ajoute un premier produit avec sa date. Je te préviens avant qu’il soit trop tard.	Add a first product with its date. I’ll warn you before it’s too late.
+Ajouter un produit	Add a product
+Commencer	Start
+{0} déjà vu{1} aujourd’hui.	{0} already done today.
+produit	product
+Tout est fait, bravo !	All done, well done!
+Rien ne périme dans les 3 jours.	Nothing expires in the next 3 days.
+Voir l’activité	See the activity
+Voir mon bilan	See my report
+à récupérer ·	to save ·
+à récupérer · {0}	to save · {0}
+D’où vient ce montant ?	Where does this amount come from?
+{0} sans prix.	{0} without a price.
+{0} à {1}	{0} to {1}
+Ça va aller vite.{0}	It won’t take long.{0}
+Scanner	Scan
+Vente	Sale
+Perte	Waste
+Dépense	Expense
+Produits d’exemple	Example products
+Mettre les miens	Use my own
+Alertes de stock	Stock alerts
+Tout le stock	All stock
+À jeter	To throw away
+Dans les 3 jours	In the next 3 days
+Rien d’autre à consommer dans les 3 jours.	Nothing else to use in the next 3 days.
+Rien à consommer dans les 3 jours.	Nothing to use up in the next 3 days.
+À réapprovisionner	To reorder
+Voir les {0}	See all {0}
+Rien ne manque pour l’instant.	Nothing is running out for now.
+Le nom, le nombre, la date. C’est tout.	The name, how many, the date. That’s it.
+Bilan	Report
+Profil	Profile
+Accueil	Home
+Le produit	The product
+Ex. : {0}	e.g. {0}
+Combien ?{0}	How many?{0}
+Quantités courantes	Common quantities
+Ce qui est écrit sur l’emballage	What’s written on the pack
+La date	The date
+Prix d’achat à l’unité	Cost price per item
+Ex. : 0,95 €	e.g. {C0.95}
+Fournisseur	Supplier
+Scanner un autre	Scan another
+Scan suivant	Scan next
+{0}Parler	{0}Speak
+Voir mon stock	See my stock
+Qu’as-tu utilisé ?	What did you use?
+Qu’as-tu vendu ?	What did you sell?
+Qu’as-tu jeté ?	What did you throw away?
+Stock estimé	Estimated stock
+Scanne, ou touche le produit.	Scan, or tap the product.
+Touche le produit.	Tap the product.
+unité	item
+· {0} au prix d’achat{1}	· {0} at cost price{1}
+({0} sans prix)	({0} without a price)
+Stock estimé.	Estimated stock.
+Pas relié à la caisse.	Not connected to the till.
+Annuler	Cancel
+Ajouter	Add
+Rien en stock pour l’instant	Nothing in stock yet
+Tes produits apparaîtront ici, du plus urgent au moins urgent.	Your products will show here, most urgent first.
+Filtrer	Filter
+Tous	All
+Presque fini	Running low
+Dort en rayon	Not moving
+Sans prix	No price
+Date :	Date:
+Compter ce qu’il reste	Count what’s left
+J’ai le fichier de ma caisse	I have my till’s file
+Rien de presque fini. Tu es tranquille.	Nothing is running low. You’re all set.
+Chercher un produit	Search for a product
+Chercher en scannant	Search by scanning
+Rayon	Section
+Tous les rayons	All sections
+Faire l’inventaire	Do a stock count
+Mouvements	History
+Commandes fournisseurs	Supplier orders
+utilisé	used
+D’après ce que tu notes ici, au prix d’achat.	Based on what you log here, at cost price.
+Période	Period
+Noter une utilisation	Log use
+Noter une vente	Log a sale
+Noter une perte	Log waste
+aujourd’hui	today
+ces 7 jours	these 7 days
+ce mois-ci	this month
+Ton stock estimé	Your estimated stock
+{0} en stock	{0} in stock
+Prix d’achat à compléter	Cost prices to fill in
+à traiter	to deal with
+Voir	See
+ajoutées	added
+ajoutée	added
+Rien de {0} ni jeté {1}	Nothing {0} or thrown away {1}
+Note ce qui sort du stock : je compte ce que tu sauves et ce que tu perds.	Log what leaves your stock: I count what you save and what you lose.
+Je comparerai dès que j’aurai assez de jours notés.	I’ll compare as soon as I have enough days logged.
+Autant de jeté que {0}.	Same waste as {0}.
+{0} {1} que {2}.	{0} {1} than {2}.
+jetés en moins	less thrown away
+jetés en plus	more thrown away
+Sauvés à temps	Saved in time
+{0} sur {1}	{0} of {1}
+Jetés	Thrown away
+jeté	thrown away
+{0} de {1}.	{0} {1}.
+Objectif : rester sous {0} de jeté.	Goal: keep waste under {0}.
+Total incomplet : il manque des prix d’achat.	Total incomplete: some cost prices are missing.
+Compléter	Fill in
+Pourquoi tu jettes	Why you throw things away
+Ce que tu jettes le plus	What you throw away most
+Que faire ?	What can I do?
+Ce qui part le mieux	What sells best
+Déjà noté	Already logged
+Ma dernière semaine	My last week
+Envoyer ce bilan	Send this report
+Ton compte, tes réglages et tous tes outils.	Your account, your settings and all your tools.
+Réglages	Settings
+Argent	Money
+Garde ton stock en ligne	Keep your stock online
+Avec un compte, tu le retrouves sur tous tes appareils.	With an account, you’ll find it on all your devices.
+Créer mon compte	Create my account
+Produits	Products
+Marque	Brand
+Toutes les marques	All brands
+Voir plus ({0})	See more ({0})
+Pas de « {0} » dans ton stock.	No “{0}” in your stock.
+Ajouter « {0} »	Add “{0}”
+Aucun produit ici.	No products here.
+Ajouter à la liste	Add to the list
+Produit à racheter	Product to reorder
+data-achat="{0}"	=
+environ {0} pour une semaine	about {0} for a week
+{0} ce mois-ci, prends-en moins	{0} this month, get fewer
+Acheté	Bought
+data-fait="{0}" aria-label="{1} acheté, l’ajouter au stock"	data-fait="{0}" aria-label="{1} bought, add it to stock"
+Préparer mes commandes	Prepare my orders
+Envoyer la liste entière	Send the whole list
+Ta liste est vide.	Your list is empty.
+Ajoutés aujourd’hui	Added today
+Un de moins	One less
+Quantité	Quantity
+Un de plus	One more
+Poids ou volume	Weight or volume
+Unité	Unit
+Proposé selon le produit. Vérifie sur l’emballage.	Suggested from the product. Check it on the pack.
+Sans jour, c’est « De préférence avant ». Vérifie sur l’emballage.	With no day, it’s “Best before”. Check it on the pack.
+« À consommer jusqu’au » a toujours un jour. Vérifie sur l’emballage.	“Use by” always has a day. Check it on the pack.
+À consommer jusqu’au	Use by
+De préférence avant	Best before
+Tu en as déjà {0}, le plus ancien jusqu’au {1}.	You already have {0}, the oldest dated {1}.
+Marque :	Brand:
+Activité	Activity
+#tabs [data-t]	=
+Choisir la date	Choose the date
+Copié : colle-le dans un message	Copied: paste it into a message
+Copie impossible sur ce téléphone.	This phone can’t copy.
+: reconnu	: recognised
+Autres	Others
+: plus en stock	: no longer in stock
+: pas encore	: not yet
+Ce code n’est pas	This code isn’t
+dans ton stock	in your stock
+Exemples enlevés	Examples removed
+Dis par exemple : « ajoute 6 laits, date 28 décembre ».	Try saying: “add 6 milks, date 28 December”.
+Bilan{0}, {1} : {2} sauvés à temps, {3} jetés.{4}	Report{0}, {1}: {2} saved in time, {3} thrown away.{4}
+Le plus jeté :	Most thrown away:
+Je jette trop de	I throw away too much
+[data-rk] input,[data-inv] input,.q input	=
+[data-rk] input	=
+Enter	=
+Le prix n’est pas clair. Écris par exemple 0,95.	That price isn’t clear. Type 0.95, for example.
+{0} × {1} en stock	{0} × {1} in stock
+. Prix : {0}{1} %	. Price: {0}{1}%
+translateX({0}px)	=
+translateY({0}px)	=
+#list [data-id="{0}"]	=
+Jeté	Thrown away
+Enlever la remise	Remove the discount
+Remiser −30 %	Mark down 30%
+Je le garde	I’m keeping it
+La date limite est passée. Il faut le jeter.	The use-by date has passed. It has to be thrown away.
+La date conseillée est passée. Regarde le produit avant de décider.	The best-before date has passed. Look at the product before you decide.
+Jusqu’au	Use by
+De préférence jusqu’au	Best before
+Marque : {0}	Brand: {0}
+Combien, sur {0}	How many, out of {0}
+sur {0}	out of {0}
+Seulement 1	Just 1
+Tout :	All:
+Pourquoi	Why
+Corriger ou supprimer	Correct or delete
+Supprimer {0} ?	Delete {0}?
+Il sort du stock sans compter comme {0} ni jeté.	It leaves the stock without counting as {0} or thrown away.
+Garder	Keep
+Oui, supprimer	Yes, delete
+Corriger	Correct
+Il y en a combien en stock ?	How many are in stock?
+Change-la seulement si elle ne correspond pas à l’emballage.	Only change it if it doesn’t match the pack.
+Nom, poids et alerte	Name, weight and alert
+Nom, prix, fournisseur et alerte	Name, price, supplier and alert
+Nom, poids, prix et alerte	Name, weight, price and alert
+Nom	Name
+Prix de vente à l’unité	Selling price per item
+Ex. : 1,50 €	e.g. {C1.50}
+Me prévenir quand il en reste	Warn me when I’m down to
+0 : jamais.	0: never.
+Enregistrer	Save
+Supprimer	Delete
+Ses derniers mouvements	Its latest history
+Tout effacer ?	Erase everything?
+Ton stock, tes comptes, tes photos et tes échanges avec Léo seront perdus{0}. On ne peut pas revenir en arrière. Pense à faire une sauvegarde avant.	Your stock, your accounts, your photos and your chats with Leo will be lost{0}. This can’t be undone. Think about making a backup first.
+, ici, en ligne et sur tous tes appareils	, here, online and on all your devices
+Oui, tout effacer	Yes, erase everything
+Mon commerce	My business
+Ton commerce	Your business
+Type de commerce	Type of business
+Ce que Léo a retenu	What Leo remembers
+Oublier	Forget
+Sauvegarder ou reprendre mes données	Back up or restore my data
+Revoir la rencontre avec Léo	Meet Leo again
+Tout effacer	Erase everything
+Noms des produits scannés :	Names of scanned products:
+Open Food Facts	=
+, base libre (licence ODbL).	, open database (ODbL licence).
+Dernière copie :	Last copy:
+Jamais faite	Never made
+Tous les jours	Every day
+Traiter les dates du jour	Go through today’s dates
+Scanner un produit	Scan a product
+Demander à Léo	Ask Leo
+Noter la recette du jour	Log today’s sales
+Relier ma caisse ou mon TPE	Connect my till or card reader
+est reliée	is connected
+SumUp, Square, Zettle et les autres	SumUp, Square, Zettle and others
+Ajouter une dépense	Add an expense
+Noter un achat	Log a purchase
+Où en est mon argent	Where my money stands
+Marge, dépenses, trésorerie	Margin, expenses, cash flow
+Fournisseurs et prix	Suppliers and prices
+Ma liste à racheter	My reorder list
+Ce qui est presque fini	What’s running low
+Le plus rapide, le soir	The quickest way, in the evening
+Ventes de ta caisse	Sales from your till
+Avec	With
+, ou un fichier	, or a file
+Avec le fichier de ta caisse	With your till’s file
+Tous les mouvements	All the history
+Utilisés et jetés du mois	Used and thrown away this month
+Vendus et jetés du mois	Sold and thrown away this month
+Mon compte	My account
+Tout est gardé en ligne	Everything is saved online
+Pas de connexion	No connection
+Un choix à faire	One choice to make
+Pour tous tes appareils	For all your devices
+Mon équipe	My team
+Inviter un employé, sans montrer l’argent	Invite an employee, without showing the money
+Sauvegarder mes données	Back up my data
+TVA	{TAX}
+Pour une marge plus juste	For a more accurate margin
+Nom, type, mémoire de Léo	Name, type, Leo’s memory
+Raconte, et envoie-le-nous	Tell us what happened
+Installer l’appli	Install the app
+Une icône sur ton appareil	An icon on your device
+à jeter	to throw away
+traiter	deal with
+: dernier jour	: last day
+dans les 3 jours	in the next 3 days
+à vérifier	to check
+Date conseillée passée	Best-before date passed
+à réapprovisionner	to reorder
+commande	order
+en attente	pending
+À cocher à la livraison	Tick it off on delivery
+commandes	=
+Ta semaine est prête	Your week is ready
+facture	bill
+à payer	to pay
+n’est plus reliée	is no longer connected
+Relie-la en un geste	Reconnect it in one tap
+prix	=
+d’achat ont augmenté	have gone up
+Un prix d’achat a augmenté	A cost price has gone up
+Tes données sont seulement ici	Your data is only here
+Crée ton compte pour les garder en ligne	Create your account to keep it online
+Notifications	=
+Rien à signaler	Nothing to report
+Je te préviens ici dès qu’un produit{0} demande quelque chose.	I’ll let you know here as soon as a product{0} needs your attention.
+ou une facture	or a bill
+N	=
+Notifications, {0} à voir	Notifications, {0} to see
+Mon profil	My profile
+Employé	Employee
+Modifier	Edit
+C’est le	This is the
+prix d’achat	cost price
+des produits qui arrivent à leur date dans les 3 jours{0}.	of the products reaching their date in the next 3 days{0}.
+, ou qui sont à vérifier	, or that need checking
+{0} à temps pour ne pas perdre cet argent.	{0} in time so you don’t lose this money.
+Utilise-les	Use them
+Vends-les	Sell them
+Pas compté : {0}.	Not counted: {0}.
+J’ai compris	Got it
+Bientôt plus en rayon.	Soon out of stock.
+Sur ta liste à racheter.	On your reorder list.
+Noter à racheter	Add to reorder list
+J’en ai reçu	I’ve received some
+Ne plus me prévenir	Stop warning me
+Acheté, l’ajouter au stock	Bought, add it to stock
+Enlever de la liste	Remove from the list
+{0} de moins en stock	{0} fewer in stock
+{0}. {1} ? Je le note dans ton bilan.	{0}. {1}? I’ll add it to your report.
+Où sont-ils passés	Where did they go
+Où est-il passé	Where did it go
+x one	=
+Jeté{0}	Thrown away
+Erreur de saisie	Typing mistake
+Fermer	Close
+translateX(28px)	=
+Escape	=
+C’est enregistré	Saved
+Corrigé	Corrected
+[data-s="{0}"]	=
+sauvés	saved
+Enlevé de la liste	Removed from the list
+D’accord, je ne préviens plus	OK, I’ll stop warning you
+Remisé à −30 %	Marked down 30%
+Remise enlevée	Discount removed
+Vérifié, tu le gardes	Checked, you’re keeping it
+Supprimé du stock	Deleted from stock
+[data-l="{0}"]	=
+Assistant, demander à Léo	Assistant, ask Leo
+Assistant	=
+Remisé −30 %	Marked down 30%
+Vérifié et gardé	Checked and kept
+ajouté	added
+corrigé	corrected
+supprimé	deleted
+écart d’inventaire	stock count difference
+fiche ok	=
+Annulé	Undone
+Confirmer	Confirm
+.k span	=
+[data-m={0}]	=
+Proposé. Vérifie sur l’emballage.	Suggested. Check it on the pack.
+Produit introuvable dans le stock.	Product not found in stock.
+Action inconnue.	Unknown action.
+Le stock a changé, redemande-moi.	The stock has changed, ask me again.
+Nom manquant.	Name missing.
+À racheter : {0}	To reorder: {0}
+à racheter	to reorder
+Rien à retenir.	Nothing to remember.
+Je retiens : {0}	I’ll remember: {0}
+C’est oublié	Forgotten
+go new	=
+l pense	=
+Demande annulée.	Request cancelled.
+Fiche affichée. Rien n’est encore fait : le commerçant doit confirmer.	Card shown. Nothing is done yet: the shopkeeper must confirm.
+Affiche une fiche pour ajouter un produit au stock.	Shows a card to add a product to stock.
+Nombre d’unités	Number of items
+Seulement si le commerçant l’a dite	Only if the shopkeeper said it
+AAAA-MM-JJ, seulement si le commerçant l’a dite	YYYY-MM-DD, only if the shopkeeper said it
+Affiche une fiche pour marquer un produit du stock vendu, utilisé, jeté ou remisé.	Shows a card to mark a product in stock as sold, used, thrown away or marked down.
+id du produit dans le stock	id of the product in stock
+Affiche une fiche pour noter un produit à racheter.	Shows a card to add a product to the reorder list.
+Affiche une fiche pour noter une dépense (loyer, électricité…), pas de la marchandise.	Shows a card to log an expense (rent, electricity…), not goods.
+AAAA-MM-JJ, seulement si dite	YYYY-MM-DD, only if said
+Affiche une fiche pour noter le total encaissé d’un jour.	Shows a card to log a day’s total sales.
+Affiche une fiche pour noter un achat de marchandises.	Shows a card to log a purchase of goods.
+Garde en mémoire une information durable et utile sur le commerce. Le commerçant la voit et peut la faire oublier.	Remembers a lasting, useful fact about the business. The shopkeeper sees it and can have it forgotten.
+Retenu.	Remembered.
+Je n’arrive pas à répondre. L’appli marche quand même sans moi.	I can’t answer. The app still works without me.
+Qu’est-ce qui périme bientôt ?	What expires soon?
+Que dois-je racheter ?	What should I reorder?
+Quelles factures à payer ?	Which bills are due?
+Qu’est-ce que je jette le plus ?	What do I throw away most?
+Combien vaut mon stock ?	What is my stock worth?
+Mes ventes	My sales
+Mon stock	My stock
+Mes performances	My results
+Conseils	Tips
+Parler	Speak
+Écris ou parle	Type or speak
+Pas de micro sur ton clavier ? Va dans Réglages › Général › Clavier, et active la dictée.	No microphone on your keyboard? Go to Settings › General › Keyboard and turn on Dictation.
+Touche le micro en bas de ton clavier et parle. Puis envoie.	Tap the microphone at the bottom of your keyboard and speak. Then send.
+Parle avec le micro du clavier	Speak with the keyboard’s microphone
+Cette page n’a pas le droit d’utiliser le micro. Ouvre NIVO dans Safari ou avec son icône.	This page isn’t allowed to use the microphone. Open NIVO in Safari or from its icon.
+Le micro a été refusé. Recharge la page, touche le micro et choisis Autoriser.	The microphone was refused. Reload the page, tap the microphone and choose Allow.
+L’iPhone bloque le micro. Va dans Réglages › Apps › Safari › Micro.	The iPhone is blocking the microphone. Go to Settings › Apps › Safari › Microphone.
+Va dans Réglages › Confidentialité et sécurité › Reconnaissance vocale, et active Safari.	Go to Settings › Privacy & Security › Speech Recognition, and turn on Safari.
+Va dans Réglages › Général › Clavier, et active la dictée.	Go to Settings › General › Keyboard and turn on Dictation.
+Le micro est déjà pris. Ferme l’autre appli qui l’utilise et réessaie.	The microphone is already in use. Close the other app using it and try again.
+Pas de connexion. Tu peux écrire.	No connection. You can type.
+Le micro ne démarre pas. Réessaie.	The microphone won’t start. Try again.
+Je n’ai rien entendu. Touche le micro et réessaie.	I didn’t hear anything. Tap the microphone and try again.
+Je t’écoute…	I’m listening…
+Je t’écoute. Parle maintenant.	I’m listening. Speak now.
+Ou touche encore le micro : j’ouvre le clavier, avec son micro à lui.	Or tap the microphone again: I’ll open the keyboard, with its own microphone.
+J’ai fini de parler	I’ve finished speaking
+Un instant…	One moment…
+Si on te le demande, autorise le micro.	If you’re asked, allow the microphone.
+translateX(102%)	=
+Salut{0} ! Je peux t’aider ?	Hi{0}! How can I help?
+geste	action
+Ta connexion a expiré	You’ve been signed out
+Me connecter	Sign in
+Nouvelle version de NIVO	New version of NIVO
+Mettre à jour	Update
+Touche le micro et parle.	Tap the microphone and speak.
+NFD	=
+Loyer	Rent
+Électricité, eau	Electricity, water
+Salaires	Wages
+Téléphone, internet	Phone, internet
+Assurance	Insurance
+Impôts, taxes	Taxes
+Matériel, entretien	Equipment, repairs
+Transport	=
+Autre	Other
+Viandes	Meat
+Boissons	Drinks
+Épicerie	Groceries
+Emballages	Packaging
+Carte	Card
+Espèces	Cash
+Virement	Bank transfer
+Prélèvement	Direct debit
+Chèque	Cheque
+Date passée	Out of date
+Abîmé	Damaged
+Volé	Stolen
+Hygiène et maison	Household and care
+Frais	Chilled
+Sauces	=
+Pain	Bread
+Légumes	Vegetables
+Fruits	Fruit
+Surgelés	Frozen
+NFC	=
+Ajouté au stock	Added to stock
+Écart d’inventaire	Stock count difference
+Recette du jour	Day’s sales
+Achat de marchandises	Purchase of goods
+Payé le	Paid on
+À payer	To pay
+Chaque mois	Every month
+À temps	In time
+Type	=
+Détail	Details
+Note	=
+Montant €	Amount {C}
+Info	=
+(min-width:720px) and (min-height:560px)	=
+sur un mois	over a month
+pareil que le mois dernier	same as last month
+, {0} sans prix	, {0} without a price
+Recettes du mois	Sales this month
+jour	day
+noté	logged
+Rien de noté	Nothing logged
+Jeté ce mois	Thrown away this month
+, prix incomplets	, prices incomplete
+Rien, bravo	None, well done
+À commander	To order
+D’après ton stock	Based on your stock
+Rien ne presse	Nothing urgent
+En chiffres	In figures
+Les 7 prochains jours	The next 7 days
+Rien n’arrive à sa date cette semaine.	Nothing reaches its date this week.
+Auj.	Today
+du {0}{1} au {2} {3}	=
+{0} à temps, {1}	{0} in time, {1}
+sauvé	saved
+Rien de jeté, bravo	Nothing thrown away, well done
+data-id="{0}"	=
+: trop en stock	: too much in stock
+À ton rythme, il en restera environ {0} le {1}.	At your pace, about {0} will be left on {1}.
+Remiser	Mark down
+: presque vide	: almost empty
+: encore {0}	: {0} left
+Il t’en reste {0}, tu en sors {1} par semaine.	You have {0} left, you go through {1} a week.
+Commander	Order
+en rayon	on the shelf
+bloqués.	tied up.
+Rien de sorti depuis 30 jours.	Nothing out for 30 days.
+Les conseils de Léo	Leo’s tips
+Compte ce qu’il reste, le soir	Count what’s left, in the evening
+Ce qui manque est noté comme {0}. Au bout d’une semaine, je te dirai ce qui va manquer et ce que tu as en trop.	What’s missing is logged as {0}. After a week, I’ll tell you what will run out and what you have too much of.
+Compter	Count
+Note ce que tu {0} pendant une semaine : je te dirai ce qui va manquer et ce que tu as en trop.	Log what you {0} for a week: I’ll tell you what will run out and what you have too much of.
+Activité récente	Recent activity
+Hier	Yesterday
+Tout voir	See all
+Tes recettes sur 30 jours	Your sales over 30 days
+La courbe apparaît dès que tu as noté 3 jours.	The chart appears once you’ve logged 3 days.
+{0} par jour noté, {1} jours sur 30	{0} per day logged, {1} of 30 days
+Recettes par jour, de {0} à {1}	Sales per day, from {0} to {1}
+Pas noté	Not logged
+Fermé	Closed
+Voir jour par jour	See day by day
+Ton stock	Your stock
+Valeur	Value
+Valeur par rayon	Value by section
+Ajoute un premier produit	Add a first product
+En le scannant ou en tapant son nom	By scanning it or typing its name
+Note ta recette du jour	Log today’s sales
+Pour suivre ton argent	To keep track of your money
+Ajoute un fournisseur	Add a supplier
+Pour commander et comparer les prix	To order and compare prices
+Fais une sauvegarde	Make a backup
+Pour ne rien perdre	So you never lose anything
+Pour bien démarrer	To get started
+C’est fait	It’s done
+Y aller	Go
++ de 60 j	60+ d
+moins d’1 j	under 1 d
+Choisir {0}	Choose {0}
+Tient encore	Will last
+Trier	Sort
+Tout choisir	Select all
+décroissant	=
+Actions sur les produits choisis	Actions on the selected products
+{0} choisi{1}	{0} selected
+Étiquettes	Labels
+Jeter	Throw away
+Ne plus rien choisir	Clear the selection
+{0} dépassé{1} : à jeter.	{0} past the date: throw away.
+à −30 %.	marked down 30%.
+Rien à remiser.	Nothing to mark down.
+En tout	In total
+date	=
+à ton rythme	at your pace
+pas assez de ventes notées	not enough sales logged
+en 28 jours	in 28 days
+au prix d’achat	at cost price
+À ce rythme, environ {0} ne partiront pas avant leur date.	At this rate, about {0} won’t go before their date.
+Prix d’achat	Cost price
+À compléter	To fill in
+Prix de vente	Selling price
+Marge	Margin
+Ses dates	Its dates
+{0}{1} en stock	{0}{1} in stock
+Celui-ci	This one
+Prix et marge	Prices and margin
+Imprimer l’étiquette −30 %	Print the 30% off label
+Cet appareil ne sait pas imprimer d’ici.	This device can’t print from here.
+Ces produits sont dépassés : pas d’étiquette, il faut les jeter.	These products are past their date: no label, they have to be thrown away.
+De préférence avant le	Best before
+Inventaire{0}	Stock count{0}
+Noté	Logged
+Compté	Counted
+Bonjour, je voudrais commander{0} :\n	Hello, I would like to order{0}:\n
+Commandes	Orders
+Prépare, envoie, puis coche à la livraison.	Prepare, send, then tick off on delivery.
+Sans fournisseur	No supplier
+Reçue le	Received on
+Commandée le	Ordered on
+Réceptionner	Receive
+En attente de livraison	Awaiting delivery
+Fournisseur à choisir	Supplier to choose
+· passe le {0}	· delivers {0}
+Reste {0}	{0} left
+quantité pour une semaine	quantity for a week
+quantité à choisir	quantity to choose
+Choisir	Choose
+Quantité : {0}	Quantity: {0}
+Enlever {0}	Remove {0}
+Envoyer à	Send to
+Envoyer sans fournisseur	Send without a supplier
+Tout est commandé	Everything is ordered
+Rien à commander	Nothing to order
+Je te propose ici ce qui est fini, presque fini ou noté à racheter.	Here I suggest what’s finished, running low or on your reorder list.
+Ajouter à ma liste	Add to my list
+Dernières livraisons	Latest deliveries
+Mets au moins une quantité.	Enter at least one quantity.
+Commande prête et notée en attente	Order ready and marked as pending
+Commande	Order
+\n\nMerci	\n\nThank you
+sms:{0}?&body={1}	=
+Un produit	A product
+En scannant	By scanning
+Une vente	A sale
+Une perte	Waste
+La recette du jour	Today’s sales
+Une dépense	An expense
+Un achat	A purchase
+Une commande	An order
+Nouveau	New
+Une utilisation	Use
+Ta semaine	Your week
+Ta semaine en cours	Your week so far
+Rien de noté cette semaine-là. Note ce que tu {0} et ce que tu jettes : je te dirai ce que tu as évité de perdre.	Nothing logged that week. Log what you {0} and what you throw away: I’ll tell you what you saved.
+Sauvé à temps	Saved in time
+{0}sur {1}	{0}out of {1}
+à la poubelle	in the bin
+Autant de jeté que la semaine d’avant.	Same waste as the week before.
+{0} de jeté en {1} que la semaine d’avant.	{0} {1} thrown away than the week before.
+{0} sans prix d’achat : pas compté{1} en euros.	{0} without a cost price: not counted in the amounts.
+Ce que tu as sauvé	What you saved
+Ce que tu as jeté	What you threw away
+Comment je compte	How I count
+: ce que tu as noté {0} dans ses 3 derniers jours{1}. Un produit arrivé avec 3 jours ou moins ne compte pas.	: what you logged as {0} in its last 3 days{1}. A product that arrived with 3 days or less doesn’t count.
+, ou remisé à −30 %	, or marked down 30%
+{0}Je ne sais pas ce qui se serait passé sans NIVO.	{0}I don’t know what would have happened without NIVO.
+Je compte au prix d’achat : c’est l’argent que tu aurais perdu en le jetant, pas un bénéfice en plus.	I count at cost price: it’s the money you would have lost by throwing it away, not extra profit.
+Envoyer ce résultat	Send this result
+Voir ligne par ligne	See line by line
+Jeter {0} ?	Throw away {0}?
+{0} au prix d’achat{1}.	{0} at cost price{1}.
+Oui, tout est jeté	Yes, it’s all thrown away
+Qui te livre ça ?	Who delivers this?
+Un nouveau fournisseur	A new supplier
+Son nom	Their name
+dans la commande	in the order
+Par mail	By email
+Par SMS	By text
+Autrement	Another way
+WhatsApp ou une autre appli	WhatsApp or another app
+Copier le message	Copy the message
+Commander pareil	Order the same again
+Envoyer encore	Send again
+Effacer	Delete
+Annuler la commande	Cancel the order
+Mets la date de chaque produit. Pas reçu ? Mets 0.	Enter each product’s date. Didn’t arrive? Enter 0.
+Quantité reçue	Quantity received
+Date de	Date of
+Date : JJ/MM/AA	Date: {JJ}
+Total de la facture	Total of the bill
+Ex. : 240,50 €	e.g. {C240.50}
+Déjà payée	Already paid
+Mettre en stock	Add to stock
+Écris son nom, ou choisis dans la liste.	Type their name, or choose from the list.
+: choisis ce qui est écrit sur l’emballage.	: choose what’s written on the pack.
+: il manque la date.	: the date is missing.
+: cette date est dépassée. Ne le mets pas en rayon.	: this date has passed. Don’t put it on the shelf.
+Le total n’est pas clair. Écris par exemple 240,50.	The total isn’t clear. Type 240.50, for example.
+en stock	in stock
+, facture notée	, bill logged
+Rien reçu : commande effacée	Nothing received: order deleted
+{0}emaine {1} : {2}. Suivi avec NIVO, le stock et les dates sur le téléphone : {3}	{0}eek of {1}: {2}. Tracked with NIVO, stock and dates on your phone: {3}
+, s	, w
+S	W
+Effacée	Deleted
+Commande annulée	Order cancelled
+Ajouté à ta prochaine commande	Added to your next order
+[data-tri="{0}"]	=
+: enlevé de la commande	: removed from the order
+.pas input	=
+NIVO	=
+Inventaire	Stock count
+Dépenses	Expenses
+Achats	Purchases
+Marges	Margins
+{0} en stock · {1}	{0} in stock · {1}
+Plus en stock	Out of stock
+Ajouter « {0} » au stock	Add “{0}” to stock
+Demander à Léo : « {0} »	Ask Leo: “{0}”
+ArrowDown	=
+ArrowUp	=
+.bars span	=
+.plot output	=
+xl/sharedStrings.xml	=
+inlineStr	=
+nom de l article	=
+nom du produit	=
+nom article	=
+nom produit	=
+product name	=
+product title	=
+item name	=
+lineitem name	=
+nombre del producto	=
+nombre del articulo	=
+nome prodotto	=
+nome do produto	=
+plu name	=
+quantite vendue	=
+quantites vendues	=
+qte vendue	=
+quantity sold	=
+qty sold	=
+units sold	=
+items sold	=
+net items sold	=
+net quantity	=
+lineitem quantity	=
+unidades vendidas	=
+cantidad vendida	=
+verkaufte menge	=
+verkaufte artikel	=
+quantita venduta	=
+aantal verkocht	=
+quantidade vendida	=
+nb vendus	=
+nombre vendu	=
+nombre de ventes	=
+nb ventes	=
+date de vente	=
+date vente	=
+sale date	=
+transaction date	=
+order date	=
+date et heure	=
+date time	=
+created at	=
+code barres	=
+code barre	=
+codes barres	=
+ean 13	=
+codigo de barras	=
+codice a barre	=
+lineitem sku	=
+price point name	=
+variation name	=
+variant title	=
+variant name	=
+{0} a encaissé {1}.	{0} took {1}.
+Aujourd’hui, tu as noté {0}{1}.{2}	Today, you logged {0}{1}.{2}
+, contre {0} hier	, against {0} yesterday
+Ce qui part le mieux : {0}.	What sells best: {0}.
+Tu n’as rien noté pour l’instant aujourd’hui.	You haven’t logged anything yet today.
+Je compte ce que tu marques ici.	I count what you log here.
+Je ne suis pas relié à ta caisse : je compte ce que tu marques ici.	I’m not connected to your till: I count what you log here.
+Ton stock est vide pour l’instant.	Your stock is empty for now.
+Tu as {0} en stock estimé{1}.{2}	You have {0} in your estimated stock{1}.{2}
+, dont {0} à voir vite	, {0} to look at soon
+Presque fini : {0}.	Running low: {0}.
+Tout noter à racheter	Add them all to the reorder list
+Ce mois-ci : {0}, {1}.	This month: {0}, {1}.
+Rien de noté ce mois-ci.	Nothing logged this month.
+Ce mois-ci	This month
+Résultat estimé : {0}, avant impôts.	Estimated profit: {0}, before tax.
+Marge brute estimée : {0}.	Estimated gross profit: {0}.
+Note tes recettes pour voir ta marge.	Log your sales to see your margin.
+Note tes achats pour voir ta marge.	Log your purchases to see your margin.
+Ce que tu jettes le plus : {0}.	What you throw away most: {0}.
+Ce mois-ci : {0} sauvés à temps, {1} jetés.{2}	This month: {0} saved in time, {1} thrown away.{2}
+Rien de jeté, continue comme ça !	Nothing thrown away, keep it up!
+Comment moins jeter ?	How can I waste less?
+Rien de noté ce mois-ci. Commence par les produits du jour, je ferai les comptes.	Nothing logged this month. Start with today’s products, I’ll do the counting.
+Les traiter maintenant	Deal with them now
+Commence par enlever du rayon : {0}. La date est passée, il faut jeter.	Start by taking these off the shelf: {0}. The date has passed, throw them away.
+Occupe-toi d’abord de : {0}. {1}	First, take care of: {0}. {1}
+C’est le dernier jour.	It’s the last day.
+C’est le prochain sur la liste.	It’s next on the list.
+Jette un œil à : {0}. La date conseillée est passée.	Have a look at: {0}. The best-before date has passed.
+Côté dates, tout est bon. Pense à racheter : {0}.	Dates are all fine. Remember to reorder: {0}.
+Tout est fait pour aujourd’hui. Souffle un peu !	Everything is done for today. Take a breather!
+Ajoute tes premiers produits, je m’occupe du reste.	Add your first products, I’ll take care of the rest.
+{0} % de plus	{0}% more
+{0} % de moins	{0}% less
+{0} de recettes ({1} noté{2})	{0} in sales ({1} logged)
+aucune recette notée	no sales logged
+{0} de marchandises	{0} of goods bought
+{0} de dépenses	{0} of expenses
+{0} jetés	{0} thrown away
+Noter la recette	Log today’s sales
+Voir mes comptes	See my accounts
+Rien de noté ces 7 jours. Note ta recette du jour, et je pourrai faire le point.	Nothing logged in the last 7 days. Log today’s sales and I’ll be able to sum things up.
+Ces 7 derniers jours	The last 7 days
+Recettes : {0} que les 7 jours d’avant.	Sales: {0} than the 7 days before.
+Il te reste {0} à traiter.	You still have {0} to deal with.
+Et {0} de factures à payer.	And {0} of bills to pay.
+Traiter les produits	Deal with the products
+Tes plus grosses dépenses ce mois-ci : {0}.{1}	Your biggest expenses this month: {0}.{1}
+À part, la marchandise : {0}.	Separately, goods: {0}.
+Voir mes dépenses	See my expenses
+Tu n’as noté aucune dépense ce mois-ci, je ne peux donc pas te répondre.	You haven’t logged any expenses this month, so I can’t answer.
+Tu n’as noté aucune dépense ce mois-ci.	You haven’t logged any expenses this month.
+Ce mois-ci : {0}. Je n’ai rien de noté pour la même période du mois dernier, donc rien à comparer.	This month: {0}. I have nothing logged for the same period last month, so nothing to compare.
+{0} ce mois-ci, contre {1} au {2} : {3}.{4}	{0} this month, against {1} up to {2}: {3}.{4}
+Ce qui monte le plus : {0}, +{1}.	The biggest rise: {0}, +{1}.
+Il te reste {0} à payer : {1}.	You still have {0} to pay: {1}.
+(en retard)	(overdue)
+avant le	by
+Voir les factures	See the bills
+Aucune facture à payer n’est notée.	No bills to pay are logged.
+Prix d’achat en hausse : {0}.	Cost prices going up: {0}.
+Comparer les prix	Compare prices
+Je n’ai vu aucune hausse. Je compare les prix d’achat que tu mets en ajoutant tes produits.	I haven’t seen any increase. I compare the cost prices you enter when you add products.
+Voir les prix	See the prices
+Tu n’as noté aucune dépense ni aucun achat ce mois-ci.	You haven’t logged any expenses or purchases this month.
+Ce mois-ci : {0}, dont {1} de marchandises et {2} de dépenses.{3}{4}	This month: {0}, with {1} of goods and {2} of expenses.{3}{4}
+Le plus gros poste : {0}, {1}.	The biggest item: {0}, {1}.
+C’est {0} qu’au {1}.	That’s {0} than up to {1}.
+{0} : {1}. C’est au prix d’achat.	{0}: {1}. That’s at cost price.
+Ce mois-ci, tu as mis le plus d’argent dans	This month, you put the most money into
+Dans ton stock, ce qui pèse le plus	In your stock, what weighs the most
+{0} ({1} pour {2})	{0} ({1} for {2})
+Je ne peux pas te le dire : il me manque les prix d’achat de tes produits.	I can’t tell you: your products’ cost prices are missing.
+Compléter les prix	Fill in the prices
+Ton stock est vide.	Your stock is empty.
+Ton stock estimé vaut {0} au prix d’achat, pour {1}.{2}{3}	Your estimated stock is worth {0} at cost price, for {1}.{2}{3}
+{0} sans prix, pas compté{1}.	{0} without a price, not counted.
+Attention, les produits d’exemple sont dedans.	Careful, the example products are included.
+Il me manque les prix d’achat pour calculer la valeur du stock.	I need the cost prices to work out what your stock is worth.
+Je ne peux pas calculer ta marge : aucune recette notée ce mois-ci.	I can’t work out your margin: no sales logged this month.
+Je ne peux pas encore calculer ta marge : il me manque tes achats de marchandises.	I can’t work out your margin yet: your goods purchases are missing.
+Ce mois-ci, ta marge brute estimée est de {0}, soit {1} % des recettes.{2} C’est une estimation, pas un bilan comptable.	This month, your estimated gross profit is {0}, or {1}% of sales.{2} It’s an estimate, not official accounts.
+Après les dépenses, il reste environ {0}, avant impôts.	After expenses, about {0} is left, before tax.
+Ajoute tes dépenses pour savoir ce qu’il te reste.	Add your expenses to see what’s left.
+Je te montre la marge de chaque produit dont tu as mis les deux prix.	I’ll show you the margin for every product with both prices.
+Marge par produit	Margin per product
+{0}Ce mois-ci : {1} sur {2} noté{3}.{4}	{0}This month: {1} over {2} logged.{4}
+Aujourd’hui : {0}.	Today: {0}.
+La recette du jour n’est pas notée. {0}	Today’s sales aren’t logged. {0}
+Au {0}, tu étais à {1}.	By {0}, you were at {1}.
+Aucune recette notée ce mois-ci. {0}	No sales logged this month. {0}
+Donne-moi le total du jour.	Give me today’s total.
+Aucune recette notée ce mois-ci. Je ne suis pas relié à ta caisse : donne-moi le total du jour.	No sales logged this month. I’m not connected to your till: give me today’s total.
+Rien de noté {0}. Note ce que tu {1} et ce que tu jettes, et je ferai le compte.	Nothing logged {0}. Log what you {1} and what you throw away, and I’ll do the maths.
+ces 7 derniers jours	these last 7 days
+{0} {1} à temps	{0} saved in time
+rien de sauvé à temps	nothing saved in time
+jetés	thrown away
+et rien de jeté, bravo	and nothing thrown away, well done
+C’est ce que tu as {0} dans ses 3 derniers jours, au prix d’achat.	It’s what you {0} in its last 3 days, at cost price.
+Je compte ce qui part dans ses 3 derniers jours.	I count what goes in its last 3 days.
+Voir ma dernière semaine	See my last week
+Ce mois-ci, tu as jeté {0} × {1}{2}. Prends-en un peu moins à la prochaine commande, et sors-les en premier quand la date approche.	This month, you threw away {0} × {1}{2}. Get a few less in your next order, and put them at the front when the date gets close.
+, soit {0}	, or {0}
+Retiens d’en prendre moins	Remember to get fewer
+Commander moins de	Order less
+D’après ce que tu vends, ça va manquer : {0}.	Based on what you sell, you’ll run out of: {0}.
+{0} ({1}, prends-en {2})	{0} ({1}, get {2})
+Presque fini : {0}.{1}	Running low: {0}.{1}
+(épuisé)	(out of stock)
+, prends-en {0}	, get {0}
+Déjà sur ta liste : {0}.	Already on your list: {0}.
+Sur ta liste : {0}. Le reste est bon.	On your list: {0}. The rest is fine.
+Rien de presque fini pour l’instant.	Nothing is running low for now.
+Ce mois-ci, tu jettes surtout : {0}.	This month, you mostly throw away: {0}.
+Tu n’as rien noté de jeté ce mois-ci.	You haven’t logged anything thrown away this month.
+Hier, tu as noté {0}.{1}	Yesterday, you logged {0}.{1}
+En tête : {0}.	Top of the list: {0}.
+Tu n’as rien noté hier.	You didn’t log anything yesterday.
+L’argent, c’est ton patron qui le suit. Moi, je t’aide pour le stock et les dates.	The owner looks after the money. I can help you with stock and dates.
+Que faire maintenant ?	What should I do now?
+Voir le stock	See the stock
+Là, je n’ai pas la réponse.	I don’t have the answer to that one.
+Je connais le stock et les dates. Demande par exemple « combien il reste de lait ».	I know the stock and the dates. Ask me “how much milk is left”, for example.
+Je connais ton stock, tes dates et ton argent. Demande par exemple « combien il reste de lait » ou « quelle est ma marge ».	I know your stock, your dates and your money. Ask me “how much milk is left” or “what’s my margin”, for example.
+Que sais-tu faire ?	What can you do?
+Bearer	=
+POST	=
+GET	=
+DELETE	=
+Google	=
+Apple	=
+SHA-256	=
+Pas de connexion internet. Réessaie dans un moment.	No internet connection. Try again in a moment.
+Trop d’essais. Attends quelques minutes.	Too many tries. Wait a few minutes.
+Le service ne répond pas. Réessaie plus tard.	The service isn’t responding. Try again later.
+Ta connexion a expiré. Reconnecte-toi.	You’ve been signed out. Sign in again.
+Ce code n’est pas bon ou il est trop vieux.	This code is wrong or too old.
+Ce code n’est pas bon, ou il a plus de 48 heures. Demande-en un nouveau.	This code is wrong, or more than 48 hours old. Ask for a new one.
+Cette équipe est complète.	This team is full.
+Ce compte a déjà un commerce. Prends une autre adresse e-mail.	This account already has a business. Use another email address.
+Trop d’essais. Attends une heure.	Too many tries. Wait an hour.
+Les équipes ne sont pas encore prêtes dans la base en ligne.	Teams aren’t ready yet in the online database.
+Trop de codes demandés. Attends quelques minutes.	Too many codes requested. Wait a few minutes.
+Cette adresse n’existe pas.	This address doesn’t exist.
+Vérifie l’adresse e-mail.	Check the email address.
+Les nouveaux comptes sont fermés pour le moment.	New accounts are closed for now.
+Cette adresse n’a pas encore de compte. Touche « Créer un compte ».	This address has no account yet. Tap “Create an account”.
+L’envoi d’e-mails n’est pas encore réglé.	Sending emails isn’t set up yet.
+Connexion annulée.	Sign-in cancelled.
+Ce compte n’a pas d’adresse e-mail. Utilise ton e-mail ci-dessous.	This account has no email address. Use your email below.
+Ça n’a pas marché. Réessaie.	That didn’t work. Try again.
+Vérifié à	Checked at
+Pas de connexion internet	No internet connection
+Tu peux continuer : tout partira au retour du réseau.	You can carry on: everything will be sent when the network is back.
+La mise en ligne n’a pas marché	Saving online didn’t work
+Tes données restent sur cet appareil. Je réessaie tout seul.	Your data stays on this device. I’ll try again on my own.
+La base en ligne n’est pas encore prête	The online database isn’t ready yet
+Tes données restent sur cet appareil en attendant.	Your data stays on this device in the meantime.
+Il y a des données ici et en ligne.	There is data here and online.
+Mise en ligne en cours…	Saving online…
+{0} à envoyer.	{0} to send.
+1 changement	1 change
+{0} en ligne. {1} sur cet appareil. Vérifie la date de l’appareil.	{0} online. {1} on this device. Check the device’s date.
+lignes n’ont pas pu être mises	lines couldn’t be saved
+1 ligne n’a pas pu être mise	1 line couldn’t be saved
+Elles restent	They stay
+Elle reste	It stays
+Les catégories, les moyens de paiement, les mails et les tickets restent sur cet appareil : la base en ligne attend une petite mise à jour.	Categories, payment methods, emails and receipts stay on this device: the online database is waiting for a small update.
+Ici, ton commerce est « {0} ». Tes autres appareils affichent « {1} » : la base en ligne attend une petite mise à jour.	Here, your business is “{0}”. Your other devices show “{1}”: the online database is waiting for a small update.
+Content de te revoir	Good to see you again
+Crée ton compte	Create your account
+Retrouve ton commerce sur cet appareil.	Get your business back on this device.
+Ton stock et ton argent sont gardés en ligne. Tu les retrouves sur tous tes appareils.	Your stock and your money are kept online. You’ll find them on all your devices.
+Continuer avec {0}	Continue with {0}
+Ton e-mail	Your email
+Recevoir mon code	Get my code
+Pas encore de compte ?	No account yet?
+Créer un compte	Create an account
+Déjà un compte ?	Already have an account?
+Pas de mot de passe à retenir. Tes données sont gardées dans une base en ligne, à Paris. Tu peux tout effacer quand tu veux.	No password to remember. Your data is kept in an online database in Paris. You can erase everything whenever you like.
+En savoir plus	Learn more
+Ton code	Your code
+Envoyé à {0}. Regarde aussi dans les indésirables.	Sent to {0}. Check your spam folder too.
+Les 6 chiffres	The 6 digits
+Renvoyer un code	Send a new code
+Changer d’adresse	Change address
+J’ouvre	Opening
+Revenir	Go back
+Je cherche ton commerce.	Looking for your business.
+Changer de compte	Switch account
+Patron	Owner
+Me déconnecter	Sign out
+Mes données	My data
+Effacer mon compte	Delete my account
+Quelles données garder ?	Which data should I keep?
+Tu as déjà des données en ligne, et d’autres sur cet appareil. Je ne peux pas les mélanger sans risquer de compter deux fois.	You already have data online, and other data on this device. I can’t mix them without the risk of counting twice.
+Celles en ligne	The data online
+Celles de cet appareil	The data on this device
+Si tu gardes celles en ligne, celles d’ici sont mises de côté (Profil, Sauvegarde). Si tu gardes celles de cet appareil, celles en ligne sont remplacées partout.	If you keep the data online, what’s here is set aside (Profile, Backup). If you keep this device’s data, the data online is replaced everywhere.
+Pas encore tout en ligne	Not everything is online yet
+{0}. Si tu te déconnectes maintenant, {1}.	{0}. If you sign out now, {1}.
+changements ne sont pas encore partis	changes haven’t been sent yet
+Un changement n’est pas encore parti	One change hasn’t been sent yet
+ils seront perdus	they will be lost
+il sera perdu	it will be lost
+Rester connecté	Stay signed in
+Me déconnecter quand même	Sign out anyway
+Rejoindre une équipe	Join a team
+Ton patron te donne un code. Il le trouve dans son NIVO : Profil, en bas, puis Mon équipe.	The owner gives you a code. They’ll find it in their NIVO: Profile, at the bottom, then My team.
+Le code	The code
+ABCD-2345	=
+Rejoindre	Join
+Tu n’es plus dans cette équipe	You’re no longer in this team
+Ton accès a été retiré. Le stock du commerce n’est plus sur cet appareil.	Your access has been removed. The shop’s stock is no longer on this device.
+J’ai un nouveau code	I have a new code
+Créer mon commerce	Create my business
+Un employé ajoute et traite les produits. Il ne voit jamais les prix, les recettes ni les dépenses.	An employee adds products and deals with them. They never see prices, sales or expenses.
+Toi	You
+Sans prénom	No first name
+rien noté aujourd’hui	nothing logged today
+Retirer {0}	Remove {0}
+Retirer	Remove
+Inviter un employé	Invite an employee
+Son code	Their code
+Valable 48 heures, pour une seule personne.	Valid for 48 hours, for one person only.
+L’employé ouvre NIVO sur son téléphone.	The employee opens NIVO on their phone.
+Il crée son compte avec son e-mail.	They create their account with their email.
+Il touche « J’ai un code d’équipe ».	They tap “I have a team code”.
+Envoyer le code	Send the code
+Voir mon équipe	See my team
+Retirer {0} ?	Remove {0}?
+Son accès s’arrête tout de suite. Ce qui a été noté reste dans ton commerce.	Their access stops right away. What they logged stays in your business.
+Oui, retirer	Yes, remove
+Effacer ton compte ?	Delete your account?
+Ton compte est supprimé et tu quittes l’équipe. Le stock reste chez ton patron.	Your account is deleted and you leave the team. The stock stays with the owner.
+Oui, effacer	Yes, delete
+Garder mon compte	Keep my account
+Ton compte, ton commerce et toutes ses données en ligne sont supprimés pour toujours. Ce qui est sur cet appareil reste.	Your account, your business and all its online data are deleted for good. What’s on this device stays.
+.form input	=
+Oups	Oops
+.form .p	=
+Il faut les 6 chiffres.	I need the 6 digits.
+Le code a 8 lettres ou chiffres.	The code has 8 letters or digits.
+Écris ton prénom : ton patron saura qui a noté quoi.	Type your first name: the owner will know who logged what.
+Déconnecté	Signed out
+Rejoins {0} sur NIVO :\n1. Ouvre {1}\n2. Crée ton compte avec ton e-mail\n3. Touche « J’ai un code d’équipe »\nTon code : {2} (valable 48 heures)	Join {0} on NIVO:\n1. Open {1}\n2. Create your account with your email\n3. Tap “I have a team code”\nYour code: {2} (valid for 48 hours)
+notre équipe	our team
+: accès retiré	: access removed
+Nouveau code envoyé	New code sent
+Déconnecté. Tes données restent sur cet appareil.	Signed out. Your data stays on this device.
+Tes données sont gardées en ligne	Your data is saved online
+Compte effacé	Account deleted
+Connecté	Signed in
+T12:00	=
+Il y a plusieurs dates. Garde seulement celle qui compte.	There are several dates. Keep only the one that counts.
+Regarde encore l’emballage.	Look at the pack again.
+Je ne comprends pas cette date. Tape par exemple 27/12/26.	I don’t understand this date. Type {J1}, for example.
+Fin	End of
+: c’est déjà passé	: that’s already passed
+: c’est aujourd’hui	: that’s today
+: c’est demain	: that’s tomorrow
+Pas de jour écrit ? Tape le mois : 03/2027.	No day written? Type the month: 03/2027.
+JJ/MM/AA	{JJ}
+aria-label="{0}"	=
+{0} le calendrier	{0} the calendar
+, dans	, in
+Choisir dans	Choose in
+data-fin="{0}"	=
+La date n’est pas finie. Tape par exemple 27/12/26.	The date isn’t complete. Type {J1}, for example.
+« À consommer jusqu’au » a toujours un jour. Tape la date entière, ou choisis « De préférence avant ».	“Use by” always has a day. Type the full date, or choose “Best before”.
+s jj	=
+.cal input	=
+Yaourt nature x4	Plain yoghurt x4
+Jambon blanc 4 tranches	Sliced ham 4 slices
+Salade en sachet	Bagged salad
+Crème fraîche 20 cl	Double cream 200 ml
+Lait frais 1 L	Fresh milk 1 L
+Emmental râpé 200 g	Grated cheddar 200 g
+Beurre doux 250 g	Butter 250 g
+Pain de mie	Sliced bread
+Œufs x6	Eggs x6
+Compote de pomme x4	Apple puree x4
+Chips nature 150 g	Salted crisps 150 g
+Eau de source 1,5 L	Spring water 1.5 L
+Jus d’orange 1 L	Orange juice 1 L
+Pâtes 500 g	Pasta 500 g
+Riz long 1 kg	Long grain rice 1 kg
+Café moulu 250 g	Ground coffee 250 g
+Alex	=
+Le marché d’Alex	Alex’s Corner Shop
+Grossiste du matin	Morning Wholesale
+Crèmerie centrale	Central Dairy
+F-1042	=
+F-1031	=
+F-1019	=
+F-1008	=
+localStorage	=
+indexedDB	=
+serviceWorker	=
+démonstration impossible ici	=
+Mois d’avant	Previous month
+Mois d’après	Next month
+En retard, prévu le {0}	Overdue, due {0}
+À payer {0}	To pay {0}
+À payer avant le	To pay by
+Jour	Day
+Semaine	Week
+Mois	Month
+Année	Year
+Cette semaine	This week
+à la même date	at the same date
+vs la semaine d’avant	vs the week before
+au même jour	on the same day
+Avant	Before
+Après	After
+rien de noté	nothing logged
+à venir	to come
+pas noté	not logged
+fermé	closed
+, avant {0}	, before {0}
+Les 7 jours de la semaine	The 7 days of the week
+{0} par {1}	{0} per {1}
+jour ouvert	day open
+Comparer	Compare
+Recettes, de {0} à {1}. Le détail est dans Recettes.	Sales, from {0} to {1}. The details are in Sales.
+data-k="{0}"	=
+Entre 2 inventaires	Between 2 stock counts
+Estimé, sans inventaire	Estimated, no stock count
+des recettes	of sales
+Seuil de rentabilité	Break-even point
+Il a manqué {0}	{0} short
+Encore {0}	{0} to go
+Atteint	Reached
+Ticket moyen	Average spend
+{0} ticket{1}	{0} receipt{1}
+TVA estimée	Estimated {TAX}
+en ta faveur (estimation)	in your favour (estimate)
+à reverser (estimation)	to pay over (estimate)
+Trésorerie	Cash flow
+Encaissé moins payé	Money in minus money out
+data-g="dep" data-c="salaire"	=
+Tes salaires	Your wages
+Le ticket moyen	Average spend
+La TVA	{TAX}
+Tes repères	Your key figures
+Activer un repère	Turn on a key figure
+Food cost	=
+Coût matière	Cost of goods
+Seulement ce que tu notes ici.	Only what you log here.
+Exporter	Export
+Une recette	Sales
+Corriger la recette	Correct the sales
+Où en est ton argent ?	Where does your money stand?
+Note ce que tu encaisses et ce que tu paies. Je calcule ta marge et ce qu’il te reste.	Log what comes in and what goes out. I work out your margin and what’s left.
+Note tes recettes pour voir ton résultat	Log your sales to see your profit
+Ajoute tes achats, sinon ce chiffre est trop beau	Add your purchases, otherwise this figure looks too good
+Ajoute tes dépenses pour affiner	Add your expenses for a better figure
+Résultat estimé	Estimated profit
+Résultat provisoire	Profit so far
+Rien de noté sur cette période	Nothing logged for this period
+Avant impôts. Pas un bilan comptable.	Before tax. Not official accounts.
+Recettes	Sales
+Pas encore noté	Not logged yet
+data-s="{0}" data-mm="{1}"	=
+Notée	Logged
+À noter	To log
+{0} jour{1} noté{2} sur {3}	{0} of {3} days logged
+Marchandises	Goods
+Aucun achat noté	No purchases logged
+Marge brute estimée{0}	Estimated gross profit{0}
+{0} % des recettes	{0}% of sales
+, TVA retirée	, {TAX} removed
+Il manque tes achats	Your purchases are missing
+Il manque tes recettes	Your sales are missing
+dépense	expense
+Aucune dépense notée	No expenses logged
+Le résultat se lit au mois : tes achats et ton loyer ne tombent pas tous les jours.	Profit is best read over a month: your purchases and rent don’t fall every day.
+{0} sans recette notée	{0} without sales logged
+Fermé ces jours-là ? Tu peux le dire aussi.	Closed on those days? You can say so too.
+{0} à payer	{0} to pay
+data-s="ach"	=
+coûte plus cher	costs more
+, et {0}	, and {0}
+autre	other
+rapporte peu	earns you little
+{0} % de marge	{0}% margin
+{0} jeté{1}	{0} thrown away
+{0}{1}, déjà compté dans les marchandises	{0}{1}, already counted in goods
+(prix incomplets)	(prices incomplete)
+À surveiller	To watch
+Aller plus loin	Go further
+Ce qui te rapporte le plus	What earns you the most
+Hausses, comparaison, factures	Increases, comparison, bills
+Comment c’est calculé ?	How is this worked out?
+Marge brute estimée	Estimated gross profit
+: tes recettes moins tes achats de marchandises. Si tu as fait un gros stock, elle paraît plus basse que la réalité.	: your sales minus your goods purchases. If you’ve stocked up, it looks lower than it really is.
+: la marge moins tes dépenses. {0} Les impôts non plus. Tant qu’il manque tes achats ou tes dépenses, il est marqué « provisoire ».	: gross profit minus your expenses. {0} Income tax isn’t either. While purchases or expenses are missing, it’s called “Profit so far”.
+La TVA est retirée avec tes taux, sauf sur les dépenses.	{TAX} is removed at your rates, except on expenses.
+La TVA n’est pas retirée.	{TAX} isn’t removed.
+Changer la TVA	Change {TAX}
+Retirer la TVA du calcul	Remove {TAX} from the figures
+{0} Pour tes déclarations, vois avec ton comptable.	{0} For your tax returns, talk to your accountant.
+NIVO lit {0}, mais ne note rien sans toi. Il n’est pas relié à ta banque.	NIVO reads {0}, but logs nothing without you. It isn’t connected to your bank.
+NIVO n’est relié ni à ta caisse ni à ta banque.	NIVO isn’t connected to your till or your bank.
+Le total encaissé chaque jour.	The total you take each day.
+{0} noté{1} sur {2}{3}	{0} logged out of {2}{3}
+par jour noté	per day logged
+{0}, {1} en moyenne	{0}, {1} on average
+ticket	receipt
+Noter	Log
+data-g="rec" data-d="{0}"	=
+Tout sauf la marchandise.	Everything except goods.
+Rien de noté ce mois-ci	Nothing logged this month
+Par type	By type
+data-ty2="{0}" aria-pressed="{1}"	=
+data-g="rep" data-i="{0}"	=
+Tout revoir	Go through it all again
+chaque mois	every month
+data-g="dep" data-i="{0}"	=
+En retard	Overdue
+Bientôt	Soon
+, prévu le	, due
+, à payer	, to pay
+Payé	Paid
+Aucune facture trouvée	No bill found
+Voir plus	See more
+Enlever les filtres	Remove the filters
+Répartition par catégorie	Breakdown by category
+D’après {0} classée{1} sur {2}. Touche une facture pour la classer.	Based on {0} sorted out of {2}. Tap a bill to sort it.
+Ce que tu as acheté	What you bought
+D’après les {0} de produits ajoutés au stock avec leur prix.	Based on {0} of products added to stock with their price.
+Payés	Paid
+Ta marchandise et tes fournisseurs.	Your goods and your suppliers.
+Factures	Bills
+Fournisseurs	Suppliers
+Prix	Prices
+Ajouter un fournisseur	Add a supplier
+data-g="fou" data-i="{0}"	=
+ % de tes achats	% of your purchases
+Dernier achat le	Last purchase on
+Ajoute tes fournisseurs pour comparer leurs prix et suivre ce que tu leur dois.	Add your suppliers to compare their prices and keep track of what you owe them.
+Les prix qui ont bougé	Prices that have moved
+Où c’est le moins cher	Where it’s cheapest
+D’après le dernier prix noté chez chacun.	Based on the last price logged at each one.
+Rien à comparer pour l’instant. Mets le prix d’achat{0} quand tu ajoutes un produit : je te préviens dès qu’un prix monte.	Nothing to compare yet. Enter the cost price{0} when you add a product: I’ll warn you as soon as a price goes up.
+et le fournisseur	and the supplier
+Tes factures, au même endroit	Your bills, all in one place
+Note ce que tu achètes. Je te dis ce que tu dois, à qui, et avant quand.	Log what you buy. I’ll tell you what you owe, to whom, and by when.
+Payées	Paid
+· {0} en moyenne	· {0} on average
+Aucun achat noté ce mois-ci	No purchases logged this month
+Chercher une facture	Search for a bill
+Prix de vente moins prix d’achat.	Selling price minus cost price.
+Marge entre tes 2 derniers inventaires	Margin between your last 2 stock counts
+Du {0} au {1}. {2} jours notés sur {3}.	From {0} to {1}. {2} of {3} days logged.
+De la plus faible à la plus forte	From lowest to highest
+Acheté {0}, vendu {1}	Bought at {0}, sold at {1}
+data-g="pv" data-n="{0}"	=
+Sans prix d’achat	No cost price
+Et {0} autres.	And {0} others.
+Compare des prix du même type : tous avec TVA, ou tous sans.	Compare like with like: all with {TAX}, or all without.
+Ajoute d’abord tes produits au stock.	Add your products to stock first.
+Compte ton rayon et corrige les nombres.	Count your shelf and correct the numbers.
+Imprimer la feuille	Print the sheet
+Rien à compter : ton stock est vide.	Nothing to count: your stock is empty.
+noté {0}	logged {0}
+Compté : {0}	Counted: {0}
+Valider l’inventaire	Confirm the stock count
+Recommencer	Start again
+Ajouté	Added
+Supprimé	Deleted
+un ancien employé	a former employee
+à temps	in time
+Tout ce qui est entré et sorti.	Everything that came in and went out.
+Tout	All
+Qui a noté	Who logged it
+Toute l’équipe	The whole team
+Moi	Me
+Rien de noté pour l’instant.	Nothing logged yet.
+Montant	Amount
+Changer la photo	Change the photo
+Photo du ticket	Photo of the receipt
+Je cherche la photo…	Looking for the photo…
+La photo n’est plus dans ce téléphone.	The photo is no longer on this phone.
+Aucune	None
+class="{0}"	=
+Pour 100 € encaissés, {0} € partent en marchandises.	For every {C}100 of sales, {C}{0} goes on goods.
+Bon	Good
+moins de 35 %	under 35%
+de 35 à 40 %	35 to 40%
+Trop haut	Too high
+plus de 40 %	over 40%
+Compare-le d’un mois à l’autre : s’il monte, tes achats coûtent plus cher ou tu jettes plus.	Compare it from month to month: if it goes up, your purchases cost more or you throw away more.
+Calculé avec ton stock compté : du {0} au {1}.	Worked out from your counted stock: {0} to {1}.
+Estimé avec tes achats du mois. Si tu as fait un gros stock, il paraît trop haut. Pour un chiffre juste, compte ton stock au début et à la fin du mois.	Estimated from this month’s purchases. If you’ve stocked up, it looks too high. For an accurate figure, count your stock at the start and end of the month.
+Faire un inventaire	Do a stock count
+Salaires :	Wages:
+ % des recettes	% of sales
+{0} notés dans tes dépenses, type « Salaires ».	{0} logged in your expenses, type “Wages”.
+Compte aussi les charges que tu paies pour tes employés.	Count the employer contributions you pay too.
+Ajouter un salaire	Add wages
+Ce qu’il faut encaisser dans le mois pour payer toutes tes charges.	What you need to take in the month to cover all your costs.
+Tes charges du mois	Your costs this month
+Dont pas encore tombées	Still to come
+Ta marge	Your margin
+Il faut encaisser	You need to take
+Déjà encaissé	Taken so far
+Estimation, avec ta marge de ce mois-ci et du mois d’avant. Il monte si tu ajoutes des dépenses.	An estimate, using your margin from this month and last month. It goes up if you add expenses.
+Tu as payé plus de TVA que tu n’en as encaissé.	You paid more {TAX} than you collected.
+À reverser, d’après ce que tu as noté.	To pay over, based on what you logged.
+Encaissée sur tes ventes	Collected on your sales
+Payée sur tes achats	Paid on your purchases
+En ta faveur	In your favour
+À reverser	To pay over
+Estimation avec un seul taux par côté, sans la TVA de tes dépenses. Pour ta déclaration, vois avec ton comptable.	An estimate with a single rate on each side, without the {TAX} on your expenses. For your tax return, talk to your accountant.
+Changer mes taux	Change my rates
+Ticket moyen :	Average spend:
+Ce qu’un client dépense en moyenne.	What a customer spends on average.
+Tickets notés	Receipts logged
+Sur	Over
+Calculé seulement sur les jours où tu as noté la recette et le nombre de tickets.	Only worked out on days when you logged both the sales and the number of receipts.
+Ne plus noter les tickets	Stop logging receipts
+Ce qui est vraiment entré, moins ce qui est vraiment sorti.	What really came in, minus what really went out.
+Encaissé	Money in
+Factures et dépenses payées	Bills and expenses paid
+Il te reste	You have left
+Factures encore à payer	Bills still to pay
+NIVO n’est pas relié à ta banque.	NIVO isn’t connected to your bank.
+Choisis le taux le plus courant chez toi. Avec plusieurs taux, le résultat reste approximatif.	Enter the rate you use most. With several rates, the result is only approximate.
+Sur tes ventes	On your sales
+Sur ta marchandise	On your goods
+Pas de TVA à payer ? Laisse « Aucune ». Un doute ? Demande à ton comptable.	No {TAX} to pay? Leave it empty. Not sure? Ask your accountant.
+Le total encaissé, TVA comprise. Mets 0 si c’était fermé.	The total you took, {TAX} included. Enter 0 if you were closed.
+Nombre de tickets	Number of receipts
+Ex. : 85	e.g. 85
+Un autre jour	Another day
+Le jour	The day
+La dépense	The expense
+C’est de la marchandise	It’s goods
+Ça revient chaque mois	It comes back every month
+Le changement compte aussi pour les prochains mois.	The change also applies to the coming months.
+Date, note et photo	Date, note and photo
+Ex. : réparation du frigo	e.g. fridge repair
+Montant des prochains mois	Amount for the coming months
+Arrêter	Stop
+L’achat	The purchase
+Le total de la facture ou du ticket.	The total on the bill or receipt.
+Le fournisseur	The supplier
+Ou un nouveau	Or a new one
+Ex. : Metro	e.g. City Wholesale
+C’est quoi ?	What is it?
+Paiement	Payment
+Déjà payé	Already paid
+Avant le	Pay by
+Date, paiement et photo	Date, payment and photo
+Date de l’achat	Purchase date
+Payé comment ?	How was it paid?
+Numéro de facture	Bill number
+Un fournisseur	A supplier
+Depuis le début	Since the start
+Reste à payer	Left to pay
+Tu le paies	You pay them
+en moyenne	on average
+tout de suite	straight away
+Appeler	Call
+Écrire un mail	Write an email
+Téléphone	Phone
+Mail	Email
+Jours de livraison	Delivery days
+Ex. : mardi et vendredi	e.g. Tuesday and Friday
+À lui commander	To order from them
+Préparer la commande	Prepare the order
+Ses derniers prix	Their latest prices
+Valider l’inventaire ?	Confirm the stock count?
+{0} en moins	{0} missing
+{0} en plus	{0} extra
+Aucun écart : ton stock est juste.	No difference: your stock is right.
+Vendues sans être notées, perdues ou volées : je ne peux pas le deviner. Je les note comme écart, pas comme ventes.	Sold without being logged, lost or stolen: I can’t guess. I log them as a difference, not as sales.
+Oui, valider	Yes, confirm
+Continuer à compter	Keep counting
+, pour toi ou ton comptable.	, for you or your accountant.
+Document PDF	PDF document
+Tableau pour Excel	Spreadsheet for Excel
+Tes recettes, tes achats et tes dépenses, tels que tu les as notés. Ce n’est pas un document comptable.	Your sales, purchases and expenses, just as you logged them. This isn’t an official accounting document.
+Rien de noté sur cette période.	Nothing logged for this period.
+Recettes à compléter	Sales to fill in
+Le total encaissé chaque jour. Laisse vide si tu ne sais pas.	The total you took each day. Leave it blank if you don’t know.
+Ce qu’un client dépense en moyenne chez toi.	What a customer spends on average in your shop.
+Le soir, note aussi le nombre de tickets de la journée. Il est écrit sur le ticket Z de ta caisse, à côté du total.	In the evening, log the number of receipts for the day too. It’s on your till’s end-of-day report, next to the total.
+Activer	Turn on
+NIVO change d’adresse	NIVO is moving to a new address
+Ton stock et ton argent te suivent : ils sont dans ton compte.	Your stock and your money follow you: they’re in your account.
+Tes données sont seulement dans cet appareil.	Your data is only on this device.
+Tout est gardé en ligne. Tu peux y aller.	Everything is saved online. You can go ahead.
+Attends un peu : tout n’est pas encore en ligne. Vérifie ta connexion internet.	Wait a little: not everything is online yet. Check your internet connection.
+Crée d’abord ton compte : Profil, en bas, puis « Mon compte ». Sinon, ce qui est noté ici restera ici.	Create your account first: Profile, at the bottom, then “My account”. Otherwise, what’s logged here will stay here.
+Copie l’adresse, puis ouvre-la dans Safari ou Chrome.	Copy the address, then open it in Safari or Chrome.
+Ajoute NIVO à ton écran d’accueil.	Add NIVO to your home screen.
+Ouvre la nouvelle icône et connecte-toi avec le même compte.	Open the new icon and sign in with the same account.
+Tout est là ? Supprime l’ancienne icône.	Is everything there? Delete the old icon.
+Copier l’adresse	Copy the address
+Sauvegarde	Backup
+Tes données sont déjà gardées en ligne. Tu peux aussi en garder une copie à toi.	Your data is already saved online. You can also keep a copy of your own.
+Tes données sont seulement dans ce téléphone. Garde une copie ailleurs, une fois par semaine.	Your data is only on this phone. Keep a copy somewhere else, once a week.
+Dernière copie : {0}.	Last copy: {0}.
+Le fichier ne marche pas ? Copier le texte	File not working? Copy the text
+Reprendre la copie mise de côté	Restore the copy set aside
+Reprendre une sauvegarde	Restore a backup
+Choisir le fichier	Choose the file
+Ou colle le texte copié	Or paste the copied text
+Reprendre ce texte	Restore this text
+Remplacer tes données ?	Replace your data?
+Sauvegarde du {0} : {1} en stock, {2}, {3}, {4}.	Backup from {0}: {1} in stock, {2}, {3}, {4}.
+recette	day of sales
+achat	purchase
+Elle remplace ce qui est {0} ({1}, {2}).	It replaces what’s {0} ({1}, {2}).
+en ligne et sur tous tes appareils	online and on all your devices
+dans ce téléphone	on this phone
+Oui, remplacer	Yes, replace
+Garder mes données	Keep my data
+{0} : je regarde…	{0}: checking…
+{0} Tu peux écrire le total toi-même.	{0} You can type the total yourself.
+{0} : aucun paiement {1}.	{0}: no payments {1}.
+pour l’instant	yet
+ce jour-là	that day
+{0} a trop de paiements ce jour-là : je n’ai pas tout lu. Prends le total sur ta caisse.	{0} has too many payments that day: I haven’t read them all. Take the total from your till.
+Espèces à ajouter	Cash to add
+Si elles ne passent pas par {0}	If it doesn’t go through {0}
+Mettre {0}	Enter {0}
+C’est noté, mais la photo n’a pas pu être gardée.	Logged, but the photo couldn’t be saved.
+Écris un montant, par exemple 420,50.	Type an amount, 420.50 for example.
+Choisis un jour déjà passé, ou aujourd’hui.	Choose a day in the past, or today.
+Le nombre de tickets n’est pas clair. Écris par exemple 85.	The number of receipts isn’t clear. Type 85, for example.
+Écris un montant, par exemple 45,90.	Type an amount, 45.90 for example.
+Choisis le type de dépense.	Choose the type of expense.
+Choisis une date déjà passée, ou aujourd’hui.	Choose a date in the past, or today.
+Écris le total, par exemple 240,50.	Type the total, 240.50 for example.
+La date de paiement n’est pas claire.	The payment date isn’t clear.
+complété	filled in
+Noté : fermé	Logged: closed
+Recette notée :	Sales logged:
+Dépense notée :	Expense logged:
+Achat noté :	Purchase logged:
+Le montant du {0} n’est pas clair. Écris par exemple 420,50.	The amount for {0} isn’t clear. Type 420.50, for example.
+Mets au moins un montant, ou « Fermé ».	Enter at least one amount, or “Closed”.
+Il manque son nom.	The name is missing.
+Tu as déjà un fournisseur avec ce nom.	You already have a supplier with this name.
+Vérifie le mail, par exemple contact@metro.fr.	Check the email, orders@supplier.com for example.
+Le prix n’est pas clair. Écris par exemple 1,50.	That price isn’t clear. Type 1.50, for example.
+Arrêté. Ce qui est déjà noté reste.	Stopped. What’s already logged stays.
+: fichier prêt	: file ready
+Cet appareil refuse le fichier. Essaie le tableau.	This device won’t take the file. Try the spreadsheet.
+copié : colle-le dans tes notes	copied: paste it into your notes
+Tableau	Spreadsheet
+dépenses	expenses
+, du {0} au {1}	, from {0} to {1}
+Recettes, TVA comprise	Sales, {TAX} included
+Achats de marchandises	Goods purchases
+, avant impôts	, before tax
+Recettes notées {0} jour{1} sur {2}.	Sales logged: {0} of {2} days.
+Rien de noté pour : {0}.	Nothing logged for: {0}.
+Montants notés à la main dans NIVO, sans lien avec la caisse ni la banque.	Amounts entered by hand in NIVO, with no link to the till or the bank.
+Fait avec NIVO le	Made with NIVO on
+. Ce n’est pas un document comptable.	. This isn’t an official accounting document.
+PDF	=
+Les photos n’ont pas pu être ajoutées.	The photos couldn’t be added.
+Texte copié : colle-le dans tes notes	Text copied: paste it into your notes
+Ce n’est pas une sauvegarde NIVO, ou elle est abîmée. Rien n’a changé.	This isn’t a NIVO backup, or it’s damaged. Nothing has changed.
+Certaines photos n’ont pas pu être reprises.	Some photos couldn’t be restored.
+Sauvegarde reprise	Backup restored
+écart	difference
+Inventaire validé	Stock count confirmed
+C’est noté. Tes anciens tickets restent.	Done. Your past receipts stay.
+Adresse copiée	Address copied
+Cette photo ne s’ouvre pas. Essaie avec une autre.	This photo won’t open. Try another one.
+Ce fichier est trop gros pour être une sauvegarde NIVO.	This file is too big to be a NIVO backup.
+Payé :	Paid:
+Comptage effacé	Count cleared
+data-paye="{0}"	=
+Pas encore notée	Not logged yet
+Prix en hausse :	Price up:
+à l’achat	at cost
+Tes données te suivent	Your data follows you
+À faire quand tu veux	Whenever you like
+En ligne	Online
+En attente	Pending
+En cours	In progress
+Dernière copie	Last copy
+Jamais fait	Never done
+Sauvegarder	Back up
+Recette	Sales
+Déjà noté : {0}. Ce montant le remplace.	Already logged: {0}. This amount replaces it.
+Copie le lien, puis ouvre-le dans	Copy the link, then open it in
+Touche	Tap
+Partager	Share
+. Si tu ne le vois pas, touche d’abord	. If you can’t see it, tap
+en bas.	at the bottom first.
+Descends et choisis	Scroll down and choose
+Sur l’écran d’accueil	Add to Home Screen
+, puis ouvre NIVO avec son icône.	, then open NIVO from its icon.
+Ouvre le menu	Open the menu
+de ton navigateur.	in your browser.
+Choisis	Choose
+Installer	Install
+Ajouter à l’écran d’accueil	Add to Home screen
+Clique sur l’icône	Click the icon
+, à droite de l’adresse du site.	, to the right of the site’s address.
+Pas d’icône ? Menu	No icon? Menu
+, puis	, then
+Installer NIVO	Install NIVO
+Sur Mac : dans Safari, menu	On Mac: in Safari, menu
+Fichier	File
+Ajouter au Dock	Add to Dock
+Sur Windows : ouvre ce site avec	On Windows: open this site with
+pour l’installer.	to install it.
+Copier le lien	Copy the link
+Installe NIVO sur	Install NIVO on
+ton iPad	your iPad
+ton téléphone	your phone
+ton ordinateur	your computer
+Fais-le avant de commencer : ce que tu notes ici ne passe pas dans l’appli.	Do it before you start: what you log here doesn’t carry over to the app.
+Elle s’ouvre comme une appli, même sans connexion.	It opens like an app, even without a connection.
+Lien copié	Link copied
+Mode hors connexion indisponible	Offline mode unavailable
+SumUp	=
+Square	=
+Zettle	=
+Ta caisse ne répond pas. Réessaie plus tard.	Your till isn’t responding. Try again later.
+Trop de demandes. Attends quelques minutes.	Too many requests. Wait a few minutes.
+Reconnecte-toi d’abord à ton compte NIVO.	Sign in to your NIVO account first.
+Ta caisse n’est plus reliée. Relie-la de nouveau.	Your till is no longer connected. Connect it again.
+Ta caisse refuse l’accès à tes ventes. Relie-la avec le compte du patron.	Your till won’t give access to your sales. Connect it with the owner’s account.
+Je ne trouve pas de commerce sur ce compte.	I can’t find a business on this account.
+Cette caisse n’est pas encore ouverte sur NIVO.	This till isn’t available on NIVO yet.
+Tu n’as pas donné l’accès. Rien n’est relié.	You didn’t give access. Nothing is connected.
+La connexion s’est perdue en route. Recommence d’ici.	The connection got lost on the way. Start again from here.
+S256	=
+paiement	payment
+espèces	cash
+déjà remboursé	already refunded
+Notée :	Logged:
+Aucun paiement	No payments
+Je regarde…	Checking…
+Pas encore lu	Not read yet
+Ta caisse, ton TPE	Your till, your card reader
+Je relie	Connecting
+Connecte-toi chez eux et accepte. Tu reviens ici tout seul.	Sign in on their site and accept. You’ll come back here automatically.
+Il faut d’abord un compte NIVO : la clé de ta caisse est gardée à ton nom.	You need a NIVO account first: your till’s key is kept in your name.
+Relier ta caisse ou ton TPE	Connect your till or card reader
+NIVO lit tes encaissements. Il ne peut rien encaisser, ni rembourser.	NIVO reads what you take. It can’t charge or refund anyone.
+Relier {0}	Connect {0}
+{0} sur NIVO : {1}.	{0} on NIVO: {1}.
+Pas encore ouvert	Not available yet
+La liaison directe n’est pas encore ouverte	Direct connection isn’t available yet
+Une autre caisse	Another till
+Presque toutes savent donner un fichier de leurs ventes. NIVO le lit.	Almost all of them can give you a file of their sales. NIVO reads it.
+Ouvrir le fichier de ma caisse	Open my till’s file
+Le TPE de ta banque	Your bank’s card reader
+Il ne se relie à aucune appli. Le soir, prends le total du ticket de fin de journée, et ajoute les espèces.	It doesn’t connect to any app. In the evening, take the total from the end-of-day receipt and add the cash.
+Lu à	Read at
+. NIVO ne peut rien encaisser, ni rembourser.	. NIVO can’t charge or refund anyone.
+Voir une semaine de plus	See one more week
+Reprendre les produits vendus	Import the products sold
+Ta journée finit à	Your day ends at
+h du matin	am
+Minuit	Midnight
+Tu fermes après minuit ? Ces ventes comptent alors pour la veille.	Do you close after midnight? Those sales then count for the day before.
+À relier une fois sur chacun de tes appareils.	Connect it once on each of your devices.
+Relire maintenant	Read again now
+Oui, ne plus relier	Yes, disconnect
+Ne plus relier	Disconnect
+n’est plus reliée. Tes recettes restent.	is no longer connected. Your sales stay.
+PGRST204	=
+PATCH	=
+{0}?commerce=eq.{1}&{2}=in.({3})	=
+{0}?commerce=eq.{1}&efface=is.false&or=({2})&select={3}&order={4}&limit=1000&offset={5}	=
+PGRST202	=
+G	=
+payé le	paid on
+Qui ou quoi	Who or what
+Catégorie	Category
+Entrée €	In {C}
+Sortie €	Out {C}
+Œ	=
+œ	=
+Ÿ	=
+{0} BT /F{1} {2} Tf {3} {4} Td ({5}) Tj ET	=
+.4 g	=
+.07 g	=
+.85 G .6 w {0} {1} m {2} {3} l S	=
+Rien de noté.	Nothing logged.
+Page {0} sur {1}	Page {0} of {1}
+0 R	=
+>>>/Contents {0} 0 R>>	=
+>stream\n{0}\nendstream	=
+%PDF-1.4\n	=
+{0} 0 obj\n{1}\nendobj\n	=
+xref\n0 {0}\n0000000000 65535 f \n{1}trailer\n<	=
+00000 n \n	=
+>\nstartxref\n{0}\n%%EOF	=
+{0} de plus que noté	{0} more than logged
+Noter : {0}	Log: {0}
+Noter ce qui est parti	Log what’s gone
+Il reste : {0}	Left: {0}
+Combien il en reste ?	How many are left?
+Compte, et change les nombres. Ce qui manque est noté comme {0}.	Count, and change the numbers. What’s missing is logged as {0}.
+{0}, pas compté{1} ici : il faut jeter.	{0}, not counted here: throw away.
+dépassé	past the date
+Ce que tu utilises le plus	What you use most
+Ce que tu vends le plus	What you sell most
+Change au moins un nombre.	Change at least one number.
+, et {0} en plus corrigé{1}	, and {0} extra corrected
+Stock corrigé	Stock corrected
+EAN13	=
+EAN8	=
+UPCA	=
+UPCE	=
+Flash allumé	Torch on
+Flash	Torch
+Prendre en photo	Take a photo
+Terminer ·	Finish ·
+Place le code-barres dans le cadre.	Put the barcode inside the frame.
+La caméra ne démarre pas. Prends le code en photo ou tape les chiffres.	The camera won’t start. Take a photo of the code or type the digits.
+J’ouvre la caméra…	Opening the camera…
+Pas d’image ? Autorise la caméra, ou prends le code en photo.	No picture? Allow the camera, or take a photo of the code.
+Rien ne s’allume ? Ce téléphone ne laisse pas NIVO utiliser le flash. Prends le code en photo.	No light? This phone won’t let NIVO use the torch. Take a photo of the code.
+Ce téléphone ne laisse pas NIVO utiliser le flash. Prends le code en photo.	This phone won’t let NIVO use the torch. Take a photo of the code.
+Le lecteur met du temps à démarrer. Tape les chiffres écrits sous les barres.	The reader is slow to start. Type the digits under the bars.
+Le lecteur n’a pas pu démarrer.	The reader couldn’t start.
+Il fait sombre. Touche « Flash ».	It’s dark. Tap “Torch”.
+Je cherche… Mets les barres bien à plat face à toi, à 20 cm.	Looking… Hold the bars flat in front of you, 20 cm away.
+Je n’y arrive pas. Prends-le en photo ou tape les chiffres.	I can’t get it. Take a photo or type the digits.
+Prends la photo à 20 cm du code, puis touche « Utiliser la photo ».	Take the photo 20 cm from the code, then tap “Use Photo”.
+Je lis le code…	Reading the code…
+La photo n’est pas arrivée jusqu’ici. Réessaie, ou tape les chiffres.	The photo didn’t get through. Try again, or type the digits.
+Photo suivante	Next photo
+Reprendre la photo	Retake the photo
+Je ne vois pas de code net. Recule à 20 cm, sans reflet, et réessaie.	I can’t see a clear code. Move back to 20 cm, with no glare, and try again.
+Le lecteur ne démarre pas sur ce téléphone. Tape les chiffres sous le code.	The reader won’t start on this phone. Type the digits under the code.
+Je n’arrive pas à ouvrir cette photo. Tape les chiffres sous le code.	I can’t open this photo. Type the digits under the code.
+Ce code n’est pas bon. Vérifie les chiffres sous les barres.	This code isn’t right. Check the digits under the bars.
+Caméra en pause. Ferme et rouvre pour reprendre.	Camera paused. Close and reopen to carry on.
+Ce code	This code
+: pas dans ton stock.	: not in your stock.
+: date dépassée, il faut le jeter.	: past its date, it has to be thrown away.
+: plus en stock.	: no longer in stock.
+{0} : il n’en reste que {1} dans NIVO.	{0}: only {1} left in NIVO.
+Scanne ce que tu jettes	Scan what you’re throwing away
+Scanne ce que tu utilises	Scan what you’re using
+Scanne ce que tu vends	Scan what you’re selling
+Reprendre ma liste ({0})	Back to my list ({0})
+Scanner à la suite	Scan one after another
+Vérifie les nombres. Rien n’est encore noté.	Check the numbers. Nothing is logged yet.
+Tout noter	Log it all
+Scanner encore	Scan more
+Ne rien noter	Don’t log anything
+.srl li	=
+Il n’en reste que {0} dans NIVO.	Only {0} left in NIVO.
+Rien n’a été noté	Nothing was logged
+C’est un ancien fichier Excel (.xls). Dans ta caisse, choisis plutôt CSV ou Excel (.xlsx).	This is an old Excel file (.xls). In your till, choose CSV or Excel (.xlsx) instead.
+C’est un PDF : je ne peux pas le lire. Dans ta caisse, choisis CSV ou Excel.	This is a PDF: I can’t read it. In your till, choose CSV or Excel.
+Ce fichier est trop gros. Exporte une période plus courte.	This file is too big. Export a shorter period.
+Je ne trouve pas de tableau dans ce fichier. Exporte les ventes par article, en CSV ou en Excel.	I can’t find a table in this file. Export sales by item, as CSV or Excel.
+Je n’arrive pas à lire ce fichier. Essaie avec un export CSV.	I can’t read this file. Try a CSV export.
+Article	Item
+Format	=
+{0} n’a donné aucun produit pour ce jour. Si tu tapes seulement le montant sur ta caisse, elle ne sait pas ce qui est vendu.	{0} gave no products for this day. If you only type the amount on your till, it doesn’t know what was sold.
+Reprendre les ventes du jour	Import today’s sales
+Celles d’hier	Yesterday’s
+Ou avec un fichier	Or with a file
+Dans ta caisse, ou sur son site, ouvre les ventes	In your till, or on its website, open sales
+par article	by item
+Choisis la journée, puis « Exporter », en CSV ou en Excel.	Choose the day, then “Export”, as CSV or Excel.
+Ouvre ce fichier ici. Je te montre tout avant de noter.	Open that file here. I’ll show you everything before logging.
+Le fichier reste sur ton appareil : il n’est ni envoyé, ni gardé.{0}	The file stays on your device: it isn’t sent or kept.{0}
+Ta caisse n’est pas reliée à NIVO.	Your till isn’t connected to NIVO.
+Relier ma caisse	Connect my till
+Colonne	Column
+Je ne reconnais pas les colonnes de ce fichier. Montre-les-moi une fois, je m’en souviendrai.	I don’t recognise this file’s columns. Show me once and I’ll remember.
+Le nom du produit	The product name
+La quantité vendue	The quantity sold
+Le jour (facultatif)	The day (optional)
+Pas dans le fichier	Not in the file
+Choisir un autre fichier	Choose another file
+Ces ventes sont de quand ?	When are these sales from?
+Le jour des ventes	The day of the sales
+Au	To
+Ventes du	Sales on
+Ventes du {0} au {1}	Sales from {0} to {1}
+{0} en caisse	{0} at the till
+vendu	sold
+{0} déjà noté{1}	{0} already logged
+{0} arrivé{1} ou compté{2} depuis	{0} arrived or counted since
+{0} de plus que ton stock	{0} more than your stock
+{0}, dans ton stock	{0}, in your stock
+Non, c’est un autre	No, it’s another one
+Choisir le produit	Choose the product
+Ça ressemble	Looks like
+Pas dans mon stock	Not in my stock
+Tout ton stock	All your stock
+C’est « {0} »	It’s “{0}”
+Vérifie avant de noter	Check before logging
+Toutes les ventes de ce fichier sont dans le futur. Vérifie la date de ta caisse.	All the sales in this file are in the future. Check your till’s date.
+Aucune vente ce jour-là.	No sales that day.
+Aucune vente dans ce fichier.	No sales in this file.
+C’est bien le même produit ?	Is it the same product?
+Dans ton stock	In your stock
+{0} pas dans ton stock	{0} not in your stock
+article	item
+Pas noté{0}. Si l’un d’eux est dans ton stock sous un autre nom, choisis-le : je m’en souviendrai.	Not logged. If one of them is in your stock under another name, choose it: I’ll remember.
+{0} mis de côté	{0} set aside
+Tu m’as dit qu’ils ne sont pas dans ton stock.	You told me they’re not in your stock.
+Me les redemander	Ask me again
+{0} au poids	{0} sold by weight
+NIVO compte en unités. Ce qui est vendu au kilo n’est pas noté : {0}{1}	NIVO counts in items. What’s sold by weight isn’t logged: {0}{1}
+Des ventes datées dans le futur ont été laissées de côté.	Sales dated in the future were left out.
+Rien de plus à noter{0}.	Nothing more to log{0}.
+: tout y est déjà	: it’s all there already
+Je lis les ventes de {0}…	Reading sales from {0}…
+Je lis le fichier…	Reading the file…
+Tu vérifies, puis tout est noté d’un coup.	You check, then everything is logged at once.
+Un fichier, et toutes les ventes du jour sont notées.	One file, and all the day’s sales are logged.
+{0}, d’après ta caisse	{0}, according to your till
+Le nom et la quantité sont dans deux colonnes différentes.	The name and the quantity are in two different columns.
+Voir mes achats	See my purchases
+à	to
+Rien ne manque pour l’instant, d’après ce que tu as noté. Ajoute un produit à ta liste pour le commander.	Nothing is missing for now, going by what you’ve logged. Add a product to your list to order it.
+Mes commandes	My orders
+Sa fiche	Their card
+Aucun fournisseur n’est noté pour ce produit. Tu le choisis en ajoutant le produit, ou dans Commandes.	No supplier is noted for this product. Pick one when you add the product, or in Orders.
+Tu n’as noté aucun jour de livraison. Mets-le sur la fiche de chaque fournisseur.	You haven’t noted any delivery days. Put them on each supplier’s card.
+Mes fournisseurs	My suppliers
+Compléter sa fiche	Complete their card
+Fruits et légumes	Fruit and veg
+Voir ses factures	See their bills
+C’est en retard.	It’s overdue.
+rien ce mois-ci	nothing this month
+Voir mes fournisseurs	See my suppliers
+Je ne peux pas encore le dire : note tes achats avec leur fournisseur.	I can’t tell yet: log your purchases with their supplier.
+Tes factures de ce mois-ci ne sont pas encore classées. Ouvre une facture, et choisis ce que c’est.	This month’s bills aren’t sorted yet. Open a bill and pick what it is.
+Aucun nombre de tickets noté ce mois-ci. Ajoute-le avec ta recette du soir.	No number of receipts logged this month. Add it with your evening sales.
+Je peux le calculer si tu notes aussi le nombre de tickets de la journée. Il est écrit sur le ticket Z de ta caisse.	I can work it out if you also log the number of receipts for the day. It’s on your till’s Z report.
+Activer le ticket moyen	Turn on average spend
+C’est bon : moins de 35.	That’s good: under 35.
+À surveiller : vise moins de 35.	One to watch: aim for under 35.
+C’est trop haut : vise moins de 35.	That’s too high: aim for under 35.
+C’est une estimation, sans inventaire.	It’s an estimate, without a stock count.
+Il me faut tes recettes et tes achats du mois pour le calculer.	I need your sales and your purchases for the month to work it out.
+C’est fait, bravo.	You’ve made it, well done.
+Il me faut au moins 7 jours de recettes, tes achats et tes dépenses pour le calculer.	I need at least 7 days of sales, your purchases and your expenses to work it out.
+Donne-moi d’abord tes taux de TVA, je ferai l’estimation.	Give me your {TAX} rates first, and I’ll do the estimate.
+Mettre mes taux	Set my rates
+Il me faut encore quelques semaines de recettes pour te le dire.	I need a few more weeks of sales to tell you.
+La noter	Log it
+La semaine dernière	Last week
+En	In
+Il me manque des recettes pour comparer les deux mois.	I’m missing some sales to compare the two months.
+Tu parles duquel : {0} ?	Which one do you mean: {0}?
+Je mets dedans ce qui est fini, presque fini ou noté à racheter. Tu vérifies les quantités, puis tu envoies{0}.	I’ll put in what’s finished, nearly finished or on your reorder list. You check the quantities, then you send it{0}.
+Personne de noté pour {0}.	Nobody noted for {0}.
+Je n’ai ni téléphone ni mail pour {0}.	I have no phone number or email for {0}.
+{0}, c’est : {1}.	{0}: {1}.
+Tu n’as pas noté quand {0} livre.	You haven’t noted when {0} delivers.
+{0} % de {1}	{0}% {1}
+Tu n’as noté aucune facture chez {0}.	You haven’t logged any bill from {0}.
+Il te reste {0} à payer à {1}, sur {2}.{3}	You still owe {1} {0}, across {2}.{3}
+À payer avant le {0}.	To pay before {0}.
+Tu ne dois rien à {0}, d’après ce que tu as noté.	You don’t owe {0} anything, going by what you’ve logged.
+Chez {0} : {1}, {2} depuis le début.{3}	{0}: {1}, {2} since the start.{3}
+{0} ce mois-ci ({1})	{0} this month ({1})
+Il te reste {0} à payer.	{0} still to pay.
+Ce mois-ci : {0} en {1}, soit {2} % de tes achats{3}.	This month: {0} on {1}, that’s {2}% of your purchases{3}.
+classés ({0} factures sur {1})	sorted ({0} of {1} bills)
+Aucune facture classée en {0} ce mois-ci.	No bill sorted under {0} this month.
+Ce mois-ci : {0}.{1}	This month: {0}.{1}
+D’après {0} factures classées sur {1}.	Based on {0} sorted bills out of {1}.
+{0}Ce mois-ci : {1} sur {2}, à {3} en moyenne.	{0}This month: {1} over {2}, {3} on average.
+Ce mois-ci, un client dépense {0} en moyenne : {1} sur {2}.	This month, a customer spends {0} on average: {1} over {2}.
+Pour 100 € encaissés, {0} € partent en marchandises.{1}{2}	For every {C}100 of sales, {C}{0} goes on goods.{1}{2}
+Pour payer tes charges, il faut encaisser {0} ce mois-ci. {1} C’est une estimation.	To cover your costs, you need {0} in sales this month. {1} It’s an estimate.
+Il en manque {0}.	{0} to go.
+Ce mois-ci, tu as payé {0} de TVA de plus que ce que tu as encaissé. C’est une estimation.	This month, you’ve paid {0} more {TAX} than you’ve collected. It’s an estimate.
+Environ {0} de TVA à reverser pour ce mois-ci. C’est une estimation : pour ta déclaration, vois avec ton comptable.	About {0} of {TAX} to pay for this month. It’s an estimate: for your return, check with your accountant.
+Ton jour le plus fort : le {0}, {1} en moyenne. Le plus calme : le {2}, {3}. D’après tes 8 dernières semaines.	Your strongest day: {0}, {1} on average. The quietest: {2}, {3}. Based on your last 8 weeks.
+{0} : {1} ce mois-ci{2}.	{0}: {1} this month{2}.
+, soit {0} % de tes recettes	, that’s {0}% of your sales
+Rien de noté en « {0} » ce mois-ci.	Nothing logged under “{0}” this month.
+Le {0}, tu fais {1} en moyenne, d’après tes {2} derniers.	On {0}s, you make {1} on average, going by your last {2}.
+Je n’ai pas assez de {0}s notés pour te le dire.	I don’t have enough {0}s logged to tell you.
+{0} : la recette n’est pas {1}notée.	{0}: sales not logged{1}.
+{0} : {1} de recettes.	{0}: {1} in sales.
+{0} : c’était fermé.	{0}: you were closed.
+{0} : rien de noté.	{0}: nothing logged.
+{0} : {1} de marchandises et {2} de dépenses.	{0}: {1} on goods and {2} on expenses.
+{0} de recettes, sur {1} noté{2}	{0} in sales, over {1} logged
+Tu en es à {0} de recettes, contre {1} au {2} : {3}.{4}	You’re at {0} in sales, against {1} up to {2}: {3}.{4}
+Attention : {0} jours notés, contre {1}.	Careful: days logged so far: {0}, against {1}.
+« À consommer jusqu’au » dépassé : on jette, toujours. « De préférence avant » dépassé : tu peux parfois le garder, mais regarde le produit et décide toi-même.	Past its “use by” date: throw it away, always. Past its “best before” date: you can sometimes keep it, but look at the product and decide for yourself.
+Voir ce qui est à traiter	See what needs attention
+« À consommer jusqu’au » (DLC) : après la date, on jette. « De préférence avant » (DDM) : après la date, le produit peut perdre en goût, tu regardes avant de décider.	“Use by”: after the date, it goes in the bin. “Best before”: after the date, the product may lose some taste, so you look before you decide.
+Note l’achat, puis ouvre « Date, paiement et photo » et prends la facture en photo. Je la garde avec le montant ; je ne lis pas le total dessus.	Log the purchase, then open “Date, payment and photo” and take a photo of the bill. I keep it with the amount; I don’t read the total on it.
+Touche Scanner, vise le code-barres. Si je connais le produit, son nom et son poids se remplissent. Il te reste la date à mettre.	Tap Scan and aim at the barcode. If I know the product, its name and size fill in. You just add the date.
+Scanner maintenant	Scan now
+Touche Dépense à l’accueil : le montant, le type, et c’est noté. Ou dis-moi « dépense 45 € électricité ».	Tap Expense on the home screen: the amount, the type, and it’s logged. Or tell me “expense 45 electricity”.
+Touche « Relier ma caisse » : je te dis si c’est possible avec la tienne. Sinon, exporte ses ventes par article, en CSV ou en Excel, et ouvre le fichier ici. Je te montre tout avant de noter.	Tap “Connect my till”: I’ll tell you if it’s possible with yours. If not, export its sales by item, as CSV or Excel, and open the file here. I show you everything before logging it.
+Le soir, touche « Recette du jour » à l’accueil et mets le total encaissé. Ou dis-moi « recette du jour 420 ».	In the evening, tap “Day’s sales” on the home screen and enter the total you took. Or tell me “today’s sales 420”.
+utilisée	used
+Ouvre Commandes : ce qui manque est déjà dedans, rangé par fournisseur. Tu règles les quantités et tu envoies, par mail, SMS ou WhatsApp. À la livraison, touche « Réceptionner ».	Open Orders: what’s missing is already in there, sorted by supplier. You set the quantities and send it by email, text or WhatsApp. On delivery, tap “Receive”.
+Voir mes commandes	See my orders
+Avec ta recette du soir, mets aussi le nombre de tickets. Il est écrit sur le ticket Z de ta caisse. Je calcule combien dépense un client en moyenne.	With your evening sales, also enter the number of receipts. It’s on your till’s Z report. I work out how much a customer spends on average.
+Ouvre une facture dans Achats et choisis ce que c’est : viande, boissons, emballages… Ensuite, je te montre où part ton argent.	Open a bill in Purchases and pick what it is: meat, drinks, packaging… Then I’ll show you where your money goes.
+Note le total de la facture, le fournisseur, et si c’est payé ou pas. Je te rappelle celles à payer.	Log the bill total, the supplier, and whether it’s paid. I’ll remind you of the ones to pay.
+Tu comptes ton rayon et tu corriges les nombres. Je te montre l’écart avant de valider. Fais-le une fois par mois, la marge sera plus juste.	You count your shelves and correct the numbers. I show you the difference before you confirm. Do it once a month and your margin will be more accurate.
+Tes données sont gardées en ligne. Sur un nouveau téléphone, connecte-toi et tu retrouves tout.	Your data is saved online. On a new phone, sign in and you’ll find everything.
+Tes données sont seulement dans ce téléphone. Fais une copie une fois par semaine. Sur un nouveau téléphone, tu la reprends au même endroit.	Your data is only on this phone. Make a copy once a week. On a new phone, you restore it from the same place.
+Le tableau Excel est pratique pour ton comptable.	The spreadsheet is handy for your accountant.
+Touche Vente ou Perte à l’accueil, puis le produit et le nombre. Tu en as plusieurs ? « Scanner à la suite » les prend tous d’un coup. Ou dis-moi « vendu 3 coca ».	Tap Sale or Waste on the home screen, then the product and the number. Several at once? “Scan one after another” takes them all in one go. Or tell me “sold 3 cokes”.
+Scanne le produit, ou tape son nom. Puis le nombre et la date écrite dessus. C’est tout.	Scan the product, or type its name. Then the number and the date printed on it. That’s all.
+Mets devant ce qui finit en premier, et fais −30 % deux jours avant la date.	Put what ends first at the front, and mark it down 30% two days before the date.
+le plat	dish
+Par lot de deux, ça part encore mieux.	In packs of two, they go even faster.
+Rien ne presse côté dates. Une promo sert surtout à écouler ce qui finit bientôt. Garde tes prix sur le reste.	Nothing is pressing on dates. An offer is mostly for clearing what ends soon. Keep your prices on the rest.
+Dis-moi quel produit, par exemple « quel prix pour le lait ». Il me faut son prix d’achat dans ton stock.	Tell me which product, for example “what price for the milk”. I need its purchase price in your stock.
+Trois leviers : jeter moins, comparer tes fournisseurs, et remonter un peu les prix que personne ne compare. Mets tes prix d’achat et de vente, je te dirai par où commencer.	Three levers: throw away less, compare your suppliers, and raise a little the prices nobody compares. Enter your purchase and selling prices, and I’ll tell you where to start.
+Affiche un menu simple avec trois formules, soigne tes photos et tes horaires sur Google, et réponds aux avis. Une formule midi rapide marche souvent bien.	Put up a simple menu with three meal deals, look after your photos and opening hours on Google, and reply to reviews. A quick lunch deal often works well.
+Mets l’essentiel à portée de main, garde la vitrine claire, et tiens tes horaires à jour sur Google. Demande à tes habitués ce qui leur manque : c’est gratuit et ça rapporte.	Put the essentials within reach, keep the window clear, and keep your opening hours up to date on Google. Ask your regulars what they’re missing: it’s free and it pays off.
+Voir ce qui part le mieux	See what sells best
+Le plus ancien devant, le nouveau derrière. À chaque livraison, tu avances les anciens. C’est le geste qui évite le plus de pertes.	Oldest at the front, newest at the back. At each delivery, move the older ones forward. It’s the habit that avoids the most waste.
+Regarde l’écran Prix : je compare ce que tu paies chez chacun.	Look at the Prices screen: I compare what you pay each supplier.
+Ajoute tes fournisseurs et mets le prix d’achat à chaque livraison : je te dirai qui est le moins cher.	Add your suppliers and enter the purchase price at each delivery: I’ll tell you who’s cheapest.
+Là, je ne veux pas te dire de bêtise. Pour les impôts, vois avec ton comptable. Pour l’hygiène et les températures, suis l’emballage et les règles officielles de ton métier.	I don’t want to get this one wrong. For tax, ask your accountant. For hygiene and temperatures, follow the packaging and the official rules for your trade.
+NIVO s’installe depuis le menu et marche sans internet. Seule la recherche d’un nouveau code-barres a besoin de connexion.	NIVO installs from the menu and works without internet. Only looking up a new barcode needs a connection.
+Je note pour toi : « ajoute 6 laits », « vendu 3 coca », « dépense 45 € électricité ». Et je réponds : « combien j’ai fait hier », « combien je dois à Metro », « quel est mon meilleur jour ».	I log things for you: “add 6 milks”, “sold 3 cokes”, “expense 45 electricity”. And I answer: “how much did I make yesterday”, “how much do I owe Metro”, “what’s my best day”.
+Ouvrir le menu	Open the menu
+Rien d’urgent côté dates.	Nothing urgent on dates.
+Les traiter	Deal with them
+Un conseil ?	A tip?
+Avec plaisir. Je suis là si tu as besoin.	You’re welcome. I’m here if you need me.
+Moi, c’est Léo. Je suis un petit robot : je calcule avec ce que tu notes, je n’invente rien.	I’m Leo. I’m a small robot: I work things out from what you log, and I never make anything up.
+Le soir, compte ce qu’il reste et tape les nombres. Je note la différence comme {0}. Tu peux aussi me dire « il reste 12 {1} ».	In the evening, count what’s left and type the numbers. I log the difference as {0}. You can also tell me “12 {1} left”.
+Ce que tu jettes le plus : {0}. Prends-en moins à la prochaine commande.	What you throw away most: {0}. Take fewer next time you order.
+À commencer par : {0}.	Start with: {0}.
+Aujourd’hui, mets en avant : {0}. −30 % près de la caisse, avec un petit mot écrit à la main. {1}	Today, push: {0}. 30% off near the till, with a little handwritten sign. {1}
+Tu peux aussi en faire {0} du jour.	You can also make it the {0} of the day.
+{0} : acheté {1}. Pour garder 25 % de marge, vends-le {2}. Pour 35 %, {3}. Compare avec les prix du quartier, et pense à la TVA.	{0}: bought at {1}. To keep a 25% margin, sell it at {2}. For 35%, {3}. Compare with local prices, and remember {TAX}.
+Commence par {0} : seulement {1} % de marge.	Start with {0}: only {1}% margin.
+{0} t’est vendu {1} % plus cher qu’avant : renégocie, ou augmente ton prix.	{0} costs you {1}% more than before: renegotiate, or raise your price.
+Et jette moins : {0} perdus ce mois-ci.	And throw away less: {0} lost this month.
+Salut{0} ! {1}	Hi{0}! {1}
+Tu as {0} produit{1} à voir aujourd’hui.	You have {0} product{1} to look at today.
+!(facultatif)	(optional)
+leo:Léo	Leo
+Ces ventes ne sont pas en euros : je préfère ne rien noter.	For now, NIVO only reads tills that sell in euros. Nothing has been logged.
+ventes:Du	From
+gestion:Le	
+app:!jours	days
+!new	=
+!p	=
+!one	=
+!pour	for
+!et	and
+!ou	or
+!class="xl"	=
+bureau:!j	d
+compte:!changements	changes
+!data-muet	=
+!vs	=
+gestion:!n°	no.
+gestion:!par	by
+gestion:!en	in
+!./en	=
+# les pages : l'appli et l'essai
+Installe NIVO sur ton téléphone	Install NIVO on your phone
+Continuer sans installer	Continue without installing
+Rechercher un produit, une action	Search for a product or an action
+Ctrl K	=
+Léo	Leo
+Assistant NIVO	NIVO assistant
+Terminer	Done
+Valider	OK
+Dates, stock et argent de ton commerce, avec Léo.	Your shop’s dates, stock and money, with Leo.
+Faire connaissance avec Léo	Meet Leo
+Revenir à la question d’avant	Back to the previous question
+Léo, un petit robot en casquette et tablier	Leo, a small robot in a cap and apron
+NIVO, accueil	NIVO, home
+Écrans	Screens
+Ta question	Your question
+Envoyer	Send
+Ta photo	Your photo
+Chiffres du code-barres	Barcode digits
+Ou tape les chiffres	Or type the digits
+Rechercher	Search
+Un produit, un fournisseur, une action	A product, a supplier, an action
+NIVO, la démonstration	NIVO, live demo
+Démonstration	Demo
+, avec un commerce d’exemple	, with an example shop
+La démonstration n’a pas pu s’ouvrir.	The demo couldn’t open.
+L’application, sans compte, avec un commerce d’exemple.	The app, no account needed, with an example shop.
+# la page de présentation
+discover:NIVO, l’application de gestion des commerces alimentaires	NIVO, the app for running a small food shop
+discover:Stock, ventes, équipe et finances : NIVO est l’application de gestion des commerces alimentaires, sur téléphone, tablette et ordinateur. Gratuite pendant la phase d’essai.	Stock, sales, team and money: NIVO is the app for running a small food shop, on your phone, tablet or computer. Free during the trial phase.
+discover:NIVO, un commerce plus simple à gérer	NIVO, a shop that’s easier to run
+discover:L’application de gestion des commerces alimentaires, du stock aux finances.	The app for running a small food shop, from stock to money.
+discover:L’accueil de NIVO sur un téléphone	The NIVO home screen on a phone
+discover:Produit	Product
+discover:Commerces	Shops
+discover:À propos	About
+discover:Se connecter	Log in
+discover:Essayer NIVO	Try NIVO
+discover:Menu	=
+discover:Un commerce plus simple à gérer.	A shop that’s easier to run.
+discover:NIVO sur un ordinateur : la valeur du stock, les recettes du mois, les produits à traiter et les alertes.	NIVO on a computer: stock value, this month’s sales, products to deal with and alerts.
+discover:L’accueil de NIVO : 23,82 € à récupérer sur 4 produits.	The NIVO home screen: £23.82 to save on 4 products.
+discover:Commencer	Start
+discover:Essaie directement sur l’écran.	Try it right here on the screen.
+discover:À traiter.	To deal with.
+discover:Les produits proches de leur date apparaissent en premier.	Products close to their date come first.
+discover:Stock.	=
+discover:Les quantités, la valeur et les dates de tous tes produits.	Quantities, value and dates for everything you sell.
+discover:Le stock : 227 unités, 256,33 € au prix d’achat, et chaque produit avec sa date, du plus urgent au moins urgent.	Stock: 227 units, £256.33 at cost, and every product with its date, most urgent first.
+discover:Scan.	=
+discover:Plus de 4 millions de	More than 4 million
+discover:codes-barres	barcodes
+discover:reconnus.	recognised.
+discover:Lait frais 1 L. Produit reconnu. Vérifie. Il reste à mettre la date.	Fresh milk 1 L. Product recognised. Check it. Still needed: the date.
+discover:Ventes.	Sales.
+discover:Scanne les articles vendus, ou importe le fichier de ta caisse.	Scan what you’ve sold, or import the file from your till.
+discover:4 vendus ? 2 laits, 1 paquet de pâtes et 1 jus d’orange, à vérifier avant de tout noter.	4 sold? 2 milks, 1 pasta and 1 orange juice, to check before logging it all.
+discover:Finances.	Money.
+discover:Tes recettes, tes dépenses et ton résultat estimé, mois par mois.	Your sales, your expenses and your estimated result, month by month.
+discover:Page montrée	Page shown
+discover:Bilan	Report
+discover:Achats	Purchases
+discover:Dépenses	Expenses
+discover:Marges	Margins
+discover:Le bilan de janvier : 1 167,30 € de résultat estimé, avant impôts, et les recettes de chaque jour.	January’s report: £1,167.30 estimated result, before tax, and the sales for each day.
+discover:Équipe.	Team.
+discover:Tes employés gèrent les produits, sans voir les montants.	Your staff handle the products, without seeing the money.
+discover:Toi	You
+discover:Ton employé	Your employee
+discover:Côté patron : 23,82 € à récupérer, 4 produits.	Owner’s view: £23.82 to save, 4 products.
+discover:Côté employé : 4 produits à traiter, sans aucun montant.	Employee’s view: 4 products to deal with, no amounts shown.
+discover:Léo.	Leo.
+discover:L’assistant répond à partir de ce que tu as noté.	The assistant answers from what you’ve logged.
+discover:Deux questions à Léo : ce qui périme bientôt, et la recette du mois. Il répond avec les chiffres du commerce.	Two questions for Leo: what expires soon, and this month’s sales. The answers come from the shop’s own figures.
+discover:Commerces.	Shops.
+discover:Les rayons s’adaptent à ton activité.	Sections that fit your trade.
+discover:Épicerie	Convenience store
+discover:Fast-food	Fast food
+discover:Restaurant	=
+discover:Boulangerie	Bakery
+discover:Café	=
+discover:Boucherie	Butcher
+discover:Primeur	Greengrocer
+discover:Fromagerie	Cheese shop
+discover:Traiteur	Deli and catering
+discover:Le stock dans NIVO, réglé pour : Épicerie.	Stock in NIVO, set up for: Convenience store.
+discover:À propos.	About.
+discover:NIVO est conçu pour les commerçants indépendants. L’application est en phase d’essai.	NIVO is made for independent shopkeepers. The app is in its trial phase.
+discover:Prix	Price
+discover:Gratuit pendant l’essai, sans carte bancaire	Free during the trial, no card needed
+discover:Appareils	Devices
+discover:Téléphone, tablette, ordinateur	Phone, tablet, computer
+discover:Installation	Set-up
+discover:Depuis le navigateur, sans téléchargement	From your browser, nothing to download
+discover:Hors connexion	Offline
+discover:Oui, l’envoi reprend avec le réseau	Yes, it syncs when you’re back online
+discover:Données	Data
+discover:Hébergées à Paris,	Hosted in Paris,
+discover:effaçables à tout moment	delete it any time
+discover:Stock	=
+discover:Estimé d’après tes saisies, sans lien avec la caisse	Estimated from what you log, not linked to your till
+discover:Dates	=
+discover:À toujours vérifier sur l’emballage	Always check them on the packaging
+discover:Captures	Screenshots
+discover:Écrans de l’application, commerce d’exemple	Real app screens, example shop
+discover:Léo, l’assistant de NIVO, te salue.	Leo, the NIVO assistant, waving hello.
+discover:Essaie NIVO avec tes propres produits.	Try NIVO with your own products.
+discover:Pied de page	Footer
+discover:Tes données	Your data
+discover:nivocorporation@gmail.com	=
+discover:Site édité par NIVO. Hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Noms des produits : Open Food Facts et ses bases sœurs, licence ODbL.	Published by NIVO. Hosted by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Product names: Open Food Facts and its sister databases, ODbL licence.
+discover:English	Français
+# la page « Tes données »
+en-privacy:NIVO : tes données	NIVO: your data
+en-privacy:Ce que NIVO garde, où, pourquoi, et comment tout effacer.	What NIVO keeps, where, why, and how to delete it all.
+en-privacy:Revenir à NIVO	Back to NIVO
+en-privacy:Tes données	Your data
+en-privacy:Mis à jour le 28 décembre 2026.	Updated 28 December 2026.
+en-privacy:NIVO garde seulement ce qu’il faut pour suivre ton stock et ton argent. Pas de publicité, pas de pistage, rien n’est vendu.	NIVO only keeps what it needs to track your stock and your money. No ads, no tracking, nothing is sold.
+en-privacy:Ce que NIVO garde	What NIVO keeps
+en-privacy:Ton compte	Your account
+en-privacy:Ton adresse e-mail. Si tu passes par Google : aussi ton nom et ta photo de profil, que Google transmet. NIVO ne voit jamais ton mot de passe.	Your email address. If you use Google: also your name and profile photo, which Google passes on. NIVO never sees your password.
+en-privacy:Ton commerce	Your business
+en-privacy:Ton prénom, le nom et le type de ton commerce.	Your first name, and your business’s name and type.
+en-privacy:Ce que tu notes	What you log
+en-privacy:Produits, dates, quantités, prix, recettes, dépenses, commandes, et les photos de tes tickets.	Products, dates, quantities, prices, sales, expenses, orders, and photos of your receipts.
+en-privacy:Tes fournisseurs	Your suppliers
+en-privacy:Le nom, le téléphone, le mail et le jour de passage que tu écris.	The name, phone number, email and delivery day you enter.
+en-privacy:Ton équipe	Your team
+en-privacy:Le prénom de chaque employé, et qui a noté quoi. Les prix et les recettes ne leur sont jamais envoyés.	Each employee’s first name, and who logged what. Prices and sales are never sent to them.
+en-privacy:Ta caisse, si tu la relies	Your till, if you connect it
+en-privacy:Son nom, et ce qu’elle a encaissé chaque jour, sur ton appareil seulement. Jamais les cartes ni les noms de tes clients.	Its name and what it took each day, on your device only. Never your customers’ cards or names.
+en-privacy:À quoi ça sert	What it’s for
+en-privacy:À faire marcher l’appli : te prévenir avant les dates, compter ton stock, retrouver ton commerce sur tous tes appareils. À rien d’autre.	Making the app work: warning you before dates run out, counting your stock, finding your shop on all your devices. Nothing else.
+en-privacy:Où c’est gardé	Where it’s kept
+en-privacy:Sur ton appareil	On your device
+en-privacy:Pour marcher sans internet. NIVO n’utilise pas de cookies publicitaires. Si tu relies ta caisse, un cookie technique garde la clé qui permet de la lire. Il est effacé quand tu ne la relies plus, ou quand tu te déconnectes.	So it works without internet. NIVO uses no advertising cookies. If you connect your till, a technical cookie keeps the key used to read it. It’s deleted when you disconnect the till or log out.
+en-privacy:En ligne, si tu as un compte	Online, if you have an account
+en-privacy:Dans une base de données à Paris, chez l’hébergeur Supabase. Les échanges sont chiffrés. Chaque commerce est séparé : aucun ne peut lire les données d’un autre.	In a database in Paris, hosted by Supabase. Connections are encrypted. Each shop is separate: none can read another’s data.
+en-privacy:Qui d’autre intervient	Who else is involved
+en-privacy:Supabase	=
+en-privacy:Garde la base et les comptes. Voit ton adresse internet (IP) quand l’appli se connecte.	Keeps the database and accounts. Sees your internet (IP) address when the app connects.
+en-privacy:Brevo	=
+en-privacy:Envoie l’e-mail avec ton code. Voit donc ton adresse e-mail.	Sends the email with your code, so it sees your email address.
+en-privacy:Cloudflare	=
+en-privacy:Héberge les pages de l’appli. Voit ton adresse internet (IP) quand tu l’ouvres. Si tu relies ta caisse, ses ventes passent par lui, mais NIVO n’y garde rien.	Hosts the app’s pages. Sees your internet (IP) address when you open it. If you connect your till, its sales pass through Cloudflare, but NIVO keeps nothing there.
+en-privacy:Google	=
+en-privacy:Seulement si tu choisis « Continuer avec Google ».	Only if you choose “Continue with Google”.
+en-privacy:SumUp, Square ou Zettle	SumUp, Square or Zettle
+en-privacy:Seulement si tu relies ta caisse. NIVO lit tes ventes : il ne peut ni encaisser, ni rembourser. Tu peux arrêter quand tu veux.	Only if you connect your till. NIVO reads your sales: it can’t take payments or give refunds. You can stop whenever you like.
+en-privacy:Open Food Facts	=
+en-privacy:Quand tu scannes un produit que NIVO ne connaît pas, son code-barres est cherché dans cette base libre. Elle ne reçoit que le code, pas qui le demande.	When you scan a product NIVO doesn’t know, its barcode is looked up in this open database. It only receives the code, not who is asking.
+en-privacy:Certaines de ces sociétés, comme Cloudflare, Google ou Supabase, sont américaines.	Some of these companies, such as Cloudflare, Google and Supabase, are American.
+en-privacy:L’appareil photo et le micro	Camera and microphone
+en-privacy:Les codes-barres sont lus dans ton téléphone : aucune image n’est envoyée. Quand tu parles à Léo, c’est ton téléphone ou ton navigateur qui transforme ta voix en texte, et il peut passer par Apple ou Google. NIVO n’enregistre pas ta voix.	Barcodes are read on your phone: no image is sent. When you talk to Leo, your phone or browser turns your voice into text, and may use Apple or Google to do it. NIVO doesn’t record your voice.
+en-privacy:Combien de temps	How long
+en-privacy:Tant que tu gardes ton compte. Quand tu l’effaces, ton commerce, tes chiffres et tes photos en ligne sont supprimés. Les journaux techniques et copies de secours des hébergeurs peuvent rester un peu plus longtemps chez eux.	For as long as you keep your account. When you delete it, your shop, figures and photos online are deleted. The hosts’ technical logs and backups may stay with them a little longer.
+en-privacy:Si un employé s’en va, ce qu’il a noté reste dans le commerce, avec son prénom sur les appareils du patron.	If an employee leaves, what they logged stays with the shop, with their first name on the owner’s devices.
+en-privacy:Ce que tu peux faire toi-même	What you can do yourself
+en-privacy:Voir et récupérer tes données	See and download your data
+en-privacy:Profil, puis « Sauvegarder mes données ».	Profile, then “Back up my data”.
+en-privacy:Corriger	Correct it
+en-privacy:Chaque produit, chaque montant et « Mon commerce » se modifient dans l’appli.	Every product, every amount and “My business” can be changed in the app.
+en-privacy:Tout effacer	Delete everything
+en-privacy:Profil, « Mon compte », puis « Effacer mon compte ».	Profile, “My account”, then “Delete my account”.
+en-privacy:Une question ?	A question?
+en-privacy:Pour toute question ou demande sur tes données, écris à NIVO :	For any question or request about your data, write to NIVO:
+en-privacy:nivocorporation@gmail.com	=
+en-privacy:. NIVO est en phase d’essai.	. NIVO is in its trial phase.
+en-privacy:Tu peux aussi saisir la CNIL, sur	You can also contact the French data protection authority, at
+en-privacy:cnil.fr	=
+en-privacy:.	=
+# le programme de la page de présentation
+site:L’accueil de NIVO : 23,82 € à récupérer sur 4 produits.	The NIVO home screen: £23.82 to save on 4 products.
+site:L’accueil : 15,72 € à récupérer, 1 produit déjà vu.	Home screen: £15.72 to save, 1 product already checked.
+site:L’accueil : 15,72 € à récupérer, 2 produits déjà vus.	Home screen: £15.72 to save, 2 products already checked.
+site:L’accueil : 10,22 € à récupérer, 3 produits déjà vus.	Home screen: £10.22 to save, 3 products already checked.
+site:Les 4 produits sont traités. Il reste le jambon remisé à vendre.	All 4 products are done. The marked-down ham is left to sell.
+site:1 sur 4. Yaourt nature x4, dernier jour. Vendu, remisé ou jeté ?	1 of 4. Plain yoghurt x4, last day. Sold, marked down or thrown away?
+site:Vendu : 6	Sold: 6
+site:2 sur 4. Jambon blanc, demain.	2 of 4. Sliced ham, tomorrow.
+site:Remiser −30 %	Mark down 30%
+site:3 sur 4. Salade en sachet, demain.	3 of 4. Bagged salad, tomorrow.
+site:Vendu : 5	Sold: 5
+site:4 sur 4. Crème fraîche, dans 2 jours.	4 of 4. Double cream, in 2 days.
+site:Vendu : 4	Sold: 4
+site:8,10 € sauvés.	£8.10 saved.
+site:Remisé à −30 %.	Marked down 30%.
+site:5,50 € sauvés.	£5.50 saved.
+site:3,92 € sauvés.	£3.92 saved.
+site:Recommencer	Start again
+site:La page « {0} » de NIVO.	The “{0}” page in NIVO.
+site:Le stock dans NIVO, réglé pour : {0}.	Stock in NIVO, set up for: {0}.
+site:DOMContentLoaded	=
+site:0px 0px -8% 0px	=
+site:main .p, .fin .p	=
+site:translateX(26px)	=
+site:.pages button	=
+site:.met button	=
+site:translate3d(0,{0}px,0)	=
+site:translate3d({0}px,0,0)	=
+site:{0}-petit.webp 1240w,{1}.webp 2240w	=
+site:vitrine/en/{0}-sombre.webp	=
+site:vitrine/en/{0}-clair.webp	=
+site:vitrine/en/{0}-{1}.webp	=
+site:vitrine/en/grand{0}-sombre	=
+!vitrine/en/metier-	=
+# défaire ce qui vient d'être fait (le bandeau), à ne pas confondre avec « Annuler » dans un formulaire
+site:Annuler	Undo

@@ -30,10 +30,23 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `wrangler.jsonc`, `.assetsignore`, `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare |
 | `decouvrir.html`, `vitrine/` | le site qui présente NIVO (`/decouvrir`) : une page, son petit programme (`vitrine/site.js`, le mouvement seulement) et ses images, à part de l'appli. Images refaites par `outils/vitrine/images.js`, `webp.py` puis `partage.js`, à relancer si l'appli change de visage |
 | `demo.html`, `demo.js` | la démonstration en libre accès (`/demo`) : la même appli sans compte, avec un commerce d'exemple, dans une mémoire à part qui s'efface avec l'onglet. `demo.html` est fabriqué par `outils/version.js`, ne pas le modifier à la main |
+| `en.html`, `try.html`, `discover.html`, `en-privacy.html`, `en/`, `sw-en.js`, `vitrine/site-en.js` | la version anglaise (`/en`, `/try`, `/discover`) : **fabriquée** à partir de la française par `outils/version.js`, ne jamais la modifier à la main. Voir « La version anglaise » |
 | `aide.js`, `donnees.html` | « Un souci ? », et la page sur les données personnelles (à relire dès qu'une donnée nouvelle est gardée) |
 | `scanner.js`, `produits.js`, `base/` | codes-barres et noms des produits |
 | `installe.js`, `sw.src.js`, `manifest.webmanifest` | installation, hors connexion, mises à jour |
 | `leo.js`, `img/` | la mascotte |
+
+## La version anglaise
+
+Elle est fabriquée à partir des fichiers français, à chaque `node outils/version.js`. Les deux versions partagent le même compte et les mêmes données sur l'appareil.
+
+- `outils/anglais/textes.txt` : le dictionnaire, « français, tabulation, anglais ». Un texte français ajouté ou changé sans son anglais arrête la fabrication et donne la liste de ce qui manque.
+- `outils/anglais/garde.txt` : les petits mots techniques qui ne se traduisent pas.
+- `outils/anglais/questions.txt` et `outils/anglais/ecrits/` : ce que Leo comprend en anglais.
+- `outils/anglais/retouches.js` : les endroits où traduire ne suffit pas (pluriels, dates, montants).
+- `outils/anglais/region.js` : £, $ ou €, 27/12/26 ou 12/27/26, VAT, GST ou sales tax. Choisi d'après le fuseau horaire de l'appareil, réglable dans « My business ».
+- Images du site : `NIVO_LANGUE=en node outils/vitrine/images.js <dossier>`, puis `NIVO_LANGUE=en python3 outils/vitrine/webp.py <dossier>` et `NIVO_LANGUE=en node outils/vitrine/partage.js`.
+- Essais : `outils/mots_anglais.js` (sans navigateur) et `outils/essai_anglais.js` (à l'écran, Londres et New York).
 
 ## Licences des éléments repris
 - `base/` : Open Food Facts et ses bases sœurs, licence ODbL (voir `base/LISEZMOI.txt`). Fabriqué par `outils/produits.py` puis `outils/mots.js`.
@@ -59,4 +72,5 @@ Essais : `node outils/relais.mjs` (sans navigateur) et `node outils/liaison.js` 
 - `serveur/03-equipe.sql` : l'équipe, à coller une fois après la deuxième (codes d'invitation, retrait d'un employé, prix posés par la base sur ce que note un employé). Sans elle, tout marche sauf « Mon équipe », qui le dit.
 - `serveur/04-achats.sql` : quatre cases en plus, à coller une fois après la troisième (catégorie et moyen de paiement d'un achat, mail d'un fournisseur, nombre de tickets du jour). Sans elle, ces quatre-là restent sur l'appareil, « Mon compte » le dit, et tout part le jour où la base les a. `ligne.js` le vérifie tout seul.
 - `serveur/05-commerces.sql` : accepter les autres commerces que l'épicerie et le fast-food, à coller une fois après la quatrième. Sans elle, le vrai métier reste sur l'appareil, les autres appareils affichent le plus proche, « Mon compte » le dit, et tout part le jour où la base l'accepte.
+- `serveur/06-taxes.sql` : accepter les taux de taxe des autres pays, à coller une fois après la cinquième. Sans elle, un taux étranger reste sur l'appareil.
 - `serveur/essais.js` (accès entre commerces, employés, DLC) et `outils/compte.js` (écran) : seulement sur un Supabase d'essai local, lancé avec `supabase start`.

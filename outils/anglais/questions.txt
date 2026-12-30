@@ -1,0 +1,122 @@
+# Ce que Leo reconnaît : fichier, l'expression française, l'anglaise. Pas de traduction mot à mot : on y met ce qu'un commerçant anglophone dirait.
+cerveau	/\bdepens\w*|\bcharges?\b|\bfrais (?:fixes|du mois)\b/	/\bexpenses?\b|\boutgoings?\b|\boverheads?\b|\bspend(?:ing)?\b|\bspent\b|\brunning costs?\b/
+cerveau	/\b(bilan|resume|point|recap\w*)\b.*\b(semaine|7 jours)\b/	/\b(?:summar\w*|recap\w*|report|round ?up|overview)\b.*\b(?:week\w*|7 days)\b|\bweekly (?:summary|report|recap)\b|^how (?:was|is|did|am|are)\b(?!.*\b(?:much|many)\b).*\bweek\b/
+cerveau	/\b(plus gros\w*|plus grand\w*|principal\w*|top|le plus|plus (?:elevee?s?|importante?s?|cheres?))\b/	/\b(biggest|largest|highest|top|main|most)\b/
+cerveau	/\b(evolu\w*|augment\w*|baiss\w*|monte\w*|compar\w*|par rapport|mois dernier)\b/	/\b(chang\w*|increas\w*|decreas\w*|up or down|(?:go(?:ne|ing)?|went) (?:up|down)|r[io]s\w*|compar\w*|versus|vs|last month)\b/
+cerveau	/\b(a payer|impaye\w*|je dois (?:combien|a qui)|combien (?:je )?dois|dettes?|factures?)\b/	/\b(to pay|unpaid|outstanding|overdue|do i owe|i owe|debts?|bills?|invoices?)\b/
+cerveau	/\b(ajoute|note|enregistre|comment)\b/	/\b(add|log|record|save|how (?:do i|can i|to))\b(?! (?:owe|have to pay))/
+cerveau	/\b(prix|fournisseurs?)\b.*\b(augment\w*|hausses?|mont\w*|grimp\w*)\b|\bhausses?\b.*\bprix\b|\b(augment\w*|plus cher)\b.*\bprix\b/	/\b(prices?|suppliers?)\b.*\b(increas\w*|(?:go(?:ne|ing)?|went) up|r[io]s\w*|hikes?|higher|more expensive)\b|\b(increas\w*|hikes?|rises?|gone up|went up)\b.*\bprices?\b|\bprice (?:increases?|rises?|hikes?)\b/
+cerveau	/\b(combien|total|montant)\b.*\b(depens\w*|paye|sorti)\b|\b(?:mes|quelles? (?:sont )?(?:mes|les)) (?:depenses|charges)\b|\bdepenses? (?:du|de ce|ce) mois\b/	/\b(how much|total|amount)\b.*\b(spen[dt]\w*|expenses?|paid|outgoings?)\b|\b(?:my|what are (?:my|the)) (?:expenses|outgoings|overheads|spending)\b|\bexpenses? (?:for |of )?(?:this|the) month\b/
+cerveau	/\b(produits?|articles?|marchandises?)\b.*\b(cout\w*|chers?|cheres?)\b|\bcout\w*\b.*\b(le plus|cher)\b/	/\b(products?|items?|goods)\b.*\b(costs?|expensive|priciest|dearest)\b|\bcosts?\b.*\bmost\b|\bmost expensive\b/
+cerveau	/\b(valeur|vaut|valoris\w*)\b.*\bstock\b|\bstock\b.*\b(vaut|valeur)\b|\bcombien\b.*\bd'argent\b.*\bstock\b/	/\b(value|worth|valu\w*)\b.*\bstock\b|\bstock\b.*\b(worth|value|valued)\b|\bhow much\b.*\b(?:money|cash)\b.*\bstock\b/
+cerveau	/\b(marges?|rentab\w*|benefices?|resultat|gagne\w*|il me reste|profit\w*|je m'en sors)\b/	/\b(margins?|profit\w*|earn\w*|bottom line|left over|make money|making money|losing money|(?:did|do|have|'ve) (?:i|we) (?:make|made)(?! (?:less|an?|the|sure|my)\b)|i(?:'ve)? made|breaking even)\b/
+cerveau	/\bmarge\b.*\b(produit|par article)\b/	/\bmargin\b.*\b(products?|per item|each item)\b/
+cerveau	/\bmarge\b.*\b(produit|article)|\bproduits?\b.*\brentab/	/\bmargins?\b.*\b(products?|items?)|\bproducts?\b.*\bprofitab|\bmost profitable\b/
+cerveau	/chiffre d'affaires?|\bca\b(?! va)|\brecettes?\b|\bencaiss\w*/	/\bturnover\b|\brevenue\b|\btakings?\b|^(?!.*\bhow many\b).*\bsales\b/
+cerveau	/\b(economis\w*|sauve[rsz]?|evite\w* de (?:perdre|jeter)|pertes? evitees?)\b|\b(nivo|tu|appli|t'as|m'as)\b.*\b(rapport\w*|sert|servi|fait gagner)\b/	/\b(sav(?:e|ed|ing|ings)|avoid\w* (?:losing|wasting|throwing)|waste avoided|rescued)\b|\b(nivo|you|app)\b.*\b(worth it|br(?:ing|ought)\w* me|earn\w* me)\b/
+cerveau	/\b(comment|sauvegard\w*)\b/	/\b(how (?:do|can|to|should)|back ?up\w*|save (?:my|the) data|sales?)\b/
+cerveau	/\bmois\b/	/\bmonth\b/
+cerveau	/je jette trop (?:de |d')(.+?)[ .!?]*$/	/(?:throw(?:ing)?|wast(?:e|ing)|bin(?:ning)?)(?: away)? too (?:much|many) (.+?)(?: away)?[ .!?]*$/
+cerveau	/\b(quoi|qu'est-ce|que|quels?)\b.*\b(racheter|recommander|commander|reapprovisionner|presque fini|epuises?)\b/	/\b(what|which|anything|do i need)\b.*\b(re-?order|order|restock|buy|running (?:low|out)|run(?:s)? out|out of stock|almost out)\b/
+cerveau	/\bjet\w*\b.*\ble plus\b|\ble plus\b.*\b(jet\w*|pertes?)\b/	/\b(?:thr[eo]w\w*|bin\w*|wast\w*)\b.*\bmost\b|\bmost\b.*\b(?:thr[eo]w\w*|binn\w*|wast\w*)\b/
+cerveau	/\b(resume|bilan|mon activite|mes performances?|mes finances|mes comptes|j'en suis|mes chiffres)\b/	/\b(summary|overview|report|recap|my activity|my performance|my finances|my accounts|my figures|my numbers|how am i doing|how are we doing|how(?:'s| is) (?:my )?business|how are things)\b/
+cerveau	/\bhier\b/	/\byesterday\b/
+cerveau	/avant[- ]hier/	/day before yesterday/
+cerveau	/\bcombien\b.*\b(vendus?|ventes?|utilises?|jetes?)\b/	/\b(?:how (?:much|many)|what)\b.*\b(sold|sell|sales?|used?|thr[eo]wn?|binned|wasted)\b/
+cerveau	/\bcombien\b.*\b(vendus?|vendu|ventes?)\b|\b(analyse|voir) (?:mes )?ventes\b/	/\bhow (?:much|many)\b.*\b(sold|sell|sales?)\b|\b(?:analy[sz]e|see|show)(?: me)? (?:my )?sales\b|\bbest ?sellers?\b|\bwhat sells\b/
+reponses	/^(?:boissons?|viandes?|epicerie|emballages?|boucherie|boulangerie|primeurs?|grossiste|marche|fournisseurs?|frais|fruits?|legumes?|distribution|france|maison|sarl|mois|jours?|achats?|produits?|service|cash|super|chez|pour|avec|dans|plus)$/	/^(?:drinks?|meats?|grocer(?:y|ies)|packaging|butchers?|bakery|bakers?|greengrocers?|wholesalers?|wholesale|market|suppliers?|fresh|fruits?|veg(?:etables)?|distribution|foods?|company|limited|month|days?|purchases?|products?|service|cash|super|shop|store|direct|from|with|into|more|this|that|have|much)$/
+reponses	/\b(?:envoi\w*|envoy\w*|prepar\w*|fai[st]|faire|pass\w*|lance\w*)\b.{0,12}\bcommandes?\b|^(?:je veux |je voudrais |peux-tu |tu peux )?command(?:e[rz]?) (?:a|chez) /	/\b(?:send\w*|prepar\w*|mak\w*|do|place|start|creat\w*)\b.{0,12}\borders?\b|^(?:i want to |i'd like to |can you |could you )?order from /
+reponses	/\b(?:comment|combien)\b/	/\bhow\b/
+reponses	/ (?:a|chez) /	/ from /
+reponses	/^\S*command\S* \d/	/^\S*order\S* \d/
+reponses	/\b(?:qui (?:me |nous )?(?:livre|vend|fournit|amene)|(?:chez qui|quel fournisseur)\b.*?\b(?:achet\w*|prend\w*|command\w*|pour|livre|vend))\s+(?:l[ea]s? |l'|du |des |de la |de l'|mes |mon |ma )(.+)$/	/\b(?:who (?:supplies|delivers|sells|brings|provides)(?: me| us)?|(?:who|which supplier|where) (?:do|did|can) (?:i|we) (?:get|buy|order))\s+(?:the |my |our |some )?(?!(?:tomorrow|today|on|next|this|\w+day)\b)(.+?)(?: from)?$/
+reponses	/\bqui\b.{0,12}\b(?:livre\w*|pass\w*|vien\w*)\b|\blivraisons? (?:de |d'|du )?(?:demain|aujourd'hui|\w+di)\b|\bqui me livre\b/	/\bwho\b.{0,12}\b(?:deliver\w*|com(?:es|ing)|visit\w*)\b|\bdeliver(?:y|ies) (?:for |on )?(?:tomorrow|today|\w+day)\b|\bwhat deliver(?:y|ies)\b/
+reponses	/\bdemain\b/	/\btomorrow\b/
+reponses	/\baujourd'hui\b/	/\btoday\b/
+reponses	/tous les jours|chaque jour/	/every ?day|daily/
+reponses	/\b(?:numero|telephone|tel|appel\w*|mail|e-mail|email|contact\w*|coordonnees|joindre|ecri\w*)\b/	/\b(?:number|phone|telephone|tel|call|ring|mail|e-mail|email|contact\w*|details|reach|write)\b/
+reponses	/\bfacture/	/\b(?:bills?|invoices?)\b/
+reponses	/\b(?:quand|quels? jours?)\b.*\b(?:livr\w*|pass\w*|vien\w*|arriv\w*)\b|\bjours? de livraison\b/	/\b(?:when|(?:what|which) days?)\b.*\b(?:deliver\w*|com(?:e|es|ing)|visit\w*|arriv\w*)\b|\bdelivery days?\b/
+reponses	/\bavant[- ]hier\b/	/\bday before yesterday\b/
+reponses	/\bhier\b/	/\byesterday\b/
+reponses	/\bsemaine (?:derniere|passee|d'avant|precedente)\b/	/\b(?:last|previous) week\b/
+reponses	/\bcette semaine\b/	/\bthis week\b/
+reponses	/\bce mois\b/	/\bthis month\b/
+reponses	/\bcette annee\b/	/\bthis year\b/
+reponses	/\ban(?:nee)? (?:derniere?|passee?|d'avant|precedente?)\b/	/\b(?:last|previous) year\b/
+reponses	/\bmois (?:dernier|passe|d'avant|precedent)\b/	/\b(?:last|previous) month\b/
+reponses	/\b(?:loyers?)\b/	/\brent\b/
+reponses	/\b(?:electricite|edf|gaz|energie)\b/	/\b(?:electric\w*|gas|energy|power|water|utilities)\b/
+reponses	/\b(?:salaires?|personnel|paies?)\b/	/\b(?:wages?|salar(?:y|ies)|staff|payroll)\b/
+reponses	/\b(?:telephone|internet|forfait)\b/	/\b(?:phones?|telephone|internet|broadband|mobile)\b/
+reponses	/\bassurances?\b/	/\binsurance\b/
+reponses	/\b(?:impots?|taxes?)\b/	/\b(?:tax\w*|rates)\b/
+reponses	/\b(?:materiel|entretien|reparations?)\b/	/\b(?:equipment|maintenance|repairs?)\b/
+reponses	/\b(?:transports?|essence|carburant|parking)\b/	/\b(?:transport|fuel|petrol|diesel|parking)\b/
+reponses	/\bviandes?\b/	/\bmeats?\b/
+reponses	/\bboissons?\b/	/\b(?:drinks?|beverages?)\b/
+reponses	/\bepiceries?\b/	/\bgrocer(?:y|ies)\b|\bdry goods\b/
+reponses	/\bemballages?\b/	/\bpackaging\b/
+reponses	/\b(?:produits? frais|(?:en|de|du) frais)\b(?! fixe)/	/\b(?:fresh|chilled) (?:food|products?|goods|produce)\b/
+reponses	/\b(?:fruits?|legumes?)\b/	/\b(?:fruits?|veg(?:etables)?|produce)\b/
+reponses	/\bfromages?\b/	/\bcheeses?\b/
+reponses	/\b(?:depens\w*|achet\w*|achats?|paye\w*|coute\w*|factures?|commande\w*)\b/	/\b(?:spen[dt]\w*|b(?:uy|ought)\w*|purchas\w*|pa(?:y|id)|costs?|bills?|invoices?|order\w*)\b/
+reponses	/\b(?:combien|quel(?:le)?s?|total|montant|c'est quoi|dis|donne|mes|mon|ma)\b/	/\b(?:how (?:much|many)|what|total|amount|tell|give|show|my)\b/
+reponses	/\bprix\b/	/\bprices?\b/
+reponses	/\b(?:dois|doit|a payer|impayes?|reste a|en retard)\b/	/\b(?:owe\w*|to pay|unpaid|outstanding|overdue|late)\b/
+reponses	/\bcombien\b.*\b(?:chez|a)\b/	/\bhow much\b.*\b(?:from|at|to|with)\b/
+reponses	/\bfournisseurs?\b/	/\bsuppliers?\b/
+reponses	/\b(?:plus (?:gros|grand|important)s?|principa\w*|le plus|classement|top)\b/	/\b(?:biggest|largest|main|top|most|rank\w*)\b/
+reponses	/\b(?:cher|prix)\b/	/\b(?:expensive|cheap\w*|prices?)\b/
+reponses	/\bchez qui\b.*\b(?:le plus|depens\w*)\b/	/\b(?:who|where|which supplier)\b.*\bspen[dt]\b.*\bmost\b/
+reponses	/\b(?:reste|stock|prix)\b/	/\b(?:left|stock|prices?|remain\w*)\b/
+reponses	/\b(?:repartition|par categories?|quelles? categories?)\b/	/\b(?:breakdown|split|(?:by|per) categor(?:y|ies)|which categor(?:y|ies))\b/
+reponses	/\bdepenses?\b/	/\bexpenses?\b/
+reponses	/\b(?:ticket|panier|commande) moyenn?e?\b|\bcombien\b.*\b(?:depense|laisse|paye)\b.*\b(?:un |par |chaque )?clients?\b|\bcombien de (?:tickets?|clients?|couverts?)\b/	/\baverage (?:spend|basket|order|sale|receipt|ticket|check|transaction)\b|\bhow much\b.*\bcustomers?\b.*\b(?:spend|pay|leave)\b|\bhow many (?:receipts?|tickets?|customers?|clients?|covers?|transactions?)\b/
+reponses	/\bcombien de (?:tickets?|clients?|couverts?)\b/	/\bhow many (?:receipts?|tickets?|customers?|clients?|covers?|transactions?)\b/
+reponses	/\bfood ?cost\b|\bcout (?:des )?(?:matieres?|marchandises?)\b|\bratio matieres?\b/	/\bfood ?cost\b|\bcost of (?:goods|sales|food)\b|\bcogs\b/
+reponses	/\bseuil\b|\bpoint mort\b|\bcombien\b.*\b(?:reste|faut|manque|dois)\b.*\b(?:encaisser|vendre|faire|gagner)\b(?!.*\b(?:prix|marge|stock)\b)/	/\bbreak ?-?even\b|\bhow much\b.*\b(?:need|have|left|must|more)\b.*\b(?:take|sell|make|earn|bring in)\b(?!.*\b(?:price|margin|stock)\b)/
+reponses	/\btva\b/	/\b(?:vat|gst|sales tax)\b/
+reponses	/\b(?:combien|dois|doit|payer|reverser|estim\w*|montant|ma tva)\b/	/\b(?:how much|owe|do i|pay|due|estim\w*|amount|my (?:vat|gst|sales tax))\b/
+reponses	/\b(?:comment|taux|c'est quoi)\b/	/\b(?:how (?:do|can|to|does)|rates?|what(?:'s| is) (?:vat|gst|sales tax))\b/
+reponses	/\b(?:meilleurs?|plus (?:forts?|gros|calmes?|faibles?|creux)|pires?)\b.*\bjours?\b|\bquels? jours?\b.*\b(?:vends?|marche|encaisse|gagne|travaille|fort|mieux|monde|calme|creux)\b|\bjours? les? plus\b/	/\b(?:best|busiest|strongest|quietest|slowest|worst|weakest|calmest)\b.*\bdays?\b|\b(?:which|what) days?\b.*\b(?:sell|busy|busiest|best|quiet\w*|make|earn|most|slow\w*)\b/
+reponses	/\b(?:combien|total|depens\w*|coute\w*|paye\w*)\b/	/\b(?:how much|total|spen[dt]\w*|costs?|pa(?:y|id))\b/
+reponses	/\bcomment\b/	/\bhow (?:do|can|to)\b/
+reponses	/\breste\b/	/\bleft\b/
+reponses	/\b(?:fais|gagne|encaisse|recettes?|rentre)\b/	/\b(?:do|make|take|earn|sales|takings)\b/
+reponses	/\d ?(?:€|euros?)/	/[£$€] ?\d|\d ?(?:[£$€]|euros?|pounds?|dollars?|quid)/
+reponses	/\b(?:recettes?|encaiss\w*|gagne\w*|chiffre|ca|rentre\w*|fait|fais)\b/	/\b(?:takings?|sales|took|taken|take|made|make|earn\w*|turnover|revenue|did (?:i|we) do|have (?:i|we) done)\b/
+reponses	/\brecettes?\b/	/\b(?:takings?|sales)\b/
+reponses	/\b(?:vendu\w*|jete\w*|perdu\w*)\b/	/\b(?:sold|thr[eo]wn?|binned|wasted|lost)\b/
+reponses	/\b(?:mieux|moins bien|compar\w*|par rapport|progress\w*|evolu\w*)\b/	/\b(?:better|worse|compar\w*|versus|vs|progress\w*|improv\w*|growing)\b/
+reponses	/\b(?:depens\w*|charges?|prix|fournisseurs?)\b/	/\b(?:spen[dt]\w*|expenses?|prices?|suppliers?)\b/
+reponses	/\brecettes?\b|\bmois (?:dernier|d'avant|passe)\b|\bchiffre\b/	/\b(?:sales|takings?|turnover|revenue)\b|\b(?:last|previous) month\b/
+savoir	/\b(perime\w*|depasse\w*)\b.*\b(vend\w*|mang\w*|serv\w*|utilis\w*|donn\w*|garder)\b|\b(vend\w*|serv\w*|garder|donn\w*)\b.*\b(perime\w*|depasse\w*)\b/	/\b(expired|out of date|gone off|past (?:its|their|the) (?:date|use[- ]by|best[- ]before))\b.*\b(sell|eat|serve|use|give|keep)\b|\b(sell|serve|keep|give|eat|use)\b.*\b(expired|out of date|past (?:its|their|the) (?:date|use[- ]by|best[- ]before)|after the (?:date|use[- ]by|best[- ]before))\b/
+savoir	/\b(dlc|ddm|dluo)\b|difference.*\b(date|consommer|preference)\b|\ba consommer jusqu/	/\b(use[- ]by|best[- ]before|bbe|dlc|ddm)\b|difference.*\bdates?\b/
+savoir	/\b(comment|ou)\b.*\b(scann\w*|photo\w*|garder)\b.*\bfactures?\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(scan\w*|photo\w*|picture|keep)\b.*\b(bills?|invoices?|receipts?)\b/
+savoir	/\b(comment|ou)\b.*\b(scann\w*|code.?barres?)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(scan\w*|bar ?codes?)\b/
+savoir	/\b(comment|ou)\b.*\b(ajout\w*|rentr\w*|enregistr\w*|note\w*|met\w*)\b.*\b(depenses?|loyer|charges?)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(add|enter|log|record|put)\b.*\b(expenses?|rent|overheads?)\b/
+savoir	/\b(import\w*|export\w*|recuper\w*|fichier|csv|excel|charg\w*|reli\w*|connect\w*|synchro\w*|branch\w*)\b.*\b(ventes?|caisse|tpe|z)\b|\b(ventes?|caisse)\b.*\b(fichier|csv|excel|import\w*|automatique\w*)\b/	/\b(import\w*|export\w*|fetch|file|csv|excel|spreadsheet|connect\w*|link\w*|sync\w*|integrat\w*)\b.*\b(sales|till|pos|register|card (?:reader|machine)|z)\b|\b(sales|till|pos|register)\b.*\b(file|csv|excel|import\w*|automatic\w*|connect\w*|link\w*|sync\w*)\b/
+savoir	/\b(comment|ou)\b.*\b(recettes?|caisse|chiffre)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(sales|takings|till|turnover)\b/
+savoir	/\b(comment|ou|je veux|je dois|quoi)\b.*\b(compt\w*|noter?)\b.*\b(ce qu'?il (?:me |m'en )?reste|reste|soir|fin de (?:journee|service)|utilise\w*)\b|^(?:compter|on compte)\b.*\b(reste|soir|frigo)\b|\bcompt\w* (?:le soir|ce qu'?il (?:me )?reste)\b/	/\b(?:how (?:do|can|to|does|should|would)|where|i want to|i need to|should i)\b.*\b(count\w*|log|note)\b.*\b(what(?:'s| is) left|left|evening|end of (?:the )?(?:day|service|shift)|closing|used?)\b|^count(?:ing)?\b.*\b(left|evening|fridge)\b|\bcount\w* (?:in the evening|what(?:'s| is) left)\b/
+savoir	/\b(comment|ou)\b.*\b(command\w*)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(order\w*)\b/
+savoir	/\b(comment|ou|c'est quoi)\b.*\b(tickets?|ticket moyen|nombre de clients?)\b/	/\b(?:how (?:do|can|to|does|should|would)|where|what(?:'s| is| are))\b.*\b(receipts?|average spend|number of customers?)\b/
+savoir	/\b(comment|ou)\b.*\b(class\w*|categories?)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(classif\w*|sort|categor\w*)\b/
+savoir	/\b(comment|ou)\b.*\b(factures?|achats?|fournisseurs?)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(bills?|invoices?|purchases?|suppliers?)\b/
+savoir	/\b(comment|ou|faire|c'est quoi)\b.*\binventaire\b/	/\b(?:how (?:do|can|to|does|should|would)|where|do|what(?:'s| is))\b.*\b(?:stock ?tak\w*|stock ?counts?|inventory|count (?:my |the )?stock)\b/
+savoir	/\b(sauvegard\w*|perdre mes donnees|changer de telephone|nouveau telephone|export\w*|excel|comptable)\b/	/\b(back ?up\w*|lose my data|(?:chang\w*|new|switch\w*) (?:my )?phones?|export\w*|excel|spreadsheet|accountant|bookkeeper)\b/
+savoir	/^(?!.*\bmoins\b).*\b(comment|ou)\b.*\b(note\w*|ajout\w*|enregistr\w*|met\w*|rentr\w*|dire)\b.*\b(ventes?|vendu|pertes?|jete)\b/	/^(?!.*\bless\b).*\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(log|add|record|enter|note|put|tell)\b.*\b(sale|sold|loss|waste|thrown|binned|used)\b/
+savoir	/\b(comment|ou)\b.*\b(ajout\w*|rentr\w*|mettre)\b/	/\b(?:how (?:do|can|to|does|should|would)|where)\b.*\b(add|enter|put)\b/
+savoir	/\b(moins jeter|moins de pertes?|eviter (?:de jeter|les pertes)|trop de pertes?|gaspill\w*|reduire (?:mes |les )?pertes?|jette trop|jeter moins)\b/	/\b(less waste|waste less|(?:avoid|reduc\w*|cut\w*|limit\w*|stop)\b.*\b(?:wast\w*|throw\w*|loss\w*|binning)|too much waste|throw\w* (?:away )?(?:less|too (?:much|many))|wasting)\b/
+savoir	/\b(promo\w*|remise|solde\w*|ecouler|destock\w*|mettre en avant)\b/	/\b(promo\w*|discount\w*|mark ?downs?|clear(?:ing|ance)?|special offers?|push|promote)\b/
+savoir	/\bquel prix\b|\ba combien (?:je )?(?:vend\w*|dois)|\bprix de vente\b|\bfixer\b.*\bprix\b|\bje (?:le |la |les )?vends? (?:a )?combien\b/	/\b(?:what|which) price\b|\bhow much (?:should|do|can|shall) i (?:sell|charge)\b|\b(?:selling|retail) price\b|\b(?:set|fix)\b.*\bprices?\b|\bprice for\b/
+savoir	/\b(augment\w*|amelior\w*|meilleure|monter|plus de)\b.*\b(marge|benefices?|argent|rentab\w*)\b|\bgagner plus\b/	/\b(increas\w*|improv\w*|better|rais\w*|boost\w*|grow|more)\b.*\b(margins?|profits?|money|profitab\w*)\b|\b(?:earn|make) more\b/
+savoir	/\b(attirer|plus de clients?|fideli\w*|plus de monde|faire venir|vendre plus|plus de ventes)\b/	/\b(attract|more customers?|loyal\w*|more people|bring (?:people )?in|sell more|more sales|footfall)\b/
+savoir	/\b(rang\w*|organis\w*|disposition|rotation|premier entre)\b/	/\b(organi[sz]\w*|arrang\w*|tid(?:y|ying)|layout|rotat\w*|first in|fifo|display)\b/
+savoir	/\b(combien|quand|comment)\b.*\bcommander\b|\bfournisseur\b.*\b(negoci\w*|moins cher)\b|\bmoins cher\b/	/\b(how (?:much|many)|when|how)\b.*\border\b|\bsuppliers?\b.*\b(negotiat\w*|cheaper)\b|\bcheap(?:er|est)\b/
+savoir	/\b(tva|impots?|declar\w*|urssaf|loi|legal\w*|norme\w*|hygiene|haccp|controle|temperature|allergenes?)\b/	/\b(vat|gst|tax\w*|declar\w*|hmrc|irs|law|legal\w*|regulations?|rules|hygiene|haccp|inspect\w*|temperatures?|allergens?|food safety)\b/
+savoir	/\b(installer|icone|ecran d'accueil|hors connexion|sans internet|connexion)\b/	/\b(install\w*|icon|home screen|offline|no internet|without internet|connection|wi-?fi)\b/
+savoir	/\b(que sais-tu|que peux-tu|tu sais faire|tu peux faire|aide|aide-moi|tu sers|comment ca marche|mode d'emploi)\b/	/\b(what (?:can|do) you (?:do|know)|can you do|help|what are you for|how does (?:this|it|nivo) work|how do you work|instructions)\b/
+savoir	/^(?:salut|bonjour|bonsoir|coucou|hello|hey|yo)\b.{0,12}$|\bca va\b/	/^(?:hi|hello|hey|good (?:morning|afternoon|evening)|hiya|morning|yo)\b.{0,12}$|\bhow are you\b/
+savoir	/^(?:merci|super|parfait|top|genial|nickel|ok|d'accord)\b.{0,20}$/	/^(?:thanks?(?: you)?|cheers|great|perfect|brilliant|awesome|ok(?:ay)?|cool|nice|lovely|good)\b.{0,20}$/
+savoir	/\b(qui es-tu|t'es qui|ton nom|tu es qui|robot|une ia)\b/	/\b(who are you|your name|what are you|robot|an ai|are you ai)\b/

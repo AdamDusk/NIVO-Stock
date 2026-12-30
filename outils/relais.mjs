@@ -140,6 +140,8 @@ await va('entrer', { f: 'zettle', code: 'bon' }); reponse['oauth.zettle.com'] = 
 r = await va('produit/3017620422003', null, { m: 'GET' }); est('produit trouvé', r.o, { p: { n: 'Nutella Ferrero', v: '400', u: 'g' } });
 est('on se présente, sans adresse personnelle', appels.at(-1)[1].headers['user-agent'].startsWith('NIVO/1.0 (https://') && !/@/.test(appels.at(-1)[1].headers['user-agent']));
 est('produit inconnu', (await va('produit/3017620422010', null, { m: 'GET' })).o, { p: null });
+est('en anglais : le nom anglais, l’eau et les lots', [{ product_name: 'Haricots', product_name_en: 'Baked beans', brands: 'Heinz', quantity: '415 g' }, { product_name: 'Water', brands: 'Volvic', quantity: '6 x 50 cl' }].map(p => nommer(p, 'en')), [{ n: 'Baked beans Heinz', v: '415', u: 'g' }, { n: 'Volvic water x6', v: '50', u: 'cl' }]);
+r = await va('produit/3017620422003?l=en', null, { m: 'GET' }); est('en anglais : on demande le nom anglais', [r.s, /lc=en&/.test(appels.at(-1)[0]), /_fr/.test(appels.at(-1)[0])], [200, true, false]);
 est('trop de demandes', (await va('produit/4006381333931', null, { m: 'GET' })).o, { k: 'trop' });
 est('code pas clair', [(await va('produit/12', null, { m: 'GET' })).s, (await va('produit', null, { m: 'GET' })).s, (await va('produit/abc', null, { m: 'GET' })).s], [400, 400, 404]);
 est('sans compte : pas de recherche en ligne', (await va('produit/3017620422003', null, { m: 'GET', j: '' })).s, 401);

@@ -15,8 +15,11 @@ let arrive = null;
   const q = new URLSearchParams(location.search), s = q.get('state') || '';
   if (s.startsWith('nivo-')) {
     const m = lit(KR);
+    if (m?.l == 'en' && !/\/en$/.test(location.pathname)) location.replace('./en' + location.search); // parti de la version anglaise
+    else {
     ecrit(KR, null); history.replaceState(null, '', location.origin + location.pathname);
     arrive = m && m.s == s && Date.now() - m.t < 9e5 ? { f: m.f, v: m.v, code: q.get('code'), marchand: q.get('merchant_code'), x: q.get('error') || (q.get('code') ? '' : 'vide') } : { x: 'perdu' };
+    }
   }
 }
 

@@ -175,15 +175,15 @@ const avec = async (c, env, f) => {
 };
 const iso = t => typeof t == 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(t) && Number.isFinite(Date.parse(t)) ? t : null;
 
-const produit = async (code, ctx) => {
+const produit = async (code, ctx, en) => {
   if (!/^(\d{8}|\d{13})$/.test(code)) throw new Souci('code', 400);
-  const cache = globalThis.caches?.default, cle = new Request('https://nivo.cache/produit/' + code), deja = await cache?.match(cle);
+  const cache = globalThis.caches?.default, cle = new Request('https://nivo.cache/produit/' + code + (en ? '?l=en' : '')), deja = await cache?.match(cle);
   if (deja) return new Response(deja.body, deja);
   let r, p = null;
-  try { r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${code}?product_type=all&lc=fr&cc=fr&fields=product_name,product_name_fr,generic_name_fr,brands,quantity`, { headers: { 'user-agent': 'NIVO/1.0 (https://nivo-stock.nivocorporation.workers.dev)', accept: 'application/json' }, signal: AbortSignal.timeout(8000) }); } catch { throw new Souci('panne'); }
+  try { r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${code}?product_type=all&${en ? 'lc=en&fields=product_name,product_name_en,generic_name_en' : 'lc=fr&cc=fr&fields=product_name,product_name_fr,generic_name_fr'},brands,quantity`, { headers: { 'user-agent': 'NIVO/1.0 (https://nivo-stock.nivocorporation.workers.dev)', accept: 'application/json' }, signal: AbortSignal.timeout(8000) }); } catch { throw new Souci('panne'); }
   if (r.status == 429) throw new Souci('trop', 429);
   if (!r.ok && r.status != 404) throw new Souci('panne');
-  try { p = nommer((await r.json()).product || {}); } catch { if (r.ok) throw new Souci('panne'); }
+  try { p = nommer((await r.json()).product || {}, en ? 'en' : 'fr'); } catch { if (r.ok) throw new Souci('panne'); }
   const out = json({ p }, 200, { 'cache-control': 'public, max-age=' + (p ? 604800 : 21600) });
   if (cache) ctx.waitUntil(cache.put(cle, out.clone()));
   return out;
@@ -232,7 +232,7 @@ export default {
       if (!m) throw new Souci('inconnu', 404);
       if (m[1] == 'etat' && req.method == 'GET') return json({ caisses: Object.fromEntries(Object.entries(CAISSES).filter(([f]) => cles(env, f)).map(([f, C]) => [f, { nom: C.nom, aller: C.aller(cles(env, f)[0]), pkce: !!C.pkce }])) });
       const u = await personne(req, env);
-      if (m[1] == 'produit' && req.method == 'GET') return await produit(m[2] || '', ctx);
+      if (m[1] == 'produit' && req.method == 'GET') return await produit(m[2] || '', ctx, new URL(req.url).searchParams.get('l') == 'en');
       if (req.method != 'POST' || !Object.hasOwn(ROUTES, m[1]) || !/^application\/json\b/.test(req.headers.get('content-type') || '')) throw new Souci('inconnu', 404);
       const t = await req.text();
       if (t.length > 2e4) throw new Souci('refus', 413);

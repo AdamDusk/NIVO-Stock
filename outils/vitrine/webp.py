@@ -2,7 +2,7 @@
 # La plupart sont recadrées : sur le site, l'interface se pose directement sur la page, sans cadre.
 import os, sys
 from PIL import Image
-S = sys.argv[1]; D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vitrine'); poids = 0
+S = sys.argv[1]; D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vitrine', *(['en'] if os.environ.get('NIVO_LANGUE') == 'en' else [])); poids = 0; os.makedirs(D, exist_ok=True)
 MODE = {'light': 'clair', 'dark': 'sombre'}
 # capture : [(nom, recadrage en pixels de l'appli, largeurs)]
 T, O = 3, 2  # pixels de la capture par pixel de l'appli : téléphone, ordinateur
