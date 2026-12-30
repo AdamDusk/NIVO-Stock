@@ -11,3 +11,5 @@ MARQUE.md
 sw.src.js
 wrangler.jsonc
 .github
+functions
+dist

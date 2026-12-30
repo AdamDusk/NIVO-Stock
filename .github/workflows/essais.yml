@@ -24,6 +24,8 @@ jobs:
         with: { node-version: 22 }
       - name: La version est à jour
         run: node outils/version.js verifie
+      - name: Le site se fabrique pour la nouvelle adresse
+        run: node outils/pages.js
       - name: Calculs, sans navigateur
         run: node outils/tous.js sans-ecran
   ecrans:

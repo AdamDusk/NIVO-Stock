@@ -6,3 +6,4 @@ node_modules/
 vitrine/pl-*
 __pycache__/
 vitrine/grandbilan-clair*
+dist
