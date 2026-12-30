@@ -42,8 +42,8 @@ Léo comprend toujours une question qui dit « NIVO ».
 ## À faire hors du code (Adam)
 
 1. Vérifier IRBAH dans la base de l'INPI, classes 9, 35 et 42, noms proches compris.
-2. Supabase, modèles de mail : coller `serveur/mail-code.html`, objet « IRBAH : ton code / your code ».
-3. Nom d'expéditeur des mails : Supabase, Authentication, Emails, SMTP Settings, « Sender name » : IRBAH (c'est lui que les clients voient). Puis le même nom dans Brevo, Senders. Ne pas toucher à l'adresse, à l'hôte ni au mot de passe.
+2. (fait et vérifié le 30 décembre 2026) Supabase, modèles de mail : coller `serveur/mail-code.html`, objet « IRBAH : ton code / your code ».
+3. (fait et vérifié le 30 décembre 2026) Nom d'expéditeur des mails : Supabase, Authentication, Emails, SMTP Settings, « Sender name » : IRBAH (c'est lui que les clients voient). Puis le même nom dans Brevo, Senders. Ne pas toucher à l'adresse, à l'hôte ni au mot de passe.
 4. Google Auth Platform, Branding : nom IRBAH. Le logo attend le nom de domaine : le changer lance une vérification de Google.
-5. Gmail : nom affiché, signature et réponse automatique.
+5. (fait et vérifié le 30 décembre 2026) Gmail : nom affiché, signature et réponse automatique.
 6. Nom de domaine : une fois le nom sûr. Il faudra changer ensemble Cloudflare, Supabase (URL Configuration), Google (origines), Brevo, le QR code de la fiche et `installe.js` (`ADRESSE`).
