@@ -15,12 +15,12 @@ const page = fs.readFileSync(R + '/decouvrir.html', 'utf8');
   const texte = h => h.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').split(/[\s\u00a0\u202f]+/).filter(x => /[\wÀ-ÿ]/.test(x)).length, titres = [...page.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(x => [x[1].replace(/<[^>]+>/g, ''), texte(x[1])]);
   ok(texte(page.split('<main>')[1].split('</main>')[0]) <= 210, 'moins de 210 mots en tout', texte(page.split('<main>')[1].split('</main>')[0])); ok(titres.every(x => x[1] <= 16), 'une phrase courte par écran', titres.filter(x => x[1] > 16));
   const prog = [...page.matchAll(/<script([^>]*)>/g)].map(x => x[1].trim()), site = fs.readFileSync(R + '/vitrine/site.js', 'utf8');
-  ok(prog.join() == 'src="vitrine/site.js",type="application/ld+json"' && !/https?:\/\/(?!nivo-stock\.nivocorporation\.workers\.dev|schema\.org")/i.test(page), 'un seul programme, le nôtre, et aucune adresse extérieure', prog);
+  ok(prog.join() == 'src="vitrine/site.js",type="application/ld+json"' && !/https?:\/\/(?!irbah\.pages\.dev|schema\.org")/i.test(page), 'un seul programme, le nôtre, et aucune adresse extérieure', prog);
   ok(!/fetch|XMLHttp|sendBeacon|WebSocket|cookie|localStorage|https?:/.test(site), 'ce programme n’envoie et ne garde rien'); ok(JSON.parse(page.match(/ld\+json">([^<]+)</)[1]).name == 'IRBAH', 'fiche pour les moteurs de recherche lisible');
   ok(!/\bIA\b|intelligence artificielle|\bERP\b|leader|révolution|bientôt disponible/i.test(page.replace(/<[^>]+>/g, ' ')), 'ni surpromesse, ni fonction qui n’existe pas');
   ok(!/conforme|garanti|n°\s?1|clients satisfaits|témoignage|HACCP/i.test(page), 'ni promesse de conformité, ni faux avis');
   ok(/commerce d’exemple/.test(page) && /phase d’essai/.test(page) && /À toujours vérifier sur l’emballage/.test(page) && /sans lien avec la caisse/.test(page), 'dit que c’est un exemple, un essai, sans lien avec la caisse, et de vérifier l’emballage');
-  const og = page.match(/og:image" content="[^"]*workers\.dev\/([^"]+)/)?.[1]; ok(og && fs.statSync(R + '/' + og).size < 3e5, 'image de partage présente et légère', og);
+  const og = page.match(/og:image" content="[^"]*pages\.dev\/([^"]+)/)?.[1]; ok(og && fs.statSync(R + '/' + og).size < 3e5, 'image de partage présente et légère', og);
   ok(page.includes('mailto:' + fs.readFileSync(R + '/aide.js', 'utf8').match(/MAIL='([^']+)'/)[1]), 'la même adresse que dans l’appli');
 
   await Promise.all([[320, 568], [390, 844], [768, 1024], [860, 700], [1360, 850]].flatMap(([w, h]) => ['light', 'dark'].map(async m => {

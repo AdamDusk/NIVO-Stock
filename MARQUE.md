@@ -33,7 +33,7 @@ Personne ne les voit. Les changer ferait perdre des données ou couperait un ser
 | `nivo-apercu-1`, `nivo-compte`, `nivo-photos`, `nivo-ligne`, `nivo-caisse`… | le stock, la connexion et les photos déjà gardés dans les appareils |
 | `{"nivo":1}` dans une sauvegarde | les anciennes sauvegardes doivent se relire |
 | « nivo photos patron » (base), cookie `nivo_caisse`, cache du programme hors connexion | rien à y gagner, un risque à les toucher |
-| `nivo-stock.nivocorporation.workers.dev`, projet Cloudflare `nivo-stock`, dépôt `NIVO-Stock` | l'adresse change d'un coup, avec le nom de domaine |
+| `nivo-stock.nivocorporation.workers.dev`, projet Cloudflare `nivo-stock` | l'ancienne adresse reste en ligne pour les appareils déjà installés ; elle prévient et envoie vers `irbah.pages.dev` |
 | `nivocorporation@gmail.com` | l'adresse que les clients ont déjà |
 | `NIVO_ESSAIS`, `NIVO_LANGUE` | réglages des outils |
 

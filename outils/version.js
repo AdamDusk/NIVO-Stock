@@ -10,7 +10,7 @@ if(!wr.includes(`"SUPABASE_URL": "${url}"`)||!wr.includes(`"SUPABASE_CLE": "${cl
 if(juste!=page){if(process.argv[2]=='verifie'){console.log('RATÉ : relance node outils/version.js');process.exit(1)}fs.writeFileSync(I,juste)}
 // la démonstration : la même page, sans la base (demo.js à la place de serveur.js), et une ligne en haut qui dit que c'en est une
 let demo=juste;const change=(a,b)=>{if(demo.split(a).length!=2){console.log('RATÉ : demo.html,',a);process.exit(1)}demo=demo.replace(a,()=>b)};
-change('<title>IRBAH</title>','<title>IRBAH, la démonstration</title>\n<meta property="og:title" content="IRBAH, la démonstration"><meta property="og:description" content="L’application, sans compte, avec un commerce d’exemple."><meta property="og:image" content="https://nivo-stock.nivocorporation.workers.dev/vitrine/partage.jpg">');
+change('<title>IRBAH</title>','<title>IRBAH, la démonstration</title>\n<meta property="og:title" content="IRBAH, la démonstration"><meta property="og:description" content="L’application, sans compte, avec un commerce d’exemple."><meta property="og:image" content="https://irbah.pages.dev/vitrine/partage.jpg">');
 change(/connect-src [^;]*;/,"connect-src 'self' blob:;");change('<link rel="manifest" href="manifest.webmanifest">','');
 change('</style></head><body>',`
 /* la démonstration */

@@ -14,9 +14,9 @@ const ouvrir=f=>{fin=f||null;peindre();$('inst').hidden=false;$('it').focus({pre
 const fermer=()=>{$('inst').hidden=true;try{localStorage.setItem('nivo-installe','vu')}catch{}const f=fin;fin=null;f?.()};
 $('in').onclick=fermer;$('ib').onclick=async()=>{if(ailleurs){try{await navigator.clipboard.writeText(location.href.split('?')[0]);$('ib').textContent='Link copied'}catch{$('ip').textContent=location.href.split('?')[0]}return}
  const d=demande;demande=null;try{await d.prompt();if((await d.userChoice).outcome=='accepted')return fermer()}catch{}peindre()};
-/* l'ancienne adresse (GitHub) : un nouveau venu part tout de suite à la bonne ; celui qui a déjà des données ici est prévenu, sans être déplacé */
-const ADRESSE='https://nivo-stock.nivocorporation.workers.dev/en',ancienne=location.hostname=='adamdusk.github.io';
-if(ancienne)try{if(!Object.keys(localStorage).some(k=>k.startsWith('nivo-'))&&!/[?&#](code|error)=/.test(location.href))location.replace(ADRESSE)}catch{}
+/* les anciennes adresses (GitHub, puis celle au nom de NIVO) : un nouveau venu part tout de suite à la bonne ; celui qui a déjà des données ici est prévenu, sans être déplacé */
+const ADRESSE='https://irbah.pages.dev/en',ancienne=/^(adamdusk\.github\.io|nivo-stock\.nivocorporation\.workers\.dev)$/.test(location.hostname);
+if(ancienne)try{if(!Object.keys(localStorage).some(k=>k.startsWith('nivo-'))&&!/[?&#](code|error)=/.test(location.href))location.replace(new URL(location.pathname.replace(/^\/(NIVO-Stock|irbah)\//i,'/')+location.search,ADRESSE))}catch{}
 let vu=false;try{vu=!!localStorage.getItem('nivo-installe')}catch{}
 // le téléphone garde les données plus sûrement si on le demande
 if(dedans())navigator.storage?.persist?.().catch(()=>{});

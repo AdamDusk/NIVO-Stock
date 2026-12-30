@@ -1,6 +1,8 @@
 /* Le site d’IRBAH : la démonstration à toucher, les pages à faire glisser, le menu, les apparitions au défilement.
    Sans ce fichier, tout reste lisible : la classe « js » ne fait qu'ajouter. Rien n'est envoyé nulle part. */
 document.documentElement.classList.add('js');
+// l'ancienne adresse, au nom de NIVO : la même page, à la nouvelle
+if(location.hostname=='nivo-stock.nivocorporation.workers.dev')location.hostname='irbah.pages.dev';
 
 // la démonstration : les vraies couches de l'appli (l'accueil, la feuille d'un produit, le message), à leur vraie place, en % de leur couche.
 // refaite par outils/vitrine/images.js, qui donne aussi ces places

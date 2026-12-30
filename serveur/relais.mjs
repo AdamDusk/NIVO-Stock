@@ -180,7 +180,7 @@ const produit = async (code, ctx, en) => {
   const cache = globalThis.caches?.default, cle = new Request('https://nivo.cache/produit/' + code + (en ? '?l=en' : '')), deja = await cache?.match(cle);
   if (deja) return new Response(deja.body, deja);
   let r, p = null;
-  try { r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${code}?product_type=all&${en ? 'lc=en&fields=product_name,product_name_en,generic_name_en' : 'lc=fr&cc=fr&fields=product_name,product_name_fr,generic_name_fr'},brands,quantity`, { headers: { 'user-agent': 'IRBAH/1.0 (https://nivo-stock.nivocorporation.workers.dev)', accept: 'application/json' }, signal: AbortSignal.timeout(8000) }); } catch { throw new Souci('panne'); }
+  try { r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${code}?product_type=all&${en ? 'lc=en&fields=product_name,product_name_en,generic_name_en' : 'lc=fr&cc=fr&fields=product_name,product_name_fr,generic_name_fr'},brands,quantity`, { headers: { 'user-agent': 'IRBAH/1.0 (https://irbah.pages.dev)', accept: 'application/json' }, signal: AbortSignal.timeout(8000) }); } catch { throw new Souci('panne'); }
   if (r.status == 429) throw new Souci('trop', 429);
   if (!r.ok && r.status != 404) throw new Souci('panne');
   try { p = nommer((await r.json()).product || {}, en ? 'en' : 'fr'); } catch { if (r.ok) throw new Souci('panne'); }

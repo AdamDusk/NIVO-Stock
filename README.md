@@ -9,7 +9,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 
 ## Mettre une nouvelle version en ligne
 1. `node outils/version.js` : obligatoire après chaque changement, sinon les téléphones gardent l'ancienne version.
-2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
+2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://irbah.pages.dev). Le même envoi met aussi à jour l'ancienne adresse (projet Workers `nivo-stock`, `wrangler.jsonc`) : elle reste en ligne le temps que chacun change, et envoie vers la nouvelle (`Installe.ancienne`). Le projet Pages : commande `node outils/pages.js`, sortie `dist`, relais dans `functions/`.
 
 ## Vérifier
 `node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `gros.js` (gros stock, rentrée de marchandise au scanner), `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente IRBAH), `demo.js` (la démonstration sans compte), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
@@ -59,8 +59,8 @@ Elle est fabriquée à partir des fichiers français, à chaque `node outils/ver
 `serveur/relais.mjs` tourne chez Cloudflare, seulement pour les adresses `/relais/…` (gratuit jusqu'à 100 000 demandes par jour). Il n'enregistre rien. Il sert aussi à chercher dans Open Food Facts un code-barres absent de `base/`.
 
 Une caisse n'apparaît dans l'appli que si ses deux réglages existent. Pour en ouvrir une :
-1. Créer une application chez la caisse, avec l'adresse de retour `https://nivo-stock.nivocorporation.workers.dev/` (barre oblique comprise), et seulement ces droits : SumUp `transactions.history` et `user.profile_readonly`, Square `ORDERS_READ` et `MERCHANT_PROFILE_READ`, Zettle `READ:PURCHASE`.
-2. Dans Cloudflare : projet `nivo-stock`, Settings, Variables and Secrets, type « Secret » : `SUMUP_ID` et `SUMUP_SECRET` (ou `SQUARE_…`, `ZETTLE_…`). Jamais dans ce dépôt.
+1. Créer une application chez la caisse, avec l'adresse de retour `https://irbah.pages.dev/` (barre oblique comprise), et seulement ces droits : SumUp `transactions.history` et `user.profile_readonly`, Square `ORDERS_READ` et `MERCHANT_PROFILE_READ`, Zettle `READ:PURCHASE`.
+2. Dans Cloudflare : projet Pages `irbah`, Settings, Variables and Secrets, type « Secret » : `SUMUP_ID` et `SUMUP_SECRET` (ou `SQUARE_…`, `ZETTLE_…`). Jamais dans ce dépôt.
 
 Essais : `node outils/relais.mjs` (sans navigateur) et `node outils/liaison.js` (à l'écran), avec de fausses caisses faites d'après les documentations officielles.
 
