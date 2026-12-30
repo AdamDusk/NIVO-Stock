@@ -11,7 +11,7 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 | Nom, avec les élisions (« d’IRBAH », « qu’IRBAH », « an IRBAH account ») | `index.html`, les `.js` de l'appli, `donnees.html`, `404.html`, `decouvrir.html`, `vitrine/site.js`, `outils/anglais/textes.txt` |
 | Nom des fichiers exportés | `irbah-….csv`, `irbah-sauvegarde-….json` (une ancienne sauvegarde NIVO se relit toujours) |
 | Symbole | dessiné une fois dans `index.html` (`#sym`), repris avec `<use>` ; à part dans `decouvrir.html` et `icones/irbah.svg` |
-| Icônes de l'appli | `icones/`, fabriquées par `python3 outils/marque/icones.py` à partir du visuel d'origine `outils/marque/irbah.png` |
+| Icônes de l'appli | `icones/`, fabriquées par `python3 outils/marque/icones.py` à partir du visuel d'origine `outils/marque/irbah.png`, refait en 4096 px dans `outils/marque/irbah-4k.png` |
 | Couleurs | en haut de `index.html`, `decouvrir.html` et `donnees.html` |
 | Captures, image de partage, fiche A4 | `vitrine/`, `outils/vitrine/`, `outils/fiche/` |
 
