@@ -14,11 +14,13 @@ const bilan=P=>P.reduce((t,g)=>{const x=parti(g);if(x>0)t.moins+=x;else t.plus-=
 const etat=g=>{const x=parti(g);return x>0?`<b class="g">${pl(x,u())}</b>`:x<0?`<span class="o">${-x} de plus que noté</span>`:`<span class="nw">noté ${g.q}</span>`};
 const texte=t=>t.moins?`Noter : ${pl(t.moins,u())}`:t.plus?'Corriger le stock':'Noter ce qui est parti';
 const ligne=g=>`<li class="${cours()[g.k]?'fait':''}"><div><strong>${uni(g.n)}</strong><span class="s">${etat(g)}</span></div><div class="pas" data-rk="${g.L[0].id}"><button data-rv="-1" aria-label="Un de moins">${ic(I.moins)}</button><input inputmode="numeric" pattern="[0-9]*" maxlength="5" enterkeyhint="next" aria-label="Il reste : ${esc(g.n)}" value="${cible(g)}"><button data-rv="1" aria-label="Un de plus">${ic(I.plus)}</button></div></li>`;
-const ecran=()=>{const s=S(),P=produits(),n=Object.keys(cours()).length,mort=s.lots.filter(e.dead).reduce((t,l)=>t+l.q,0);e.titre('Combien il en reste ?',`Compte, et change les nombres. Ce qui manque est noté comme ${u()}.`,'Stock');
+const ecran=()=>{const s=S(),P=produits(),long=P.length>e.Ry.SEUIL,n=Object.keys(cours()).length,mort=s.lots.filter(e.dead).reduce((t,l)=>t+l.q,0);e.titre('Combien il en reste ?',`Compte, et change les nombres. Ce qui manque est noté comme ${u()}.`,'Stock');
  const jeter=mort?`<div class="ex"><p>${pl(mort,'dépassé')}, pas compté${mort>1?'s':''} ici : il faut jeter.</p><button data-do="traiter">Voir</button></div>`:'';if(!P.length)return jeter||'<p class="s rien">Rien à compter : ton stock est vide.</p>';
  // ce qui bouge le plus en premier : souvent, le reste n'a pas besoin d'être compté
  const Y=Argent.rythmes(s,e.now()),V=P.length>8?P.filter(g=>Y[g.k]?.q>0).sort((a,b)=>Y[b.k].q-Y[a.k].q).slice(0,8):[],haut=V.length>2?V:[],ul=(t,L)=>L.length?`<h3>${t}</h3><ul class="inv">${L.map(ligne).join('')}</ul>`:'';
- return jeter+ul(e.ff()?'Ce que tu utilises le plus':'Ce que tu vends le plus',haut)+Argent.rayons(s).map(r=>ul(r,P.filter(g=>!haut.includes(g)&&Argent.rayon(s,g.n)==r).sort((a,b)=>a.n.localeCompare(b.n)))).join('')
+ const top=e.ff()?'Ce que tu utilises le plus':'Ce que tu vends le plus',nu=L=>L.length?`<ul class="inv">${L.map(ligne).join('')}</ul>`:'',par=r=>P.filter(g=>Argent.rayon(s,g.n)==r).sort((a,b)=>a.n.localeCompare(b.n));
+ return jeter+(long?e.Ry.ecran({choix:[...(haut.length?[{k:'',t:top}]:[]),...Argent.rayons(s).filter(r=>P.some(g=>Argent.rayon(s,g.n)==r)).map(r=>({k:r,t:r}))],liste:k=>nu(k?par(k):haut),trouve:m=>nu(P.filter(g=>e.dans(g.n,m)))})
+ :ul(top,haut)+Argent.rayons(s).map(r=>ul(r,P.filter(g=>!haut.includes(g)&&Argent.rayon(s,g.n)==r).sort((a,b)=>a.n.localeCompare(b.n)))).join(''))
  +`<button class="p large colle" data-rok>${texte(bilan(P))}</button><button class="t large" data-rz ${n?'':'hidden'}>Recommencer</button>`};
 const compte=(i,v)=>{const d=i.closest('[data-rk]'),P=produits(),g=P.find(g=>g.L.some(l=>l.id==+d.dataset.rk));if(!g)return;const s=S();s.cr??={d:e.now(),q:{}};cours();s.cr??={d:e.now(),q:{}};s.cr.d=e.now();
  if(v==g.q)delete s.cr.q[g.k];else s.cr.q[g.k]=[v,g.q];if(!Object.keys(s.cr.q).length)delete s.cr;e.save();

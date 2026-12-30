@@ -2131,3 +2131,20 @@ site:vitrine/en/grand{0}-sombre	=
 !vitrine/en/metier-	=
 # défaire ce qui vient d'être fait (le bandeau), à ne pas confondre avec « Annuler » dans un formulaire
 site:Annuler	Undo
+comptés	counted
+compté	counted
+Rayon suivant	Next section
+Rayon compté, au suivant	Section done, next one
+Rayon compté	Section done
+Aucun écart	No difference
+Un rayon à la fois. {0} sur {1} {2}.	One section at a time. {0} of {1} {2}.
+rayon	section
+Tu as compté {0} sur {1}. Les autres gardent leur nombre{2}.	You counted {0} out of {1}. The others keep their numbers{2}.
+, et cet inventaire ne servira pas à calculer ta marge	, and this stock count won’t be used to work out your margin
+Cette page est ouverte dans une autre appli, qui ne sait pas installer IRBAH.	This page is open inside another app, which can’t install IRBAH.
+Pas de « {0} » à compter.	No “{0}” to count.
+class="ok" aria-label="{0}, compté"	class="ok" aria-label="{0}, counted"
+Ajouter et scanner la suite	Add and scan the next
+Ajouter et finir	Add and finish
+Au suivant.	Next one.
+C’est encore le même produit. Éloigne-le, puis remontre-le pour l’ajouter aussi.	That’s the same product. Move it away, then show it again to add it too.

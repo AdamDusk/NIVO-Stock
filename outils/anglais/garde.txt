@@ -896,3 +896,10 @@ x0
 y
 z
 zero
+cpr
+rq
+ryok
+ryb
+rl
+ry
+.defile

@@ -21,4 +21,7 @@ for (const [q, r] of Object.entries(LU)) { n++; if (!r.test(vu[q].normalize('NFD
 /* plus un mot de français dans ce qui s'affiche : les phrases des fichiers fabriqués */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
 for (const f of ['en.html', 'try.html', 'discover.html', 'en-privacy.html']) { const t = fs.readFileSync(path.join(R, f), 'utf8').replace(/<!--[^]*?-->|<(style|script)[^]*?<\/\1>/g, '').replace(/<a[^>]*lang="fr"[^>]*>[^<]*<\/a>/g, ''), m = t.replace(/<[^>]+>/g, ' ').match(/[^.]{0,30}(?<![\p{L}’'])(le|la|les|des|une|du|et|avec|pas|pour|ton|tes|sur|est|dans|ou)(?![\p{L}’'])[^.]{0,30}/iu); n++; if (m || !/<html lang="en/.test(t)) { bad++; console.log('RATÉ', f, ': du français', m?.[0].trim()); } }
+// les pluriels et les milliers passent par Region partout : une règle française restée là écrirait « 27 past the dates »
+ok('27 dépassés', Region.pl(27, 'past the date'), '27 past the date'); ok('des milliers', Region.pl(11246, 'unit'), '11,246 units');
+for (const f of fs.readdirSync(path.join(R, 'en')).filter(f => /\.js$/.test(f) && f != 'region.js')) ok('pluriel français dans en/' + f, /\bpl=\(n,w\)=>/.test(fs.readFileSync(path.join(R, 'en', f), 'utf8')), false);
 console.log(`${n} essais, ${bad} problème(s)`); process.exit(bad ? 1 : 0);

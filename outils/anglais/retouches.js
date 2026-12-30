@@ -2,7 +2,7 @@
    [français exact, anglais, combien de fois (1 par défaut, '*' : partout)]. Si le français change, la fabrication s'arrête et montre la ligne. */
 const fs = require('fs'), path = require('path');
 const partout = [
-  ["n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'})", 'n=>Region.eur(n)'], ["pl=(n,w)=>n+' '+w+(n>1?'s':'')", 'pl=Region.pl'], ["'fr-FR'", 'Region.loc'],
+  ["n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'})", 'n=>Region.eur(n)'], ["pl=(n,w)=>n.toLocaleString('fr-FR')+' '+w+(n>1?'s':'')", 'pl=Region.pl'], ["'fr-FR'", 'Region.loc'],
   [".replace('.',',')", ''], [".replace('.', ',')", ''], [".replace(/^1 /,'1er ')", ''], [".replace(' 1 ',' 1er ')", ''], ["'utilisé':'vendu'", "'used':'sold'"], ["'utilisé' : 'vendu'", "'used' : 'sold'"],
 ].map(x => [...x, '*']);
 

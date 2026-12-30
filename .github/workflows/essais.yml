@@ -36,7 +36,7 @@ jobs:
           - accueil bureau t6 flash clavier
           - t5 t7 appli date serie
           - t8 bilan clair t9 barre reste semaine ventes
-          - commerces liaison decouvrir demo
+          - commerces liaison decouvrir demo gros
           - essai_anglais
     steps:
       - uses: actions/checkout@v5

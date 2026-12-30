@@ -12,7 +12,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
-`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente IRBAH), `demo.js` (la démonstration sans compte), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `gros.js` (gros stock, rentrée de marchandise au scanner), `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente IRBAH), `demo.js` (la démonstration sans compte), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 À chaque envoi sur `main`, GitHub relance tout seul ces essais (`.github/workflows/essais.yml`, onglet « Actions »). À la main : `node outils/tous.js sans-ecran`, puis `node outils/tous.js t5 t7 ventes`…
 

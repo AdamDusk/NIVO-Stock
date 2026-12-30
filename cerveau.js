@@ -6,7 +6,7 @@
    Pour brancher une IA plus tard, il suffit de l'appeler à la fin de demander(). */
 const Cerveau=(()=>{
  const cuisine=c=>c.metier?!!c.metier.cuisine:/fast/i.test(c.type); // « utilisé » plutôt que « vendu »
- const pl=(n,w)=>n+' '+w+(n>1?'s':''),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+ const pl=(n,w)=>n.toLocaleString('fr-FR')+' '+w+(n>1?'s':''),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
  const noms=L=>L.map(x=>x.nom).join(', ');
  // la caisse reliée (liaison.js), quand il y en a une : ce qu'elle a encaissé aujourd'hui, tel qu'elle l'a dit
  const caisse=()=>typeof Liaison!='undefined'&&Liaison.nom(),dejaC=()=>{const c=caisse()&&Liaison.deja(Liaison.auj());return c&&c.total>0?`${caisse()} a encaissé ${eur(c.total)}. `:''};
