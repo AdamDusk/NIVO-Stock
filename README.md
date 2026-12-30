@@ -1,4 +1,6 @@
-# NIVO
+# IRBAH
+
+Avant : NIVO. Ce qui a changé, ce qui garde l'ancien nom exprès, et les règles de la marque : `MARQUE.md`.
 
 Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis le navigateur du téléphone, sans App Store, et marche sans internet.
 
@@ -10,7 +12,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 2. Envoyer sur la branche `main`. Cloudflare met le site à jour (https://nivo-stock.nivocorporation.workers.dev). L'ancienne adresse GitHub Pages reste en ligne le temps du changement et envoie vers la nouvelle.
 
 ## Vérifier
-`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente NIVO), `demo.js` (la démonstration sans compte), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
+`node outils/calculs.js`, `memoire.js`, `pilotage.js`, `savoir.js`, `leo_argent.js`, `reponses.js`, `oral.js`, `relais.mjs` (sans navigateur), puis `appli.js`, `bureau.js` (iPad et ordinateur), `serie.js`, `clavier.js`, `accueil.js`, `clair.js`, `flash.js`, `commerces.js` (les dix commerces), `liaison.js` (relier une caisse), `decouvrir.js` (le site qui présente IRBAH), `demo.js` (la démonstration sans compte), `t5.js` à `t9.js` (avec Playwright), deux à la fois au plus. `t7.js` a besoin de photos d'essai, dans le dossier donné par `NIVO_ESSAIS`.
 
 À chaque envoi sur `main`, GitHub relance tout seul ces essais (`.github/workflows/essais.yml`, onglet « Actions »). À la main : `node outils/tous.js sans-ecran`, puis `node outils/tous.js t5 t7 ventes`…
 
@@ -28,7 +30,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `reste.js` | compter ce qu'il reste : la différence est notée vendue ou utilisée |
 | `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
 | `wrangler.jsonc`, `.assetsignore`, `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare |
-| `decouvrir.html`, `vitrine/` | le site qui présente NIVO (`/decouvrir`) : une page, son petit programme (`vitrine/site.js`, le mouvement seulement) et ses images, à part de l'appli. Images refaites par `outils/vitrine/images.js`, `webp.py` puis `partage.js`, à relancer si l'appli change de visage |
+| `decouvrir.html`, `vitrine/` | le site qui présente IRBAH (`/decouvrir`) : une page, son petit programme (`vitrine/site.js`, le mouvement seulement) et ses images, à part de l'appli. Images refaites par `outils/vitrine/images.js`, `webp.py` puis `partage.js`, à relancer si l'appli change de visage |
 | `demo.html`, `demo.js` | la démonstration en libre accès (`/demo`) : la même appli sans compte, avec un commerce d'exemple, dans une mémoire à part qui s'efface avec l'onglet. `demo.html` est fabriqué par `outils/version.js`, ne pas le modifier à la main |
 | `en.html`, `try.html`, `discover.html`, `en-privacy.html`, `en/`, `sw-en.js`, `vitrine/site-en.js` | la version anglaise (`/en`, `/try`, `/discover`) : **fabriquée** à partir de la française par `outils/version.js`, ne jamais la modifier à la main. Voir « La version anglaise » |
 | `aide.js`, `donnees.html` | « Un souci ? », et la page sur les données personnelles (à relire dès qu'une donnée nouvelle est gardée) |
@@ -64,9 +66,9 @@ Essais : `node outils/relais.mjs` (sans navigateur) et `node outils/liaison.js` 
 
 ## Comptes en ligne
 
-- `serveur.js` : adresse de la base et clé publiable (pas un secret). Vide : NIVO marche seul sur l'appareil.
+- `serveur.js` : adresse de la base et clé publiable (pas un secret). Vide : IRBAH marche seul sur l'appareil.
 - `serveur/01-base.sql` : tables et règles d'accès, à coller dans l'éditeur SQL de Supabase, une seule fois.
-- `serveur/02-en-ligne.sql` : la suite, à coller une fois après la première (lecture des nouveautés, envoi des mouvements, photos privées). Sans elle, NIVO garde tout sur l'appareil et le dit.
+- `serveur/02-en-ligne.sql` : la suite, à coller une fois après la première (lecture des nouveautés, envoi des mouvements, photos privées). Sans elle, IRBAH garde tout sur l'appareil et le dit.
 - `compte.js` : porte d'entrée et compte (code par e-mail, Google, Apple, Facebook ; un bouton n'apparaît que si le service est activé dans Supabase). `ligne.js` : envoi et réception. Les ventes partent comme des mouvements, jamais comme un stock final : deux ventes au même moment comptent toutes les deux.
 - `outils/ligne.js` : trois appareils au hasard, avec coupures, sans base ni navigateur.
 - `serveur/03-equipe.sql` : l'équipe, à coller une fois après la deuxième (codes d'invitation, retrait d'un employé, prix posés par la base sur ce que note un employé). Sans elle, tout marche sauf « Mon équipe », qui le dit.
