@@ -11,5 +11,5 @@ const forme=t=>{if(/^<path/.test(t)){const d=t.match(/\sd="([^"]*)"/)[1];return 
  if(/^<line/.test(t))return`M${n(t,'x1')} ${n(t,'y1')}L${n(t,'x2')} ${n(t,'y2')}`;
  if(/^<polyline/.test(t))return'M'+t.match(/points="([^"]*)"/)[1].trim();throw Error('forme inconnue : '+t)};
 const O=Object.entries(N).map(([k,v])=>{const s=fs.readFileSync(path.join(D,'icons',v+'.svg'),'utf8');return` ${k}:'${[...s.matchAll(/<(path|circle|rect|line|polyline)\b[^>]*>/g)].map(m=>forme(m[0])).join('')}'`});
-fs.writeFileSync(path.join(__dirname,'..','icones.js'),`/* Les icônes de NIVO : une seule famille, Lucide (lucide.dev, licence ISC, © Lucide Icons and Contributors).\n   Fabriqué par outils/icones.js : pour en ajouter une, l'écrire là-bas. Chaque icône est un tracé pour une grille de 24. */\nconst Icones={\n${O.join(',\n')}};\n`);
+fs.writeFileSync(path.join(__dirname,'..','icones.js'),`/* Les icônes d’IRBAH : une seule famille, Lucide (lucide.dev, licence ISC, © Lucide Icons and Contributors).\n   Fabriqué par outils/icones.js : pour en ajouter une, l'écrire là-bas. Chaque icône est un tracé pour une grille de 24. */\nconst Icones={\n${O.join(',\n')}};\n`);
 console.log(O.length+' icônes');

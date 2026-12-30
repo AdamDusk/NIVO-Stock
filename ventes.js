@@ -59,12 +59,12 @@ const calcule = () => {
 const aNoter = R => R.sur.reduce((t, g) => t + g.note, 0);
 
 /* --- L'écran --- */
-const choisir = (t, p) => `<label class="bt ${p ? 'dore' : 'gris'}" for="vf">${t}</label><input id="vf" type="file" accept=".csv,.txt,.tsv,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="cache">`;
+const choisir = (t, p) => `<label class="bt ${p ? 'plein' : 'gris'}" for="vf">${t}</label><input id="vf" type="file" accept=".csv,.txt,.tsv,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="cache">`;
 const accueil = () => { const n = Liaison.nom(); return `${F?.mal ? `<div class="ex"><p>${esc(F.mal)}</p></div>` : ''}
  ${n ? `<h3>${esc(n)}</h3><button class="p large" data-vl="0">Reprendre les ventes du jour</button><button class="large" data-vl="1">Celles d’hier</button><h3>Ou avec un fichier</h3>` : ''}
  <ol class="pas3"><li>Dans ta caisse, ou sur son site, ouvre les ventes <b>par article</b>.</li><li>Choisis la journée, puis « Exporter », en CSV ou en Excel.</li><li>Ouvre ce fichier ici. Je te montre tout avant de noter.</li></ol>
  ${choisir('Choisir le fichier', !n)}
- <p class="s note">Le fichier reste sur ton appareil : il n’est ni envoyé, ni gardé.${n ? '' : ' Ta caisse n’est pas reliée à NIVO.'}</p>${n || !Compte.actif ? '' : '<button class="large" data-do="relie">Relier ma caisse</button>'}`; };
+ <p class="s note">Le fichier reste sur ton appareil : il n’est ni envoyé, ni gardé.${n ? '' : ' Ta caisse n’est pas reliée à IRBAH.'}</p>${n || !Compte.actif ? '' : '<button class="large" data-do="relie">Relier ma caisse</button>'}`; };
 
 const exemple = c => { const l = F.lignes.slice(F.col.ligne + 1).find(l => l[c]); return l ? ' : ' + String(l[c]).slice(0, 24) : ''; };
 const colonne = (k, t, vide) => `<label for="vc-${k}">${t}</label><select id="vc-${k}" data-vc="${k}"><option value="">${vide}</option>${F.lignes[F.col.ligne].map((h, i) => `<option value="${i}" ${F.col[k] === i ? 'selected' : ''}>${esc((h || 'Colonne ' + (i + 1)) + exemple(i))}</option>`).join('')}</select>`;
@@ -106,7 +106,7 @@ const apercu = () => {
  ${R.inconnu.length ? `<details ${R.sur.length || R.doute.length ? '' : 'open'}><summary>${pl(R.inconnu.length, 'article')} pas dans ton stock</summary><p class="s">Pas noté${s_(R.inconnu.length)}. Si l’un d’eux est dans ton stock sous un autre nom, choisis-le : je m’en souviendrai.</p>
  <ul class="vqs">${inc.map(x => `<li class="vq"><div><strong>${uni(x.n)}</strong><span class="s">${pl(x.q, 'vendu')} en caisse</span></div>${quoi(x, [], L)}</li>`).join('')}</ul>${inc.length < R.inconnu.length ? '<button data-vp>Tout voir</button>' : ''}</details>` : ''}
  ${R.jamais.length ? `<details><summary>${pl(new Set(R.jamais.map(v => v.n)).size, 'article')} mis de côté</summary><p class="s">Tu m’as dit qu’ils ne sont pas dans ton stock.</p><button data-vr>Me les redemander</button></details>` : ''}
- ${V.poids.length ? `<details><summary>${pl(V.poids.length, 'produit')} au poids</summary><p class="s">NIVO compte en unités. Ce qui est vendu au kilo n’est pas noté : ${esc(V.poids.slice(0, 8).map(v => v.n).join(', '))}${V.poids.length > 8 ? '…' : ''}</p></details>` : ''}
+ ${V.poids.length ? `<details><summary>${pl(V.poids.length, 'produit')} au poids</summary><p class="s">IRBAH compte en unités. Ce qui est vendu au kilo n’est pas noté : ${esc(V.poids.slice(0, 8).map(v => v.n).join(', '))}${V.poids.length > 8 ? '…' : ''}</p></details>` : ''}
  ${V.futur && V.L.length ? '<p class="s">Des ventes datées dans le futur ont été laissées de côté.</p>' : ''}
  ${n ? `<button class="p large colle plein" data-vok>Noter : ${pl(n, mot())}</button>` : deja ? `<div class="ex"><p>Rien de plus à noter${R.doute.length ? ' pour l’instant' : ' : tout y est déjà'}.</p></div>` : ''}
  ${choisir('Choisir un autre fichier')}`;

@@ -1,4 +1,4 @@
--- NIVO, suite de la base : quelques cases en plus pour les achats, les fournisseurs et les recettes.
+-- IRBAH, suite de la base : quelques cases en plus pour les achats, les fournisseurs et les recettes.
 -- À coller en une fois dans Supabase : SQL Editor, puis Run. À lancer après 03-equipe.sql.
 -- N'efface rien et ne change aucune ligne existante. Lancé deux fois, il ne fait rien de plus. Les règles d'accès restent les mêmes.
 begin;

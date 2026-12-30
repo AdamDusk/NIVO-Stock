@@ -1,4 +1,4 @@
--- NIVO, suite de la base : tout garder en ligne et le retrouver sur chaque appareil.
+-- IRBAH, suite de la base : tout garder en ligne et le retrouver sur chaque appareil.
 -- À coller en une fois dans Supabase : SQL Editor, puis Run. À lancer après 01-base.sql, une seule fois.
 -- N'efface rien. Les règles d'accès de 01-base.sql restent les mêmes.
 begin;

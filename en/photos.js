@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Photos des tickets et factures : réduites puis rangées dans le téléphone (IndexedDB), à part du reste pour ne pas remplir la mémoire de l'appli. */
 const Photos=(()=>{
 let base;const ouvrir=()=>base??=new Promise((oui,non)=>{const r=indexedDB.open('nivo-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>oui(r.result);r.onerror=()=>non(r.error)}).catch(e=>{base=null;throw e});

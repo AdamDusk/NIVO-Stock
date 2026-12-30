@@ -43,7 +43,7 @@ const Cerveau=(()=>{
   return null};
  const gain=(q,c)=>{const s=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'");
   // « combien j'ai économisé cette semaine ? » : seulement ce qui est marqué « à temps » dans les mouvements (resultat.js), jamais une estimation
-  if(/\b(economis\w*|sauve[rsz]?|evite\w* de (?:perdre|jeter)|pertes? evitees?)\b|\b(nivo|tu|appli|t'as|m'as)\b.*\b(rapport\w*|sert|servi|fait gagner)\b/.test(s)&&!/\b(comment|sauvegard\w*)\b/.test(s)){const M=/\bmois\b/.test(s),x=M?c.mois:c.semaine,q=M?'Ce mois-ci':'Ces 7 derniers jours',u=cuisine(c)?'utilisé':'vendu';
+  if(/\b(economis\w*|sauve[rsz]?|evite\w* de (?:perdre|jeter)|pertes? evitees?)\b|\b(irbah|nivo|tu|appli|t'as|m'as)\b.*\b(rapport\w*|sert|servi|fait gagner)\b/.test(s)&&!/\b(comment|sauvegard\w*)\b/.test(s)){const M=/\bmois\b/.test(s),x=M?c.mois:c.semaine,q=M?'Ce mois-ci':'Ces 7 derniers jours',u=cuisine(c)?'utilisé':'vendu';
    return{etat:'results',texte:!x.vendus&&!x.jetes?`Rien de noté ${M?'ce mois-ci':'ces 7 derniers jours'}. Note ce que tu ${u=='vendu'?'vends':'utilises'} et ce que tu jettes, et je ferai le compte.`:`${q}, ${x.nsauve?`${c.employe||!x.sauve?pl(x.nsauve,'produit'):eur(x.sauve)} ${x.nsauve>1||x.sauve>=2?'sauvés':'sauvé'} à temps`:'rien de sauvé à temps'}, ${x.jetes?(c.employe||!x.perdu?pl(x.jetes,'jeté'):eur(x.perdu)+' jetés'):'et rien de jeté, bravo'}.${x.nsauve?` C’est ce que tu as ${u} dans ses 3 derniers jours, au prix d’achat.`:' Je compte ce qui part dans ses 3 derniers jours.'}`,boutons:[{t:'Voir ma dernière semaine',va:'semaine'}]}}
   return null};
  // questions courantes sur l'activité : calculées ici, sans IA

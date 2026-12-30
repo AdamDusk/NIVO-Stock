@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Tout garder en ligne et le retrouver sur chaque appareil. L'appli marche toujours sur l'appareil d'abord : sans réseau rien ne bloque, tout part au retour.
    Principe : S.sy garde l'empreinte de chaque ligne connue de la base. Une ligne différente de son empreinte part ; une ligne reçue ne remplace jamais une modification pas encore partie.
    Le stock ne s'envoie pas comme un nombre : chaque entrée ou sortie est un mouvement, avec son numéro. Deux ventes en même temps comptent toutes les deux, une vente renvoyée ne compte qu'une fois.

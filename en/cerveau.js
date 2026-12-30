@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Le « cerveau » de Léo : Cerveau.demander(question, contexte, outils) -> { texte, etat, boutons }.
    Tout se passe dans le téléphone : gratuit, immédiat, sans connexion, et rien n'est envoyé.
    1. ordres d'argent, 2. questions sur les chiffres, 3. ordres sur le stock (comprendre.js), 4. mode d'emploi et conseils (savoir.js).
@@ -44,7 +44,7 @@ const Cerveau=(()=>{
   return null};
  const gain=(q,c)=>{const s=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'");
   // « combien j'ai économisé cette semaine ? » : seulement ce qui est marqué « à temps » dans les mouvements (resultat.js), jamais une estimation
-  if(/\b(sav(?:e|ed|ing|ings)|avoid\w* (?:losing|wasting|throwing)|waste avoided|rescued)\b|\b(nivo|you|app)\b.*\b(worth it|br(?:ing|ought)\w* me|earn\w* me)\b/.test(s)&&!/\b(how (?:do|can|to|should)|back ?up\w*|save (?:my|the) data|sales?)\b/.test(s)){const M=/\bmonth\b/.test(s),x=M?c.mois:c.semaine,q=M?'This month':'The last 7 days',u=cuisine(c)?'used':'sold';
+  if(/\b(sav(?:e|ed|ing|ings)|avoid\w* (?:losing|wasting|throwing)|waste avoided|rescued)\b|\b(irbah|nivo|you|app)\b.*\b(worth it|br(?:ing|ought)\w* me|earn\w* me)\b/.test(s)&&!/\b(how (?:do|can|to|should)|back ?up\w*|save (?:my|the) data|sales?)\b/.test(s)){const M=/\bmonth\b/.test(s),x=M?c.mois:c.semaine,q=M?'This month':'The last 7 days',u=cuisine(c)?'used':'sold';
    return{etat:'results',texte:!x.vendus&&!x.jetes?`Nothing logged ${M?'this month':'these last 7 days'}. Log what you ${u=='sold'?'sell':'use'} and what you throw away, and I’ll do the maths.`:`${q}, ${x.nsauve?`${c.employe||!x.sauve?pl(x.nsauve,'product'):eur(x.sauve)} saved in time`:'nothing saved in time'}, ${x.jetes?(c.employe||!x.perdu?pl(x.jetes,'thrown away'):eur(x.perdu)+' thrown away'):'and nothing thrown away, well done'}.${x.nsauve?` It’s what you ${u} in its last 3 days, at cost price.`:' I count what goes in its last 3 days.'}`,boutons:[{t:'See my last week',va:'semaine'}]}}
   return null};
  // questions courantes sur l'activité : calculées ici, sans IA

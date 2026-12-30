@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Reconnaître un produit, sans IA. Données : Open Food Facts et ses bases sœurs, hygiène, maison, animaux (licence ODbL), fabriquées par outils/produits.py puis outils/mots.js.
    Produits.chercher(code) -> {n,v,u,m} (nom, poids, unité, mention probable DLC/DDM) ou null si inconnu ; erreur si la base ne se charge pas.
    Produits.enLigne(code)  -> pareil, mais dans la base mondiale telle qu'elle est aujourd'hui : pour un produit trop récent pour être installé ici.

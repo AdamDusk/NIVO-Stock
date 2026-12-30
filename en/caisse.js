@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Le fichier des ventes de la caisse : lu ici, dans l'appareil, sans rien envoyer.
    Aucune caisse n'est « connectée » : on lit le tableau que n'importe quelle caisse sait exporter (CSV ou Excel).
 

@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Leo understands everyday orders in English, on the phone, for free: nothing is sent anywhere.
    Same shape and same rules as comprendre.js (the French file): Comprendre(sentence, context) -> null, or { fiches:[{outil,args}], texte, etat }.
    Leo never changes anything alone: every order becomes a card to check and confirm. */

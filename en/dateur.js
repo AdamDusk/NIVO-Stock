@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* La date d'un emballage, tapée comme elle est écrite : 27/12/26, 271226, 05/01, 03/2027, « 27 DEC 26 ». Le calendrier du téléphone reste à côté.
    La date n'est jamais inventée : elle est toujours réécrite en toutes lettres pour être vérifiée, et rien n'est enregistré avant « Ajouter ».
    Sans jour (03/2027), c'est la fin du mois : ça n'existe que pour « De préférence avant ». Pour « À consommer jusqu'au », le jour est obligatoire.

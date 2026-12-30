@@ -1,4 +1,4 @@
-/* NIVO en anglais, fabriqué à partir de NIVO en français : un seul code, deux langues.
+/* IRBAH en anglais, fabriqué à partir d’IRBAH en français : un seul code, deux langues.
    node outils/anglais.js          → fabrique en/*.js, en.html, try.html, discover.html, en-privacy.html
    Appelé par outils/version.js. Rien n'est traduit automatiquement : tout vient de outils/anglais/.
      textes.txt    une phrase par ligne : le français, une tabulation, l'anglais ({0}, {1}… : ce que l'appli met à cet endroit ; « = » : ne pas traduire)
@@ -63,7 +63,7 @@ function page(nom, s, { D, retouches, manque, sert }) {
 }
 function fabrique(demo) {
   const D = dictionnaire(), garde = GARDE(), T = require('./anglais/retouches.js'), manque = [], sert = new Set(), S = {}, o = { D, garde, manque, sert };
-  const ecrits = fs.existsSync(path.join(A, 'ecrits')) ? fs.readdirSync(path.join(A, 'ecrits')) : [], tete = t => '// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici\n' + t;
+  const ecrits = fs.existsSync(path.join(A, 'ecrits')) ? fs.readdirSync(path.join(A, 'ecrits')) : [], tete = t => '// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici\n' + t;
   for (const f of fs.readdirSync(R).filter(f => /\.js$/.test(f) && !/^sw/.test(f))) { if (T.copie.includes(f.slice(0, -3))) { let s = lu(path.join(R, f)); for (const [a, b] of T[f.slice(0, -3)] || []) { if (!s.includes(a)) manque.push([f, 'retouche introuvable', a]); s = s.split(a).join(b); } S['en/' + f] = tete(s); continue; } if (ecrits.includes(f)) { S['en/' + f] = tete(lu(path.join(A, 'ecrits', f))); continue; } S['en/' + f] = tete(traduire(f.slice(0, -3), lu(path.join(R, f)), { ...o, retouches: [...(T[f.slice(0, -3)] || []), ...T.partout.filter(x => lu(path.join(R, f)).includes(x[0]))] })); }
   S['vitrine/site-en.js'] = tete(traduire('site', lu(path.join(R, 'vitrine/site.js')).replace(/vitrine\/(?=\$|grand|metier)/g, 'vitrine/en/'), { ...o, retouches: T.site }));
   S['en/region.js'] = tete(lu(path.join(A, 'region.js')));

@@ -1,4 +1,4 @@
-/* The trades NIVO knows, in English. Same shape as metiers.js (the French file), same keys, same rules:
+/* The trades IRBAH knows, in English. Same shape as metiers.js (the French file), same keys, same rules:
    - resells: “Sold”, selling prices, markdowns, labels.   - cooks (“cuisine”): “Used”, food cost, no selling price per product.
    Section names are in English here, but they are stored under their French name (stocke / local): a shop opened in either language keeps its sections. */
 const Metiers = (() => {

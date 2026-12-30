@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* <leo-bot state="idle"> : la mascotte, réutilisable partout.
    États : idle, greeting, happy, thinking, speaking, warning, success, results.
    Léo est une marionnette : corps, tête, yeux, main et signes sont des pièces séparées et RIGIDES.

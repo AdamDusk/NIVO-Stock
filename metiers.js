@@ -1,4 +1,4 @@
-/* Les commerces que NIVO connaît. Pour en ajouter un : une fiche ici, rien d'autre à changer.
+/* Les commerces qu’IRBAH connaît. Pour en ajouter un : une fiche ici, rien d'autre à changer.
 
    Deux façons de travailler, c'est tout ce qui change dans les écrans (« cuisine ») :
    - il revend : le produit repart comme il est arrivé. « Vendu », prix de vente, remise, étiquettes.
@@ -6,7 +6,7 @@
 
    rayons : ceux qu'on propose, dans l'ordre. range : où va un produit dont le genre n'est pas un rayon du métier.
    frais  : le nom de la case « produits frais » dans les achats. compte : en quoi on compte, pour le métier.
-   main   : ce qu'on dit d'un produit sans emballage. NIVO ne propose jamais de durée : c'est le commerçant qui fixe la date.
+   main   : ce qu'on dit d'un produit sans emballage. IRBAH ne propose jamais de durée : c'est le commerçant qui fixe la date.
    cible  : part de marchandises à ne pas dépasser, en %. Seulement là où le repère est connu de tous (restauration), sinon rien.
    ex     : exemples [nom, date, jours restants, nombre, prix d'achat], toujours signalés à l'écran et retirables d'un geste. */
 const Metiers = (() => {

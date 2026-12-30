@@ -1,4 +1,4 @@
-/* Le site de NIVO : la démonstration à toucher, les pages à faire glisser, le menu, les apparitions au défilement.
+/* Le site d’IRBAH : la démonstration à toucher, les pages à faire glisser, le menu, les apparitions au défilement.
    Sans ce fichier, tout reste lisible : la classe « js » ne fait qu'ajouter. Rien n'est envoyé nulle part. */
 document.documentElement.classList.add('js');
 
@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
 // refaite par outils/vitrine/images.js, qui donne aussi ces places
 const COUCHES = {
   accueil: [
-    ['accueil', 'L’accueil de NIVO : 23,82 € à récupérer sur 4 produits.', 'Commencer', [9.49, 33.42, 36.46, 5.92]],
+    ['accueil', 'L’accueil d’IRBAH : 23,82 € à récupérer sur 4 produits.', 'Commencer', [9.49, 33.42, 36.46, 5.92]],
     ['demo2', 'L’accueil : 15,72 € à récupérer, 1 produit déjà vu.', 'Continuer', [9.49, 39.34, 31.81, 5.92]],
     ['demo3', 'L’accueil : 15,72 € à récupérer, 2 produits déjà vus.', 'Continuer', [9.49, 39.34, 31.81, 5.92]],
     ['demo4', 'L’accueil : 10,22 € à récupérer, 3 produits déjà vus.', 'Continuer', [9.49, 39.34, 31.81, 5.92]],
@@ -106,8 +106,8 @@ addEventListener('DOMContentLoaded', () => {
     const pret = new IntersectionObserver(L => { if (L.some(x => x.isIntersecting)) { pret.disconnect(); noms.forEach((_, k) => page(k)); } }, { rootMargin: '300px' }); pret.observe(boite); dessine();
   };
   // l'argent (téléphone ou ordinateur, toujours en sombre), les métiers
-  pages($('.fin-vue'), $$('.pages button'), (b, s, i) => { const p = b.dataset.p, g = `vitrine/grand${p}-sombre`; i.alt = `La page « ${b.textContent} » de NIVO.`; s.srcset = `vitrine/${p}-sombre.webp`; i.srcset = `${g}-petit.webp 1240w,${g}.webp 2240w`; i.src = g + '.webp'; });
-  pages($('.met-vue'), $$('.met button'), (b, s, i) => { const g = 'vitrine/metier-' + b.dataset.m; i.alt = `Le stock dans NIVO, réglé pour : ${b.textContent}.`; s.srcset = g + '-sombre.webp'; i.src = g + '-clair.webp'; });
+  pages($('.fin-vue'), $$('.pages button'), (b, s, i) => { const p = b.dataset.p, g = `vitrine/grand${p}-sombre`; i.alt = `La page « ${b.textContent} » d’IRBAH.`; s.srcset = `vitrine/${p}-sombre.webp`; i.srcset = `${g}-petit.webp 1240w,${g}.webp 2240w`; i.src = g + '.webp'; });
+  pages($('.met-vue'), $$('.met button'), (b, s, i) => { const g = 'vitrine/metier-' + b.dataset.m; i.alt = `Le stock dans IRBAH, réglé pour : ${b.textContent}.`; s.srcset = g + '-sombre.webp'; i.src = g + '-clair.webp'; });
 
   // le menu du téléphone
   const bouton = $('.ouvre'), nav = $('#menu'), ouvert = () => bouton.getAttribute('aria-expanded') == 'true';

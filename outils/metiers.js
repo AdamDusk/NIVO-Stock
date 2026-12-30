@@ -1,4 +1,4 @@
-// les commerces que NIVO connaît : chaque fiche est complète, les rayons tombent juste, et l'épicerie et le fast-food n'ont pas bougé
+// les commerces qu’IRBAH connaît : chaque fiche est complète, les rayons tombent juste, et l'épicerie et le fast-food n'ont pas bougé
 const M = require('../metiers.js'), A = require('../argent.js'), L = require('../ligne.js'), Savoir = require('../savoir.js'), Reponses = require('../reponses.js');
 let n = 0, bad = 0;
 const ok = (c, m, x) => { n++; if (!c) { bad++; console.log('RATÉ', m, x === undefined ? '' : JSON.stringify(x).slice(0, 300)); } };

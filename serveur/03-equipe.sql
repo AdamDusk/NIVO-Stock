@@ -1,4 +1,4 @@
--- NIVO, suite de la base : l'équipe.
+-- IRBAH, suite de la base : l'équipe.
 -- À coller en une fois dans Supabase : SQL Editor, puis Run. À lancer après 02-en-ligne.sql, une seule fois.
 -- N'efface rien. Un employé ajoute et traite ; il ne reçoit jamais un montant.
 begin;

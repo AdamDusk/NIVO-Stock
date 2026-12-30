@@ -13,7 +13,7 @@ cerveau	/\b(marges?|rentab\w*|benefices?|resultat|gagne\w*|il me reste|profit\w*
 cerveau	/\bmarge\b.*\b(produit|par article)\b/	/\bmargin\b.*\b(products?|per item|each item)\b/
 cerveau	/\bmarge\b.*\b(produit|article)|\bproduits?\b.*\brentab/	/\bmargins?\b.*\b(products?|items?)|\bproducts?\b.*\bprofitab|\bmost profitable\b/
 cerveau	/chiffre d'affaires?|\bca\b(?! va)|\brecettes?\b|\bencaiss\w*/	/\bturnover\b|\brevenue\b|\btakings?\b|^(?!.*\bhow many\b).*\bsales\b/
-cerveau	/\b(economis\w*|sauve[rsz]?|evite\w* de (?:perdre|jeter)|pertes? evitees?)\b|\b(nivo|tu|appli|t'as|m'as)\b.*\b(rapport\w*|sert|servi|fait gagner)\b/	/\b(sav(?:e|ed|ing|ings)|avoid\w* (?:losing|wasting|throwing)|waste avoided|rescued)\b|\b(nivo|you|app)\b.*\b(worth it|br(?:ing|ought)\w* me|earn\w* me)\b/
+cerveau	/\b(economis\w*|sauve[rsz]?|evite\w* de (?:perdre|jeter)|pertes? evitees?)\b|\b(irbah|nivo|tu|appli|t'as|m'as)\b.*\b(rapport\w*|sert|servi|fait gagner)\b/	/\b(sav(?:e|ed|ing|ings)|avoid\w* (?:losing|wasting|throwing)|waste avoided|rescued)\b|\b(irbah|nivo|you|app)\b.*\b(worth it|br(?:ing|ought)\w* me|earn\w* me)\b/
 cerveau	/\b(comment|sauvegard\w*)\b/	/\b(how (?:do|can|to|should)|back ?up\w*|save (?:my|the) data|sales?)\b/
 cerveau	/\bmois\b/	/\bmonth\b/
 cerveau	/je jette trop (?:de |d')(.+?)[ .!?]*$/	/(?:throw(?:ing)?|wast(?:e|ing)|bin(?:ning)?)(?: away)? too (?:much|many) (.+?)(?: away)?[ .!?]*$/

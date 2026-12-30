@@ -1,4 +1,4 @@
-/* Ce que Léo sait sans IA : mode d'emploi de NIVO et conseils de métier, écrits à l'avance et appuyés sur les données notées.
+/* Ce que Léo sait sans IA : mode d'emploi d’IRBAH et conseils de métier, écrits à l'avance et appuyés sur les données notées.
    Savoir(question, contexte) -> { etat, texte, boutons } ou null. Il ne promet jamais qu'un produit est sain ni que le commerce est en règle. */
 const Savoir=(()=>{
 const net=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim(),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
@@ -32,7 +32,7 @@ const L=[
 [/\b(rang\w*|organis\w*|disposition|rotation|premier entre)\b/,()=>R('speaking','Le plus ancien devant, le nouveau derrière. À chaque livraison, tu avances les anciens. C’est le geste qui évite le plus de pertes.',B('Voir mon stock','stock'))],
 [/\b(combien|quand|comment)\b.*\bcommander\b|\bfournisseur\b.*\b(negoci\w*|moins cher)\b|\bmoins cher\b/,c=>R('speaking',c.argent?.fournisseurs.length>1?'Regarde l’écran Prix : je compare ce que tu paies chez chacun.':'Ajoute tes fournisseurs et mets le prix d’achat à chaque livraison : je te dirai qui est le moins cher.',B('Comparer les prix','hausse'),B('Ma liste à racheter','rachat'))],
 [/\b(tva|impots?|declar\w*|urssaf|loi|legal\w*|norme\w*|hygiene|haccp|controle|temperature|allergenes?)\b/,()=>R('thinking','Là, je ne veux pas te dire de bêtise. Pour les impôts, vois avec ton comptable. Pour l’hygiène et les températures, suis l’emballage et les règles officielles de ton métier.')],
-[/\b(installer|icone|ecran d'accueil|hors connexion|sans internet|connexion)\b/,()=>R('speaking','NIVO s’installe depuis le menu et marche sans internet. Seule la recherche d’un nouveau code-barres a besoin de connexion.')],
+[/\b(installer|icone|ecran d'accueil|hors connexion|sans internet|connexion)\b/,()=>R('speaking','IRBAH s’installe depuis le menu et marche sans internet. Seule la recherche d’un nouveau code-barres a besoin de connexion.')],
 [/\b(que sais-tu|que peux-tu|tu sais faire|tu peux faire|aide|aide-moi|tu sers|comment ca marche|mode d'emploi)\b/,()=>R('greeting','Je note pour toi : « ajoute 6 laits », « vendu 3 coca », « dépense 45 € électricité ». Et je réponds : « combien j’ai fait hier », « combien je dois à Metro », « quel est mon meilleur jour ».',{t:'Que faire maintenant ?',demande:'Conseils'},B('Ouvrir le menu','plus'))],
 [/^(?:salut|bonjour|bonsoir|coucou|hello|hey|yo)\b.{0,12}$|\bca va\b/,c=>R('greeting',`Salut${c.prenom?' '+c.prenom:''} ! ${c.aTraiter.length?`Tu as ${c.aTraiter.length} produit${c.aTraiter.length>1?'s':''} à voir aujourd’hui.`:'Rien d’urgent côté dates.'}`,c.aTraiter.length?B('Les traiter','traiter'):{t:'Un conseil ?',demande:'Conseils'})],
 [/^(?:merci|super|parfait|top|genial|nickel|ok|d'accord)\b.{0,20}$/,()=>R('happy','Avec plaisir. Je suis là si tu as besoin.')],

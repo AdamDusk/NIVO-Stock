@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Pilotage du stock : uniquement des calculs, aucun affichage. Tout part de ce que le commerçant a noté.
    Une donnée manquante donne null, jamais une valeur inventée. Les rythmes de vente viennent d'Argent.besoin :
    28 jours au plus, 7 jours d'historique et 3 jours de ventes au moins, sinon on ne prévoit rien. */

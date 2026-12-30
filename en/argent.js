@@ -1,5 +1,5 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* Les comptes de NIVO : uniquement des calculs, aucun affichage. Tout part de ce que le commerçant a noté.
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+/* Les comptes d’IRBAH : uniquement des calculs, aucun affichage. Tout part de ce que le commerçant a noté.
    Règles : une donnée manquante donne null (l'écran dit ce qui manque), jamais une valeur inventée.
    - Recettes      = totaux encaissés notés jour par jour (S.rec)
    - Marchandises  = achats notés (S.ach), à leur date d'achat, payés ou non
@@ -39,7 +39,7 @@ const periode=(auj,g='m',k=0)=>{if(g=='m')return mois(auj,k);if(g=='j'){const d=
 const precedente=(auj,g='m',k=0)=>{if(g=='m')return avant(auj,k);const[a,b]=periode(auj,g,k);if(g!='a')return[plus(a,-7),plus(b,-7)];const y=+a.slice(0,4)-1;return[y+'-01-01',y+(b.slice(5)=='02-29'?'-02-28':b.slice(4))]};
 /* le résultat avec ce qui est noté, et ce qui manque pour qu'il soit juste. Rien n'est inventé : l'écran dit « provisoire » tant qu'il manque quelque chose */
 const resultat=t=>({m:c2(t.rec-t.ach-t.tva-t.dep),manque:[!t.jours&&'rec',!t.nach&&'ach',!t.ndep&&'dep'].filter(Boolean)});
-/* jours sans recette notée, depuis la toute première recette (avant, NIVO n'était pas là) et jusqu'à hier */
+/* jours sans recette notée, depuis la toute première recette (avant, IRBAH n'était pas là) et jusqu'à hier */
 const oublis=(S,a,b,auj)=>{const p=Object.keys(S.rec).sort()[0],L=[];if(!p)return L;const f=b<auj?b:plus(auj,-1);for(let d=a>p?a:p;d<=f;d=plus(d,1))if(S.rec[d]==null)L.push(d);return L};
 const ht=(S,m,k)=>S.tva?m/(1+S.tva[k]/100):m;
 /* coût des marchandises pour 100 € encaissés. Juste entre deux inventaires de la période, sinon estimé d'après les achats. Hors TVA si les taux sont connus */

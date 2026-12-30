@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Les réponses précises de Léo : un fournisseur, une catégorie, un repère, un jour ou un mois passé, un numéro de téléphone.
    Reponses.carnet(question, contexte) : contacts, jours de livraison, commandes. Pas d'argent : l'employé y a droit aussi.
    Reponses.argent(question, contexte) : les chiffres. Tout vient de ce qui est noté ; s'il manque quelque chose, Léo le dit. Rien n'est écrit ici. */

@@ -1,4 +1,4 @@
--- NIVO, base de données. À coller en une fois dans Supabase : SQL Editor, puis Run.
+-- IRBAH, base de données. À coller en une fois dans Supabase : SQL Editor, puis Run.
 -- Règle n°1 : un commerce ne voit jamais les données d'un autre.
 -- Règle n°2 : un employé ne reçoit jamais un montant. Les montants sont dans des tables à part, réservées au patron.
 -- Tout est refusé par défaut : une table n'est lisible que si une règle ci-dessous le dit.

@@ -1,9 +1,9 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Relier la caisse ou le TPE du commerçant : SumUp, Square ou Zettle, en lecture seule.
-   Il dit oui sur le site de sa caisse, puis NIVO lit ses encaissements par le relais (serveur/relais.mjs). La clé de la caisse n'arrive
+   Il dit oui sur le site de sa caisse, puis IRBAH lit ses encaissements par le relais (serveur/relais.mjs). La clé de la caisse n'arrive
    jamais ici : elle est dans un cookie que ce fichier ne peut pas lire. Cet appareil garde seulement le nom de la caisse et les totaux déjà lus.
    Rien n'est noté tout seul : le total est proposé dans « Recette du jour », et les produits passent par « Ventes de ta caisse ».
-   Seulement pour le patron, avec un compte NIVO. Une caisse pas encore ouverte côté relais n'est pas proposée. */
+   Seulement pour le patron, avec un compte IRBAH. Une caisse pas encore ouverte côté relais n'est pas proposée. */
 const Liaison = (() => {
 const K = 'nivo-caisse', KR = 'nivo-caisse-retour', NOMS = { sumup: 'SumUp', square: 'Square', zettle: 'Zettle' };
 const lit = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -43,8 +43,8 @@ const appel = async (r, b) => {
 };
 const DIT = {
   reseau: 'No internet connection. Try again in a moment.', panne: 'Your till isn’t responding. Try again later.', trop: 'Too many requests. Wait a few minutes.',
-  dehors: 'Sign in to your NIVO account first.', relier: 'Your till is no longer connected. Connect it again.', interdit: 'Your till won’t give access to your sales. Connect it with the owner’s account.',
-  compte: 'I can’t find a business on this account.', devise: 'For now, NIVO only reads tills that sell in euros. Nothing has been logged.', absente: 'This till isn’t available on NIVO yet.',
+  dehors: 'Sign in to your IRBAH account first.', relier: 'Your till is no longer connected. Connect it again.', interdit: 'Your till won’t give access to your sales. Connect it with the owner’s account.',
+  compte: 'I can’t find a business on this account.', devise: 'For now, IRBAH only reads tills that sell in euros. Nothing has been logged.', absente: 'This till isn’t available on IRBAH yet.',
   access_denied: 'You didn’t give access. Nothing is connected.', perdu: 'The connection got lost on the way. Start again from here.',
 };
 const dit = k => DIT[k] || 'That didn’t work. Try again.';
@@ -115,7 +115,7 @@ const suite = async () => {
     if (e.cur()?.x === x) ouvrir(); else passe();
   } catch (y) { if (e.cur()?.x === x) ouvrir(dit(y.k == 'refus' ? 'perdu' : y.k)); else e.toast(dit(y.k)); }
 };
-/* on enlève le lien ici, puis chez la caisse. j : la clé du compte NIVO, quand il est en train de sortir */
+/* on enlève le lien ici, puis chez la caisse. j : la clé du compte IRBAH, quand il est en train de sortir */
 const quitte = async j => {
   if (!lit(K)) return;
   ecrit(K, null);
@@ -136,18 +136,18 @@ const P = {
   charge: () => h2('Your till, your card reader') + '<p class="s">One moment…</p>',
   attend: x => h2('Connecting ' + x.nom) + '<p class="s">One moment…</p>',
   part: x => h2('Opening ' + x.nom) + '<p class="s">Sign in on their site and accept. You’ll come back here automatically.</p><button class="large" data-lz="choix">Go back</button>',
-  compte: () => h2('Your till, your card reader', 'You need a NIVO account first: your till’s key is kept in your name.') + '<div class="act"><button class="p one" data-lz="compte">Sign in</button></div>',
+  compte: () => h2('Your till, your card reader', 'You need an IRBAH account first: your till’s key is kept in your name.') + '<div class="act"><button class="p one" data-lz="compte">Sign in</button></div>',
   choix: x => {
     const L = Object.entries(ouvertes || {}), F = Object.values(NOMS).filter((n, i) => !(Object.keys(NOMS)[i] in (ouvertes || {})));
-    return h2('Connect your till or card reader', L.length ? 'NIVO reads what you take. It can’t charge or refund anyone.' : '') + (x.e ? `<p class="e" role="alert">${e.esc(x.e)}</p>` : '')
+    return h2('Connect your till or card reader', L.length ? 'IRBAH reads what you take. It can’t charge or refund anyone.' : '') + (x.e ? `<p class="e" role="alert">${e.esc(x.e)}</p>` : '')
       + (L.length ? `<div class="portes">${L.map(([f, C]) => `<button data-lf="${f}">Connect ${e.esc(C.nom)}</button>`).join('')}</div>` : '')
-      + (F.length ? `<p class="s">${L.length ? 'Not available yet' : 'Direct connection isn’t available yet'} on NIVO: ${F.join(', ')}.</p>` : '')
-      + `<h3>Another till</h3><p class="s">Almost all of them can give you a file of their sales. NIVO reads it.</p><button class="large" data-lz="fichier">Open my till’s file</button>
+      + (F.length ? `<p class="s">${L.length ? 'Not available yet' : 'Direct connection isn’t available yet'} on IRBAH: ${F.join(', ')}.</p>` : '')
+      + `<h3>Another till</h3><p class="s">Almost all of them can give you a file of their sales. IRBAH reads it.</p><button class="large" data-lz="fichier">Open my till’s file</button>
  <h3>Your bank’s card reader</h3><p class="s">It doesn’t connect to any app. In the evening, take the total from the end-of-day receipt and add the cash.</p><button class="large" data-lz="recette">Log today’s sales</button>`;
   },
   relie: x => {
     const l = lien(), D = Array.from({ length: x.n }, (_, i) => recule(auj(), i)), c = l.jours[D[0]];
-    return h2(e.esc(l.nom) + ' is connected', c ? 'Read at ' + new Date(c.t).toLocaleTimeString(Region.loc, { hour: '2-digit', minute: '2-digit' }) + '. NIVO can’t charge or refund anyone.' : 'NIVO reads what you take. It can’t charge or refund anyone.')
+    return h2(e.esc(l.nom) + ' is connected', c ? 'Read at ' + new Date(c.t).toLocaleTimeString(Region.loc, { hour: '2-digit', minute: '2-digit' }) + '. IRBAH can’t charge or refund anyone.' : 'IRBAH reads what you take. It can’t charge or refund anyone.')
       + (x.e ? `<p class="e" role="alert">${e.esc(x.e)}</p>` : '')
       + `<ul class="menu lij">${D.map(rang).join('')}</ul>${x.n < 14 ? '<button class="t large" data-lz="plus">See one more week</button>' : ''}
  <button class="p large" data-lz="produits">Import the products sold</button>

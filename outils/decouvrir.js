@@ -1,4 +1,4 @@
-// Le site de NIVO : peu de mots et beaucoup d'appli, lisible partout, vrai (métiers de l'appli, images présentes, rien d'extérieur), et ses boutons ouvrent NIVO, même chez ceux qui l'ont installé.
+// Le site d’IRBAH : peu de mots et beaucoup d'appli, lisible partout, vrai (métiers de l'appli, images présentes, rien d'extérieur), et ses boutons ouvrent IRBAH, même chez ceux qui l'ont installé.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), M = require('../metiers.js'), pales = require('./contraste.js');
 const R = path.join(__dirname, '..'), O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webmanifest: 'application/json' };
 let n = 0, bad = 0; const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ ') + m, c || x === undefined ? '' : JSON.stringify(x).slice(0, 600)); };
@@ -16,7 +16,7 @@ const page = fs.readFileSync(R + '/decouvrir.html', 'utf8');
   ok(texte(page.split('<main>')[1].split('</main>')[0]) <= 210, 'moins de 210 mots en tout', texte(page.split('<main>')[1].split('</main>')[0])); ok(titres.every(x => x[1] <= 16), 'une phrase courte par écran', titres.filter(x => x[1] > 16));
   const prog = [...page.matchAll(/<script([^>]*)>/g)].map(x => x[1].trim()), site = fs.readFileSync(R + '/vitrine/site.js', 'utf8');
   ok(prog.join() == 'src="vitrine/site.js",type="application/ld+json"' && !/https?:\/\/(?!nivo-stock\.nivocorporation\.workers\.dev|schema\.org")/i.test(page), 'un seul programme, le nôtre, et aucune adresse extérieure', prog);
-  ok(!/fetch|XMLHttp|sendBeacon|WebSocket|cookie|localStorage|https?:/.test(site), 'ce programme n’envoie et ne garde rien'); ok(JSON.parse(page.match(/ld\+json">([^<]+)</)[1]).name == 'NIVO', 'fiche pour les moteurs de recherche lisible');
+  ok(!/fetch|XMLHttp|sendBeacon|WebSocket|cookie|localStorage|https?:/.test(site), 'ce programme n’envoie et ne garde rien'); ok(JSON.parse(page.match(/ld\+json">([^<]+)</)[1]).name == 'IRBAH', 'fiche pour les moteurs de recherche lisible');
   ok(!/\bIA\b|intelligence artificielle|\bERP\b|leader|révolution|bientôt disponible/i.test(page.replace(/<[^>]+>/g, ' ')), 'ni surpromesse, ni fonction qui n’existe pas');
   ok(!/conforme|garanti|n°\s?1|clients satisfaits|témoignage|HACCP/i.test(page), 'ni promesse de conformité, ni faux avis');
   ok(/commerce d’exemple/.test(page) && /phase d’essai/.test(page) && /À toujours vérifier sur l’emballage/.test(page) && /sans lien avec la caisse/.test(page), 'dit que c’est un exemple, un essai, sans lien avec la caisse, et de vérifier l’emballage');
@@ -74,9 +74,9 @@ const page = fs.readFileSync(R + '/decouvrir.html', 'utf8');
     const T = []; await va('.fin-vue', 160); await p.waitForTimeout(300); for (const n of ['marges', '', 'achats', 'depenses']) { await p.locator(`[data-p="${n}"]`).tap(); await p.waitForTimeout(70); } await p.waitForTimeout(900); T.push(await page(), await p.locator('.fin-vue picture').count(), await p.evaluate(() => document.querySelector('.fin-vue img').currentSrc.match(/vitrine\/(\w+)-/)[1])); ok(T.join() == 'Dépenses,1,depenses', 'quatre touchers à la suite : c’est le dernier qui compte', T);
     const h = await p.evaluate(() => [document.querySelector('.barre').classList.contains('nuit'), getComputedStyle(document.querySelector('.marque')).color]); await va('#a-propos', 100); await p.waitForTimeout(400); ok(h[0] && h[1] == 'rgb(245, 245, 245)' && !await p.evaluate(() => document.querySelector('.barre').classList.contains('nuit')), 'l’en-tête s’accorde à la partie qu’il survole', h); await c.close(); }
 
-  // les boutons ouvrent NIVO ; chez ceux qui l'ont installée, /decouvrir montre bien la présentation et pas l'appli
-  const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); await p.goto(U + '/decouvrir'); await p.click('.hero .p'); await p.waitForSelector('#tabs', { state: 'attached' }); ok(new URL(p.url()).pathname == '/', '« Essayer NIVO » ouvre l’appli', p.url());
-  await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForFunction(() => !!navigator.serviceWorker.controller); await p.goto(U + '/decouvrir'); ok(/plus simple à gérer/.test(await p.locator('h1').innerText().catch(() => '')), 'NIVO installé : la présentation s’ouvre quand même');
+  // les boutons ouvrent IRBAH ; chez ceux qui l'ont installée, /decouvrir montre bien la présentation et pas l'appli
+  const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); await p.goto(U + '/decouvrir'); await p.click('.hero .p'); await p.waitForSelector('#tabs', { state: 'attached' }); ok(new URL(p.url()).pathname == '/', '« Essayer IRBAH » ouvre l’appli', p.url());
+  await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForFunction(() => !!navigator.serviceWorker.controller); await p.goto(U + '/decouvrir'); ok(/plus simple à gérer/.test(await p.locator('h1').innerText().catch(() => '')), 'IRBAH installé : la présentation s’ouvre quand même');
   await p.click('footer a[href="donnees.html"]'); ok(/Tes données/.test(await p.locator('h1').innerText()), '« Tes données » s’ouvre'); await c.close();
   await b.close(); srv.close(); console.log(n + ' vérifications, ' + bad + ' problème(s)'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('ARRÊT', e.message.slice(0, 500)); process.exit(1); });

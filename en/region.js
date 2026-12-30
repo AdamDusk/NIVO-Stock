@@ -1,6 +1,6 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Ce qui change d'un pays anglophone à l'autre : la monnaie, l'ordre jour/mois, le nom de la taxe. Rien n'est envoyé : tout reste sur l'appareil.
-   Au départ, NIVO regarde le fuseau horaire du téléphone (Londres → £, Dublin → €, New York → $). Le commerçant peut changer dans « My business ». */
+   Au départ, IRBAH regarde le fuseau horaire du téléphone (Londres → £, Dublin → €, New York → $). Le commerçant peut changer dans « My business ». */
 const Region = (() => {
   const lit = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, note = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const fuseau = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();

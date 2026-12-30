@@ -1,5 +1,5 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* Les icônes de NIVO : une seule famille, Lucide (lucide.dev, licence ISC, © Lucide Icons and Contributors).
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+/* Les icônes d’IRBAH : une seule famille, Lucide (lucide.dev, licence ISC, © Lucide Icons and Contributors).
    Fabriqué par outils/icones.js : pour en ajouter une, l'écrire là-bas. Chaque icône est un tracé pour une grille de 24. */
 const Icones={
  mic:'M12 19v3M19 10v2a7 7 0 0 1-14 0v-2M12 2h0a3 3 0 0 1 3 3v7a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-7a3 3 0 0 1 3 -3z',

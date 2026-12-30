@@ -1,5 +1,5 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* Ce que Léo sait sans IA : mode d'emploi de NIVO et conseils de métier, écrits à l'avance et appuyés sur les données notées.
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+/* Ce que Léo sait sans IA : mode d'emploi d’IRBAH et conseils de métier, écrits à l'avance et appuyés sur les données notées.
    Savoir(question, contexte) -> { etat, texte, boutons } ou null. Il ne promet jamais qu'un produit est sain ni que le commerce est en règle. */
 const Savoir=(()=>{
 const net=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim(),eur=n=>Region.eur(n);
@@ -33,7 +33,7 @@ const L=[
 [/\b(organi[sz]\w*|arrang\w*|tid(?:y|ying)|layout|rotat\w*|first in|fifo|display)\b/,()=>R('speaking','Oldest at the front, newest at the back. At each delivery, move the older ones forward. It’s the habit that avoids the most waste.',B('See my stock','stock'))],
 [/\b(how (?:much|many)|when|how)\b.*\border\b|\bsuppliers?\b.*\b(negotiat\w*|cheaper)\b|\bcheap(?:er|est)\b/,c=>R('speaking',c.argent?.fournisseurs.length>1?'Look at the Prices screen: I compare what you pay each supplier.':'Add your suppliers and enter the purchase price at each delivery: I’ll tell you who’s cheapest.',B('Compare prices','hausse'),B('My reorder list','rachat'))],
 [/\b(vat|gst|tax\w*|declar\w*|hmrc|irs|law|legal\w*|regulations?|rules|hygiene|haccp|inspect\w*|temperatures?|allergens?|food safety)\b/,()=>R('thinking','I don’t want to get this one wrong. For tax, ask your accountant. For hygiene and temperatures, follow the packaging and the official rules for your trade.')],
-[/\b(install\w*|icon|home screen|offline|no internet|without internet|connection|wi-?fi)\b/,()=>R('speaking','NIVO installs from the menu and works without internet. Only looking up a new barcode needs a connection.')],
+[/\b(install\w*|icon|home screen|offline|no internet|without internet|connection|wi-?fi)\b/,()=>R('speaking','IRBAH installs from the menu and works without internet. Only looking up a new barcode needs a connection.')],
 [/\b(what (?:can|do) you (?:do|know)|can you do|help|what are you for|how does (?:this|it|nivo) work|how do you work|instructions)\b/,()=>R('greeting','I log things for you: “add 6 milks”, “sold 3 cokes”, “expense 45 electricity”. And I answer: “how much did I make yesterday”, “how much do I owe Metro”, “what’s my best day”.',{t:'What should I do now?',demande:'Tips'},B('Open the menu','plus'))],
 [/^(?:hi|hello|hey|good (?:morning|afternoon|evening)|hiya|morning|yo)\b.{0,12}$|\bhow are you\b/,c=>R('greeting',`Hi${c.prenom?' '+c.prenom:''}! ${c.aTraiter.length?`You have ${c.aTraiter.length} product${c.aTraiter.length>1?'s':''} to look at today.`:'Nothing urgent on dates.'}`,c.aTraiter.length?B('Deal with them','traiter'):{t:'A tip?',demande:'Tips'})],
 [/^(?:thanks?(?: you)?|cheers|great|perfect|brilliant|awesome|ok(?:ay)?|cool|nice|lovely|good)\b.{0,20}$/,()=>R('happy','You’re welcome. I’m here if you need me.')],

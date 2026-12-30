@@ -1,4 +1,4 @@
-// NIVO en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Lecture des codes-barres dans le téléphone : gratuite, rien n'est envoyé.
    Scanner.ouvrir(code => …) : caméra en direct si elle est permise, sinon photo, sinon code tapé.
    Scanner.ouvrir(f, {titre,n,fin}) : à la suite. Le scanner reste ouvert, f(code) renvoie {t: texte, mal, n: total}, et fin() est appelée à la fermeture.
@@ -59,8 +59,8 @@ const video=async()=>{const me=++tour,t1=Date.now();if(!direct||!navigator.media
  $('sl').onclick=async()=>{const on=$('sl').getAttribute('aria-pressed')!='true',sur=annonce(),mets=L=>piste.applyConstraints({advanced:L});$('sl').disabled=true;
   // le zoom et la mise au point sont redonnés avec la lampe, sinon le téléphone les oublie
   try{await(sur?mets([{...a,torch:on}]).catch(()=>mets([{torch:on}])):mets([{torch:on},...(Object.keys(a).length?[a]:[])]));if(me!=tour)return;lampe(on);
-   if(on)dire(sur||piste.getSettings?.().torch?PLACE:'No light? This phone won’t let NIVO use the torch. Take a photo of the code.')}
-  catch{if(me==tour){refus=true;$('sl').hidden=true;dire('This phone won’t let NIVO use the torch. Take a photo of the code.')}}finally{$('sl').disabled=false}};
+   if(on)dire(sur||piste.getSettings?.().torch?PLACE:'No light? This phone won’t let IRBAH use the torch. Take a photo of the code.')}
+  catch{if(me==tour){refus=true;$('sl').hidden=true;dire('This phone won’t let IRBAH use the torch. Take a photo of the code.')}}finally{$('sl').disabled=false}};
  try{const image=veille(5000,NOIRE,1);await v.play();image();const lecteur=veille(8000,'The reader is slow to start. Type the digits under the bars.');await charger();lecteur()}catch(e){if(me==tour){stop();photo('The reader couldn’t start.')}return}
  let vu='',n=0,k=0;const Z=[[1280,.85],[1280,.55],[960,1],[1280,.85,35],[1280,.55,0,2,2],[1280,.7,18,2,2],[1280,.55],[1280,.7,-12],[960,1],[1280,.85,-35]];let t0=Date.now(),aide=0,sombre=0,der='',vuA=0;
  while(me==tour){ // deux lectures identiques d'affilée pour être sûr

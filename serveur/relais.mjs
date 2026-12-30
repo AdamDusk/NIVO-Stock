@@ -1,8 +1,8 @@
-/* Le relais : un petit programme chez Cloudflare, entre NIVO et la caisse du commerçant. Gratuit (100 000 demandes par jour).
+/* Le relais : un petit programme chez Cloudflare, entre IRBAH et la caisse du commerçant. Gratuit (100 000 demandes par jour).
    Il fait trois choses, et rien d'autre :
    1. relier une caisse ou un TPE (SumUp, Square, Zettle) : le commerçant dit oui sur le site de sa caisse, qui donne une clé de LECTURE ;
    2. lire les encaissements d'une journée, et n'en garder que les totaux et les produits. Ni carte, ni nom, ni adresse de client ;
-   3. chercher dans Open Food Facts un code-barres absent de NIVO.
+   3. chercher dans Open Food Facts un code-barres absent d’IRBAH.
    Il n'enregistre rien. La clé de la caisse est dans un cookie que l'appli ne peut pas lire (HttpOnly), sur l'appareil du patron, lié à son compte.
    Une caisse n'est proposée que si ses deux réglages existent dans Cloudflare (Settings › Variables and Secrets, type « Secret ») :
    SUMUP_ID et SUMUP_SECRET, SQUARE_ID et SQUARE_SECRET, ZETTLE_ID et ZETTLE_SECRET. Aucune clé ici, ni dans Git.
@@ -147,7 +147,7 @@ const CAISSES = {
 const cles = (env, f) => { const F = f.toUpperCase(), id = env[F + '_ID'], s = env[F + '_SECRET']; return Object.hasOwn(CAISSES, f) && id && s ? [String(id).trim(), String(s).trim()] : null; };
 const range = (c, j) => Object.assign(c, { a: j.access_token, r: j.refresh_token || c.r, x: j.expires_at ? Date.parse(j.expires_at) : Date.now() + (j.expires_in || 3600) * 1e3 });
 
-/* --- Qui demande ? Le compte NIVO est vérifié auprès de la base à chaque fois (retenu une minute) --- */
+/* --- Qui demande ? Le compte IRBAH est vérifié auprès de la base à chaque fois (retenu une minute) --- */
 const vus = new Map();
 const personne = async (req, env) => {
   const j = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(req.headers.get('authorization') || '')?.[1];
@@ -180,7 +180,7 @@ const produit = async (code, ctx, en) => {
   const cache = globalThis.caches?.default, cle = new Request('https://nivo.cache/produit/' + code + (en ? '?l=en' : '')), deja = await cache?.match(cle);
   if (deja) return new Response(deja.body, deja);
   let r, p = null;
-  try { r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${code}?product_type=all&${en ? 'lc=en&fields=product_name,product_name_en,generic_name_en' : 'lc=fr&cc=fr&fields=product_name,product_name_fr,generic_name_fr'},brands,quantity`, { headers: { 'user-agent': 'NIVO/1.0 (https://nivo-stock.nivocorporation.workers.dev)', accept: 'application/json' }, signal: AbortSignal.timeout(8000) }); } catch { throw new Souci('panne'); }
+  try { r = await fetch(`https://world.openfoodfacts.org/api/v3/product/${code}?product_type=all&${en ? 'lc=en&fields=product_name,product_name_en,generic_name_en' : 'lc=fr&cc=fr&fields=product_name,product_name_fr,generic_name_fr'},brands,quantity`, { headers: { 'user-agent': 'IRBAH/1.0 (https://nivo-stock.nivocorporation.workers.dev)', accept: 'application/json' }, signal: AbortSignal.timeout(8000) }); } catch { throw new Souci('panne'); }
   if (r.status == 429) throw new Souci('trop', 429);
   if (!r.ok && r.status != 404) throw new Souci('panne');
   try { p = nommer((await r.json()).product || {}, en ? 'en' : 'fr'); } catch { if (r.ok) throw new Souci('panne'); }
@@ -226,7 +226,7 @@ export default {
     if (!url.pathname.startsWith('/relais/')) return env.ASSETS ? env.ASSETS.fetch(req) : new Response('', { status: 404 });
     let c = null, avant = null;
     try {
-      // seulement depuis NIVO : jamais depuis un autre site
+      // seulement depuis IRBAH : jamais depuis un autre site
       const o = req.headers.get('origin'), s = req.headers.get('sec-fetch-site');
       if (o && o != url.origin || s && s != 'same-origin') throw new Souci('ailleurs', 403);
       if (!m) throw new Souci('inconnu', 404);
