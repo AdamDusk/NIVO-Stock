@@ -57,7 +57,8 @@ button[aria-busy=true]:disabled{position:relative;color:transparent!important;op
 /* Rien de l'appli ne se voit derrière la porte, même quand l'iPhone ajoute ses barres pour ouvrir la page de Google */
 #porte,#hi,#inst{box-shadow:0 0 0 100vmax var(--night)}html:has(#porte:not([hidden])),body:has(#porte:not([hidden])){background:var(--night)}body:has(#porte:not([hidden])) :is(#app,nav,#note),body:has(#hello:empty) nav{visibility:hidden}
 #porte .tarde{display:grid;gap:12px;opacity:0;animation:tarde .3s 1.5s forwards}@keyframes tarde{to{opacity:1}}
-#porte leo-bot{width:190px;height:190px;aspect-ratio:auto;margin:0 auto;flex:none}#porte h2{font-size:2rem;line-height:1.1;letter-spacing:-.022em;text-align:center;overflow-wrap:anywhere}#porte .s{text-align:center}#porte .form{margin:0}#porte .pt{font-size:1rem}#porte .t b{color:var(--or);font-weight:600}#porte .t{color:var(--soft);font-weight:400}#porte .act{display:grid;gap:12px}
+#porte leo-bot{width:190px;height:190px;aspect-ratio:auto;margin:0 auto;flex:none}#porte h2{font-size:2rem;line-height:1.1;letter-spacing:-.022em;text-align:center;overflow-wrap:anywhere}#porte .s{text-align:center}#porte .form{margin:0}#porte .pt{font-size:1rem}#porte .t b{color:var(--or);font-weight:600}#porte .t{color:var(--soft);font-weight:400}
+a.t.large{display:flex;justify-content:center;align-items:center;min-height:48px;text-underline-offset:5px} /* le lien vers l'autre langue */#porte .act{display:grid;gap:12px}
 .portes{display:grid;gap:12px;margin-top:8px}.portes button{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--g8);min-height:56px}.portes .lg{stroke:none}.ou{display:flex;align-items:center;gap:14px;color:var(--soft)}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--gb)}.carte.enl{margin-top:16px;background:var(--g6)}
 
 /* En-tête */
