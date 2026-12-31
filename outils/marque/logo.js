@@ -19,6 +19,7 @@ ecris('outils/marque/icone.svg',svg(100,100,tuile(BRUN,CREME)));
 ecris('outils/marque/icone-rond.svg',svg(100,100,rond));
 // le symbole, d'une seule couleur : le store est un trou dans la tuile
 const sym='M12.48 0L35.52 0C42.41 0 48 5.59 48 12.48L48 35.52C48 42.41 42.41 48 35.52 48L12.48 48C5.59 48 0 42.41 0 35.52L0 12.48C0 5.59 5.59 0 12.48 0Z'+pose(STORE,.48,0,0);
+{const f='outils/fiche/fiche.html',t=lis(f),n=t.replace(/(<header><svg viewBox="0 0 48 48"><path fill-rule="evenodd" d=")[^"]+/,(_,a)=>a+sym);ecris(f,n)}
 for(const f of['index.html','decouvrir.html']){const t=lis(f),n=t.replace(/(<symbol id="sym" viewBox="0 0 48 48"><path fill-rule="evenodd" d=")[^"]+/,(_,a)=>a+sym);if(f==='index.html'&&n===t&&!t.includes(sym))throw Error('symbole absent de '+f);ecris(f,n)}
 // en très grand, le navigateur taille les courbes en facettes : on lui donne chaque courbe déjà découpée en 96 morceaux
 const fin=s=>s.replace(/<rect width="100" height="100" rx="26"/g,()=>{const c=[[74,26,-90],[74,74,0],[26,74,90],[26,26,180]],P=[];for(const[x,y,a]of c)for(let i=0;i<=96;i++){const t=(a+i*90/96)*Math.PI/180;P.push((x+26*Math.cos(t)).toFixed(4)+' '+(y+26*Math.sin(t)).toFixed(4))}return'<path d="M'+P.join('L')+'Z"'})
