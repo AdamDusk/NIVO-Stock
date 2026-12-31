@@ -10,8 +10,7 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 |---|---|
 | Nom, avec les élisions (« d’IRBAH », « qu’IRBAH », « an IRBAH account ») | `index.html`, les `.js` de l'appli, `donnees.html`, `404.html`, `decouvrir.html`, `vitrine/site.js`, `outils/anglais/textes.txt` |
 | Nom des fichiers exportés | `irbah-….csv`, `irbah-sauvegarde-….json` (une ancienne sauvegarde NIVO se relit toujours) |
-| Symbole | dessiné une fois dans `index.html` (`#sym`), repris avec `<use>` ; à part dans `decouvrir.html` et `icones/irbah.svg` |
-| Icônes de l'appli | `icones/`, fabriquées par `python3 outils/marque/icones.py` à partir de `outils/marque/icone.svg` et `icone-rond.svg` |
+| Logo | un seul dessin fait foi : `outils/marque/logo.svg`, tracé le 31 décembre 2026 d'après l'image choisie par Adam. `node outils/marque/logo.js` en tire tout le reste : `icones/`, `#sym` dans `index.html` et `decouvrir.html`, et les images 4K (`node outils/marque/logo.js un-dossier`) |
 | Couleurs | en haut de `index.html`, `decouvrir.html` et `donnees.html` |
 | Captures, image de partage, fiche A4 | `vitrine/`, `outils/vitrine/`, `outils/fiche/` |
 
@@ -54,6 +53,6 @@ Léo comprend toujours une question qui dit « NIVO ».
 1. Vérifier IRBAH dans la base de l'INPI, classes 9, 35 et 42, noms proches compris.
 2. (fait et vérifié le 30 décembre 2026) Supabase, modèles de mail : coller `serveur/mail-code.html`, objet « IRBAH : ton code / your code ».
 3. (fait et vérifié le 30 décembre 2026) Nom d'expéditeur des mails : Supabase, Authentication, Emails, SMTP Settings, « Sender name » : IRBAH (c'est lui que les clients voient). Puis le même nom dans Brevo, Senders. Ne pas toucher à l'adresse, à l'hôte ni au mot de passe.
-4. Google Auth Platform, Branding : nom IRBAH. Le logo attend le nom de domaine : le changer lance une vérification de Google.
+4. Google Auth Platform, Branding : nom Irbah. Le logo attend le nom de domaine : le changer lance une vérification de Google.
 5. (fait et vérifié le 30 décembre 2026) Gmail : nom affiché, signature et réponse automatique.
 6. Nom de domaine : une fois le nom sûr. Il faudra changer ensemble Cloudflare, Supabase (URL Configuration), Google (origines), Brevo, le QR code de la fiche et `installe.js` (`ADRESSE`).
