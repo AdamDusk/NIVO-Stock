@@ -31,7 +31,7 @@ Décision du 31 décembre 2026 : deux applications. Irbah Retail, celle-ci, pour
 - Le rouge framboise, le miel et le vert feuille ne servent qu'à prévenir : urgent, bientôt, bon. L'orange de la marque n'est jamais une alerte.
 - Police : Nunito pour les titres et les grands montants, Inter pour tout le reste.
 - Décor (store rayé, feuillage) : en haut du site et sur les visuels seulement. Jamais dans les écrans de travail.
-- Léo garde son dessin, ses poses et ses mots. Sa casquette et son tablier sont en terre cuite `#7e2912`, l'emblème est le store. Il n'a pas d'IA : ne pas l'écrire.
+- Léo garde son dessin, ses poses et ses mots. Sa casquette et son tablier sont en terre cuite `#7e2912`, l'emblème est le store. Sur le tablier, le store est celui du grand Léo de la planche d'origine, et il reste visible à chaque pose (`outils/degrades.js` le vérifie) ; seuls les panneaux « alerte » et « bilan » passent devant. Il n'a pas d'IA : ne pas l'écrire.
 
 ## Ce qui garde l'ancien nom, exprès
 
