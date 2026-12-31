@@ -22,7 +22,7 @@ Décision du 31 décembre 2026 : deux applications. Irbah Retail, celle-ci, pour
 
 ## Les règles de la marque
 
-- Nom affiché : « Irbah », une seule majuscule. Nom complet : « Irbah Retail ».
+- Nom affiché : « Irbah », une seule majuscule. Nom complet : « Irbah Retail ». Sous l'icône du téléphone : « Irbah Retail », pour la distinguer d'« Irbah Business » (`apple-mobile-web-app-title` dans `index.html`, `short_name` dans les deux `.webmanifest`).
 - Slogan, toujours en entier : « Votre partenaire au quotidien pour faire grandir votre commerce. » Sur le site et les images de partage, pas dans les écrans de travail.
 - Logo : la tuile terre cuite en dégradé et son store crème (`icones/irbah.svg`), puis le nom dessiné (`icones/mot.svg`), jamais retapé avec une police.
 - Dans l'appli, un fond calme : crème très pâle `#fbf6f0` en clair, presque noir à peine tiédi `#16110f` en sombre (validé par Adam le 31 décembre 2026 : trop d'orange fatiguait les yeux et cachait les boutons). Pas de grand aplat brun ni orange. Le site garde sa crème `#fdf1e5` et son brun `#1c0d07` ; ses captures sans cadre prennent son fond.
