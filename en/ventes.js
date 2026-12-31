@@ -1,4 +1,4 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* L'écran « Ventes de ta caisse » : choisir le fichier, vérifier, noter d'un coup. Les calculs sont dans caisse.js.
    Quand une caisse est reliée (liaison.js), ses ventes arrivent ici de la même façon, sans fichier.
    Le fichier ne quitte pas l'appareil et n'est pas gardé. Rien n'est noté avant le bouton du bas, et tout s'annule.
@@ -65,7 +65,7 @@ const accueil = () => { const n = Liaison.nom(); return `${F?.mal ? `<div class=
  ${n ? `<h3>${esc(n)}</h3><button class="p large" data-vl="0">Import today’s sales</button><button class="large" data-vl="1">Yesterday’s</button><h3>Or with a file</h3>` : ''}
  <ol class="pas3"><li>In your till, or on its website, open sales <b>by item</b>.</li><li>Choose the day, then “Export”, as CSV or Excel.</li><li>Open that file here. I’ll show you everything before logging.</li></ol>
  ${choisir('Choose the file', !n)}
- <p class="s note">The file stays on your device: it isn’t sent or kept.${n ? '' : ' Your till isn’t connected to IRBAH.'}</p>${n || !Compte.actif ? '' : '<button class="large" data-do="relie">Connect my till</button>'}`; };
+ <p class="s note">The file stays on your device: it isn’t sent or kept.${n ? '' : ' Your till isn’t connected to Irbah.'}</p>${n || !Compte.actif ? '' : '<button class="large" data-do="relie">Connect my till</button>'}`; };
 
 const exemple = c => { const l = F.lignes.slice(F.col.ligne + 1).find(l => l[c]); return l ? ': ' + String(l[c]).slice(0, 24) : ''; };
 const colonne = (k, t, vide) => `<label for="vc-${k}">${t}</label><select id="vc-${k}" data-vc="${k}"><option value="">${vide}</option>${F.lignes[F.col.ligne].map((h, i) => `<option value="${i}" ${F.col[k] === i ? 'selected' : ''}>${esc((h || 'Column ' + (i + 1)) + exemple(i))}</option>`).join('')}</select>`;
@@ -107,7 +107,7 @@ const apercu = () => {
  ${R.inconnu.length ? `<details ${R.sur.length || R.doute.length ? '' : 'open'}><summary>${pl(R.inconnu.length, 'item')} not in your stock</summary><p class="s">Not logged. If one of them is in your stock under another name, choose it: I’ll remember.</p>
  <ul class="vqs">${inc.map(x => `<li class="vq"><div><strong>${uni(x.n)}</strong><span class="s">${pl(x.q, 'sold')} at the till</span></div>${quoi(x, [], L)}</li>`).join('')}</ul>${inc.length < R.inconnu.length ? '<button data-vp>See all</button>' : ''}</details>` : ''}
  ${R.jamais.length ? `<details><summary>${pl(new Set(R.jamais.map(v => v.n)).size, 'article')} set aside</summary><p class="s">You told me they’re not in your stock.</p><button data-vr>Ask me again</button></details>` : ''}
- ${V.poids.length ? `<details><summary>${pl(V.poids.length, 'product')} sold by weight</summary><p class="s">IRBAH counts in items. What’s sold by weight isn’t logged: ${esc(V.poids.slice(0, 8).map(v => v.n).join(', '))}${V.poids.length > 8 ? '…' : ''}</p></details>` : ''}
+ ${V.poids.length ? `<details><summary>${pl(V.poids.length, 'product')} sold by weight</summary><p class="s">Irbah counts in items. What’s sold by weight isn’t logged: ${esc(V.poids.slice(0, 8).map(v => v.n).join(', '))}${V.poids.length > 8 ? '…' : ''}</p></details>` : ''}
  ${V.futur && V.L.length ? '<p class="s">Sales dated in the future were left out.</p>' : ''}
  ${n ? `<button class="p large colle plein" data-vok>Log: ${pl(n, mot())}</button>` : deja ? `<div class="ex"><p>Nothing more to log${R.doute.length ? ' yet' : ': it’s all there already'}.</p></div>` : ''}
  ${choisir('Choose another file')}`;

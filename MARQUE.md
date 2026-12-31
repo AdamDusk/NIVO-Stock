@@ -11,18 +11,26 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 | Nom, avec les élisions (« d’IRBAH », « qu’IRBAH », « an IRBAH account ») | `index.html`, les `.js` de l'appli, `donnees.html`, `404.html`, `decouvrir.html`, `vitrine/site.js`, `outils/anglais/textes.txt` |
 | Nom des fichiers exportés | `irbah-….csv`, `irbah-sauvegarde-….json` (une ancienne sauvegarde NIVO se relit toujours) |
 | Symbole | dessiné une fois dans `index.html` (`#sym`), repris avec `<use>` ; à part dans `decouvrir.html` et `icones/irbah.svg` |
-| Icônes de l'appli | `icones/`, fabriquées par `python3 outils/marque/icones.py` à partir du visuel d'origine `outils/marque/irbah.png`, refait en 4096 px dans `outils/marque/irbah-4k.png` |
+| Icônes de l'appli | `icones/`, fabriquées par `python3 outils/marque/icones.py` à partir de `outils/marque/icone.svg` et `icone-rond.svg` |
 | Couleurs | en haut de `index.html`, `decouvrir.html` et `donnees.html` |
 | Captures, image de partage, fiche A4 | `vitrine/`, `outils/vitrine/`, `outils/fiche/` |
 
+## D'IRBAH à Irbah Retail
+
+Décision du 31 décembre 2026 : deux applications. Irbah Retail, celle-ci, pour les commerces alimentaires. IRBAH Business, à part, pour les PME (noir et blanc, les deux barres penchées).
+
 ## Les règles de la marque
 
-- Noir, blanc et gris. Le rouge, l'orange et le vert ne servent qu'à prévenir : urgent, bientôt, bon. Jamais pour décorer.
-- `--plein` : le fond de l'action principale (noir en clair, blanc en sombre), `--sur` : son texte. Une seule action pleine par écran.
-- `--vif` : un texte ou une icône qui compte. `--soft` : le reste.
-- Le symbole est d'une seule couleur, celle du texte. L'horizon lumineux est réservé à l'icône de l'appli.
-- Police : Inter. Bordures fines, ombres discrètes.
-- Léo ne change pas : ni son nom, ni son dessin, ni ses mots. Son doré est à lui. Il n'a pas d'IA : ne pas l'écrire.
+- Nom affiché : « Irbah », une seule majuscule. Nom complet : « Irbah Retail ».
+- Slogan, toujours en entier : « Votre partenaire au quotidien pour faire grandir votre commerce. » Sur le site et les images de partage, pas dans les écrans de travail.
+- Logo : la tuile brune `#451a07` et son store `#fbf4ee` (`#sym` dans `index.html`), puis le nom dessiné (`icones/mot.svg`), jamais retapé avec une police.
+- Fond crème `#fdf1e5` en clair, brun profond `#1c0d07` en sombre. Jamais de noir ni de gris neutre.
+- `--plein` : le fond de l'action principale (terre cuite en clair, orange en sombre), `--sur` : son texte. Une seule action pleine par écran.
+- `--vif` : un lien, une icône active. `--soft` : le reste.
+- Le rouge framboise, le miel et le vert feuille ne servent qu'à prévenir : urgent, bientôt, bon. L'orange de la marque n'est jamais une alerte.
+- Police : Nunito pour les titres et les grands montants, Inter pour tout le reste.
+- Décor (store rayé, feuillage) : en haut du site et sur les visuels seulement. Jamais dans les écrans de travail.
+- Léo garde son dessin, ses poses et ses mots. Sa casquette et son tablier sont en terre cuite `#7e2912`, l'emblème est le store. Il n'a pas d'IA : ne pas l'écrire.
 
 ## Ce qui garde l'ancien nom, exprès
 
@@ -40,6 +48,8 @@ Personne ne les voit. Les changer ferait perdre des données ou couperait un ser
 Léo comprend toujours une question qui dit « NIVO ».
 
 ## À faire hors du code (Adam)
+
+0. Au passage à Irbah Retail : coller à nouveau `serveur/mail-code.html` dans Supabase (nouvelles couleurs), et mettre « Irbah » en nom d'expéditeur dans Supabase, Brevo et Google.
 
 1. Vérifier IRBAH dans la base de l'INPI, classes 9, 35 et 42, noms proches compris.
 2. (fait et vérifié le 30 décembre 2026) Supabase, modèles de mail : coller `serveur/mail-code.html`, objet « IRBAH : ton code / your code ».

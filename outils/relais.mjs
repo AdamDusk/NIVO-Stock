@@ -73,11 +73,11 @@ est('SumUp : lecture seulement', new URL(r.o.caisses.sumup.aller).searchParams.g
 est('Square : lecture seulement', new URL(r.o.caisses.square.aller).searchParams.get('scope'), 'MERCHANT_PROFILE_READ ORDERS_READ');
 est('Zettle : lecture seulement', new URL(r.o.caisses.zettle.aller).searchParams.get('scope'), 'READ:PURCHASE');
 est('sans réglage, rien n’est proposé', (await va('etat', null, { m: 'GET', e: { ...env, SUMUP_SECRET: '', SQUARE_ID: undefined, ZETTLE_ID: '' } })).o.caisses, {});
-est('sans compte IRBAH : refusé', (await va('entrer', { f: 'sumup', code: 'bon' }, { j: '' })).s, 401);
-est('faux compte IRBAH : refusé', (await va('entrer', { f: 'sumup', code: 'bon' }, { j: 'x.y.z' })).s, 401);
+est('sans compte Irbah : refusé', (await va('entrer', { f: 'sumup', code: 'bon' }, { j: '' })).s, 401);
+est('faux compte Irbah : refusé', (await va('entrer', { f: 'sumup', code: 'bon' }, { j: 'x.y.z' })).s, 401);
 est('depuis un autre site : refusé', (await va('ventes', jour, { h: { origin: 'https://ailleurs.fr' } })).s, 403);
 est('depuis un autre site (navigateur) : refusé', (await va('ventes', jour, { h: { 'sec-fetch-site': 'cross-site' } })).s, 403);
-est('depuis IRBAH : accepté', (await va('etat', null, { m: 'GET', h: { origin: SITE, 'sec-fetch-site': 'same-origin' } })).s, 200);
+est('depuis Irbah : accepté', (await va('etat', null, { m: 'GET', h: { origin: SITE, 'sec-fetch-site': 'same-origin' } })).s, 200);
 est('adresse inconnue', [(await va('constructor')).s, (await va('etat/../../x')).s, (await va('toString', null, { m: 'GET' })).s], [404, 200, 404]);
 est('caisse inconnue', [(await va('entrer', { f: 'constructor', code: 'bon' })).s, (await va('entrer', { f: 'autre', code: 'bon' })).s, (await va('entrer', {})).s], [404, 404, 404]);
 est('formulaire d’un autre type : refusé', (await va('ventes', jour, { h: { 'content-type': 'text/plain' } })).s, 404);
@@ -138,7 +138,7 @@ await va('entrer', { f: 'zettle', code: 'bon' }); reponse['oauth.zettle.com'] = 
 
 /* --- Le catalogue en ligne --- */
 r = await va('produit/3017620422003', null, { m: 'GET' }); est('produit trouvé', r.o, { p: { n: 'Nutella Ferrero', v: '400', u: 'g' } });
-est('on se présente, sans adresse personnelle', appels.at(-1)[1].headers['user-agent'].startsWith('IRBAH/1.0 (https://') && !/@/.test(appels.at(-1)[1].headers['user-agent']));
+est('on se présente, sans adresse personnelle', appels.at(-1)[1].headers['user-agent'].startsWith('Irbah/1.0 (https://') && !/@/.test(appels.at(-1)[1].headers['user-agent']));
 est('produit inconnu', (await va('produit/3017620422010', null, { m: 'GET' })).o, { p: null });
 est('en anglais : le nom anglais, l’eau et les lots', [{ product_name: 'Haricots', product_name_en: 'Baked beans', brands: 'Heinz', quantity: '415 g' }, { product_name: 'Water', brands: 'Volvic', quantity: '6 x 50 cl' }].map(p => nommer(p, 'en')), [{ n: 'Baked beans Heinz', v: '415', u: 'g' }, { n: 'Volvic water x6', v: '50', u: 'cl' }]);
 r = await va('produit/3017620422003?l=en', null, { m: 'GET' }); est('en anglais : on demande le nom anglais', [r.s, /lc=en&/.test(appels.at(-1)[0]), /_fr/.test(appels.at(-1)[0])], [200, true, false]);

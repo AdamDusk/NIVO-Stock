@@ -1,5 +1,5 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* Ce qu’IRBAH t'a vraiment évité de perdre. Un seul calcul, montré partout : bilan, semaine, Léo, message envoyé.
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+/* Ce qu’Irbah t'a vraiment évité de perdre. Un seul calcul, montré partout : bilan, semaine, Léo, message envoyé.
    « Sauvé à temps » = noté vendu (ou utilisé) alors que le paquet était dans ses 3 derniers jours, sa date conseillée passée, ou remisé à −30 %.
    Prudent exprès : un produit arrivé avec 3 jours ou moins n'est pas compté (une salade du matin est toujours « près de la date »), ni un produit sans prix dans les euros.
    La marque est écrite sur la ligne d'historique au moment de la vente (raison « date ») : chaque euro se retrouve, ligne par ligne, dans les mouvements. */

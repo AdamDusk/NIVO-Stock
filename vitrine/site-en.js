@@ -1,5 +1,5 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* Le site d’IRBAH : la démonstration à toucher, les pages à faire glisser, le menu, les apparitions au défilement.
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+/* Le site d’Irbah : la démonstration à toucher, les pages à faire glisser, le menu, les apparitions au défilement.
    Sans ce fichier, tout reste lisible : la classe « js » ne fait qu'ajouter. Rien n'est envoyé nulle part. */
 document.documentElement.classList.add('js');
 // l'ancienne adresse, au nom de NIVO : la même page, à la nouvelle
@@ -9,7 +9,7 @@ if(location.hostname=='nivo-stock.nivocorporation.workers.dev')location.hostname
 // refaite par outils/vitrine/images.js, qui donne aussi ces places
 const COUCHES = {
   accueil: [
-    ['accueil', 'The IRBAH home screen: £23.82 to save on 4 products.', 'Start', [9.49, 33.49, 21.92, 5.92]],
+    ['accueil', 'The Irbah home screen: £23.82 to save on 4 products.', 'Start', [9.49, 33.49, 21.92, 5.92]],
     ['demo2', 'Home screen: £15.72 to save, 1 product already checked.', 'Continue', [9.49, 39.41, 30.2, 5.92]],
     ['demo3', 'Home screen: £15.72 to save, 2 products already checked.', 'Continue', [9.49, 39.41, 30.2, 5.92]],
     ['demo4', 'Home screen: £10.22 to save, 3 products already checked.', 'Continue', [9.49, 39.41, 30.2, 5.92]],
@@ -109,8 +109,8 @@ addEventListener('DOMContentLoaded', () => {
     const pret = new IntersectionObserver(L => { if (L.some(x => x.isIntersecting)) { pret.disconnect(); noms.forEach((_, k) => page(k)); } }, { rootMargin: '300px' }); pret.observe(boite); dessine();
   };
   // l'argent (téléphone ou ordinateur, toujours en sombre), les métiers
-  pages($('.fin-vue'), $$('.pages button'), (b, s, i) => { const p = b.dataset.p, g = `vitrine/en/grand${p}-sombre`; i.alt = `The “${b.textContent}” page in IRBAH.`; s.srcset = `vitrine/en/${p}-sombre.webp`; i.srcset = `${g}-petit.webp 1240w,${g}.webp 2240w`; i.src = g + '.webp'; });
-  pages($('.met-vue'), $$('.met button'), (b, s, i) => { const g = 'vitrine/en/metier-' + b.dataset.m; i.alt = `Stock in IRBAH, set up for: ${b.textContent}.`; s.srcset = g + '-sombre.webp'; i.src = g + '-clair.webp'; });
+  pages($('.fin-vue'), $$('.pages button'), (b, s, i) => { const p = b.dataset.p, g = `vitrine/en/grand${p}-sombre`; i.alt = `The “${b.textContent}” page in Irbah.`; s.srcset = `vitrine/en/${p}-sombre.webp`; i.srcset = `${g}-petit.webp 1240w,${g}.webp 2240w`; i.src = g + '.webp'; });
+  pages($('.met-vue'), $$('.met button'), (b, s, i) => { const g = 'vitrine/en/metier-' + b.dataset.m; i.alt = `Stock in Irbah, set up for: ${b.textContent}.`; s.srcset = g + '-sombre.webp'; i.src = g + '-clair.webp'; });
 
   // le menu du téléphone
   const bouton = $('.ouvre'), nav = $('#menu'), ouvert = () => bouton.getAttribute('aria-expanded') == 'true';

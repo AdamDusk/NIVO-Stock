@@ -1,4 +1,4 @@
-/* Compter ce qu'il reste : on tape ce qu'on voit en rayon ou au frigo, IRBAH note la différence comme vendue (ou utilisée).
+/* Compter ce qu'il reste : on tape ce qu'on voit en rayon ou au frigo, Irbah note la différence comme vendue (ou utilisée).
    Plus rapide que noter chaque sortie. Rien n'est noté avant le bouton du bas. Les dates les plus proches sortent d'abord, et une DLC dépassée ne compte jamais.
    Différent de l'inventaire, qui corrige le stock sans rien compter comme vendu. Reste(env) reçoit les outils d'app.js. */
 const Reste=e=>{

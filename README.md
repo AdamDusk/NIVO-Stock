@@ -1,4 +1,4 @@
-# IRBAH
+# Irbah Retail
 
 Avant : NIVO. Ce qui a changé, ce qui garde l'ancien nom exprès, et les règles de la marque : `MARQUE.md`.
 

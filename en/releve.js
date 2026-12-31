@@ -1,4 +1,4 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Le relevé d'une période, pour soi ou pour son comptable : un tableau pour Excel ou un vrai PDF, fabriqués ici, sans internet.
    Seulement ce qui est noté : recettes, achats, dépenses. Rien n'est calculé ici, à part les totaux. */
 const Releve=(()=>{

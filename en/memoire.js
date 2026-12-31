@@ -1,4 +1,4 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* L'historique rangé serré dans l'appareil. Un an de ventes tient ainsi environ cinq fois moins de place : un iPhone refuse d'enregistrer au-delà de quelques Mo.
    Rien n'est perdu ni arrondi : ouvre(ferme(S)) redonne exactement S. Un petit historique reste écrit tel quel ; les anciennes données, jamais serrées, se lisent aussi.
    Une ligne : la lettre du geste (majuscule : déjà en ligne), le numéro du nom, la quantité, le montant, puis le reste s'il y en a. « = » change de jour. */

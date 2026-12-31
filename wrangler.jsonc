@@ -1,6 +1,6 @@
 // Mise en ligne chez Cloudflare (Workers). Gratuit : les pages sont servies directement, sans limite de visites.
 // Un seul petit programme, serveur/relais.mjs, ne tourne que pour les adresses /relais/… (100 000 demandes gratuites par jour) :
-// lire la caisse reliée du commerçant, et chercher un code-barres absent d’IRBAH. Il n'enregistre rien et n'écrit aucun journal.
+// lire la caisse reliée du commerçant, et chercher un code-barres absent d’Irbah. Il n'enregistre rien et n'écrit aucun journal.
 // Le nom doit être exactement celui du projet dans le tableau de bord, sinon la mise en ligne échoue.
 {
   "name": "nivo-stock",

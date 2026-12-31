@@ -1,4 +1,4 @@
-/* IRBAH sans connexion : l'appli est gardée dans le téléphone, puis mise à jour quand une nouvelle version est en ligne.
+/* Irbah sans connexion : l'appli est gardée dans le téléphone, puis mise à jour quand une nouvelle version est en ligne.
    Fabriqué par outils/version.js : ne pas modifier sw.js à la main. La base de produits n'est gardée que morceau par morceau, quand on s'en sert. */
 const V='@@NOM@@-@@VERSION@@',BASE='nivo-base-2',F=@@FICHIERS@@;
 // seules l'appli et la page des données viennent du téléphone : toute autre page se lit en ligne, même une page inventée plus tard

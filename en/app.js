@@ -1,5 +1,5 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* IRBAH : écrans, règles de dates et actions. Tout est d'abord écrit sur l'appareil (localStorage), puis gardé en ligne par ligne.js quand on a un compte.
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+/* Irbah : écrans, règles de dates et actions. Tout est d'abord écrit sur l'appareil (localStorage), puis gardé en ligne par ligne.js quand on a un compte.
    Toute modification du stock passe par agir(), ajouter() ou corriger() : les règles de dates y sont vérifiées une seule fois. */
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/ ([?!:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uni=s=>esc(s).replace(/(\d) (?=(?:kg|g|cl|ml|L)\b)/g,'$1\u00a0'); // « 1 L » ne se coupe pas en deux lignes
@@ -32,7 +32,7 @@ const KEY='nivo-apercu-1';
 // ceux du métier (metiers.js). Toujours signalés à l'écran et retirables d'un geste
 const exemples=t=>Metiers.de(t).ex.map(x=>({id:uid(),n:x[0],t:x[1],e:iso(day(x[2])),q:x[3],p:x[4],ex:1}));
 const fresh=()=>({v:2,day:now(),nid:1000,step:0,a:{},draft:'',done:0,lots:[],hist:[],out:[],buy:[],min:{},cat:{},codes:{},mem:[],h:[],note:'',form:null,per:'j',rec:{},tk:{},dep:[],rep:[],fou:[],ach:[],cde:[],inv:[],cpt:null,cpr:null,ray:{},pv:{},sauve:'',semv:'',tva:null});
-// données illisibles : elles sont mises de côté telles quelles, jamais écrasées par un IRBAH vide
+// données illisibles : elles sont mises de côté telles quelles, jamais écrasées par un Irbah vide
 let S;{const t=(()=>{try{return localStorage.getItem(KEY)}catch{}})();if(t)try{S=Memoire.ouvre(t)}catch{try{localStorage.setItem(KEY+'-abime',t)}catch{}}}
 const uid=()=>++S.nid;
 if(!S||!S.a)S=fresh();
@@ -438,7 +438,7 @@ const PLEINS=['chat','porte','hi'],cadre=()=>{const v=globalThis.visualViewport,
 let monte=0;const champ=(a,E)=>{const v=visualViewport,bas=()=>a.getBoundingClientRect().bottom-(v.offsetTop+v.height-24);if(!cur||document.activeElement!=a||!a.isConnected||bas()<=0)return;
  sh.style.setProperty('--clav',E-v.height+'px');H=haut();if(bas()>0)sh.scrollTop+=bas()};
 if(globalThis.visualViewport){for(const t of['resize','scroll'])visualViewport.addEventListener(t,cadre);for(const id of[...PLEINS,'sheet'])for(const t of['focusin','focusout'])$(id).addEventListener(t,()=>setTimeout(cadre,60))}
-const RATE={page:'This page isn’t allowed to use the microphone. Open IRBAH in Safari or from its icon.',refuse:'The microphone was refused. Reload the page, tap the microphone and choose Allow.',micro:'The iPhone is blocking the microphone. Go to Settings › Apps › Safari › Microphone.',vocale:'Go to Settings › Privacy & Security › Speech Recognition, and turn on Safari.',dictee:'Go to Settings › General › Keyboard and turn on Dictation.',occupe:'The microphone is already in use. Close the other app using it and try again.',reseau:'No connection. You can type.',muet:'The microphone won’t start. Try again.',silence:'I didn’t hear anything. Tap the microphone and try again.'};
+const RATE={page:'This page isn’t allowed to use the microphone. Open Irbah in Safari or from its icon.',refuse:'The microphone was refused. Reload the page, tap the microphone and choose Allow.',micro:'The iPhone is blocking the microphone. Go to Settings › Apps › Safari › Microphone.',vocale:'Go to Settings › Privacy & Security › Speech Recognition, and turn on Safari.',dictee:'Go to Settings › General › Keyboard and turn on Dictation.',occupe:'The microphone is already in use. Close the other app using it and try again.',reseau:'No connection. You can type.',muet:'The microphone won’t start. Try again.',silence:'I didn’t hear anything. Tap the microphone and try again.'};
 let echecs=0; // après deux essais ratés, le bouton ouvre le clavier : son micro marche toujours
 const ecoute=aide=>{if($('chat').classList.contains('ecoute'))return Voix.stop();
  if(echecs>1||S.sansmic&&Installe.dedans()){echecs=0;return clavier()}
@@ -486,11 +486,11 @@ Ligne.lance({S:()=>S,now,uid,relache(){hush();gel=0},
  redessine(){B.oubli();reveil();if(!$('app').contains(document.activeElement)||!document.activeElement.matches('input,textarea'))draw();else save()},copie:deCote,
  repart(){S={...fresh(),a:S.a,step:4,done:1,...(S.role?{role:S.role}:{}),...(S.eq?{eq:S.eq}:{}),mem:S.mem,h:S.h,per:S.per,note:S.note,sauve:S.sauve,nid:S.nid,ids:S.ids};B.oubli()},
  etat(){if(S.done)signes();if(cur?.k=='dedans')fill();const k=Ligne.etat();if(k=='choix'&&!cur&&$('hi').hidden&&$('chat').hidden)Compte.ouvrir();if(k=='dehors')toast('You’ve been signed out',()=>Compte.porte({login:1},()=>Ligne.va()),0,'Sign in')}});
-// le même IRBAH ouvert dans deux fenêtres : chacune reprend ce que l'autre vient d'écrire
+// le même Irbah ouvert dans deux fenêtres : chacune reprend ce que l'autre vient d'écrire
 addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue)return;try{S={...fresh(),...Memoire.ouvre(e.newValue)}}catch{return}B.oubli();if(cur?.l)close();if(S.done&&!cur&&!document.activeElement?.matches('input,textarea')){jour();$('list').innerHTML=fine(V[tab]());if(tab=='2')B.barre()}});
 const debut=()=>{if(S.done){plan();Liaison.suite();const k=new URLSearchParams(location.search).get('va');if(k){history.replaceState(null,'','./en');if(['scan','depense','recette'].includes(k))DO[k]()}}else rencontre()};
 const entree=()=>Compte.debut(debut);if(Installe.utile()&&Installe.premiere()&&!S.done&&!/[?&#](code|error)=/.test(location.href)){inerte(true);Installe.ouvrir(entree)}else entree();
-Installe.suivre(maj=>toast('New version of IRBAH',maj,0,'Update'));
+Installe.suivre(maj=>toast('New version of Irbah',maj,0,'Update'));
 setTimeout(()=>Photos.nettoyer(new Set(G.photos())).catch(()=>{}),3000);
 // l'autorisation du micro recharge la page : on rouvre la conversation
 if(S.done&&S.vx&&Date.now()-S.vx<6e4){S.vx=0;save();parler();$('ch').textContent='Tap the microphone and speak.'}

@@ -1,4 +1,4 @@
-// ce qu’IRBAH a évité de perdre : règle prudente, chaque euro vérifiable
+// ce qu’Irbah a évité de perdre : règle prudente, chaque euro vérifiable
 const R=require('../resultat.js'),A=require('../argent.js');let n=0,bad=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('RATÉ '+m)}};
 const J='2026-12-28',j=k=>A.plus(J,k); // un lundi
 const S=(h=[],o={})=>({lots:[],hist:h,...o}),l=(t,k,o={})=>({id:1,n:'Lait',t,e:j(k),q:5,p:1,...o});

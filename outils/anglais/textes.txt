@@ -18,7 +18,7 @@ Chrome	=
 Safari	=
 appli installée	installed app
 dans un navigateur	in a browser
-Envoyé depuis IRBAH : {0}.	Sent from IRBAH: {0}.
+Envoyé depuis Irbah : {0}.	Sent from Irbah: {0}.
 avec un compte	with an account
 sans compte	without an account
 sans internet	offline
@@ -36,9 +36,9 @@ Ce que j’ajoute à ton message	What I add to your message
 Rien sur ton stock ni ton argent.	Nothing about your stock or your money.
 Mes données personnelles	My personal data
 Écris d’abord ce qui s’est passé.	First, write what happened.
-IRBAH, un souci :\n	IRBAH, a problem:\n
+Irbah, un souci :\n	Irbah, a problem:\n
 mailto:{0}?subject={1}&body={2}	=
-IRBAH : un souci	IRBAH: a problem
+Irbah : un souci	Irbah: a problem
 EUR	=
 L	=
 Le poids n’est pas clair. Écris par exemple 250 ou 1,5.	That weight isn’t clear. Type 250 or 1.5, for example.
@@ -519,7 +519,7 @@ Parler	Speak
 Pas de micro sur ton clavier ? Va dans Réglages › Général › Clavier, et active la dictée.	No microphone on your keyboard? Go to Settings › General › Keyboard and turn on Dictation.
 Touche le micro en bas de ton clavier et parle. Puis envoie.	Tap the microphone at the bottom of your keyboard and speak. Then send.
 Parle avec le micro du clavier	Speak with the keyboard’s microphone
-Cette page n’a pas le droit d’utiliser le micro. Ouvre IRBAH dans Safari ou avec son icône.	This page isn’t allowed to use the microphone. Open IRBAH in Safari or from its icon.
+Cette page n’a pas le droit d’utiliser le micro. Ouvre Irbah dans Safari ou avec son icône.	This page isn’t allowed to use the microphone. Open Irbah in Safari or from its icon.
 Le micro a été refusé. Recharge la page, touche le micro et choisis Autoriser.	The microphone was refused. Reload the page, tap the microphone and choose Allow.
 L’iPhone bloque le micro. Va dans Réglages › Apps › Safari › Micro.	The iPhone is blocking the microphone. Go to Settings › Apps › Safari › Microphone.
 Va dans Réglages › Confidentialité et sécurité › Reconnaissance vocale, et active Safari.	Go to Settings › Privacy & Security › Speech Recognition, and turn on Safari.
@@ -539,7 +539,7 @@ Salut{0} ! Je peux t’aider ?	Hi{0}! How can I help?
 geste	action
 Ta connexion a expiré	You’ve been signed out
 Me connecter	Sign in
-Nouvelle version d’IRBAH	New version of IRBAH
+Nouvelle version d’Irbah	New version of Irbah
 Mettre à jour	Update
 Touche le micro et parle.	Tap the microphone and speak.
 NFD	=
@@ -736,7 +736,7 @@ Ce que tu as jeté	What you threw away
 Comment je compte	How I count
 : ce que tu as noté {0} dans ses 3 derniers jours{1}. Un produit arrivé avec 3 jours ou moins ne compte pas.	: what you logged as {0} in its last 3 days{1}. A product that arrived with 3 days or less doesn’t count.
 , ou remisé à −30 %	, or marked down 30%
-{0}Je ne sais pas ce qui se serait passé sans IRBAH.	{0}I don’t know what would have happened without IRBAH.
+{0}Je ne sais pas ce qui se serait passé sans Irbah.	{0}I don’t know what would have happened without Irbah.
 Je compte au prix d’achat : c’est l’argent que tu aurais perdu en le jetant, pas un bénéfice en plus.	I count at cost price: it’s the money you would have lost by throwing it away, not extra profit.
 Envoyer ce résultat	Send this result
 Voir ligne par ligne	See line by line
@@ -772,7 +772,7 @@ Le total n’est pas clair. Écris par exemple 240,50.	The total isn’t clear. 
 en stock	in stock
 , facture notée	, bill logged
 Rien reçu : commande effacée	Nothing received: order deleted
-{0}emaine {1} : {2}. Suivi avec IRBAH, le stock et les dates sur le téléphone : {3}	{0}eek of {1}: {2}. Tracked with IRBAH, stock and dates on your phone: {3}
+{0}emaine {1} : {2}. Suivi avec Irbah, le stock et les dates sur le téléphone : {3}	{0}eek of {1}: {2}. Tracked with Irbah, stock and dates on your phone: {3}
 , s	, w
 S	W
 Effacée	Deleted
@@ -781,7 +781,7 @@ Ajouté à ta prochaine commande	Added to your next order
 [data-tri="{0}"]	=
 : enlevé de la commande	: removed from the order
 .pas input	=
-IRBAH	=
+Irbah	=
 Inventaire	Stock count
 Dépenses	Expenses
 Achats	Purchases
@@ -1059,7 +1059,7 @@ il sera perdu	it will be lost
 Rester connecté	Stay signed in
 Me déconnecter quand même	Sign out anyway
 Rejoindre une équipe	Join a team
-Ton patron te donne un code. Il le trouve dans son IRBAH : Profil, en bas, puis Mon équipe.	The owner gives you a code. They’ll find it in their IRBAH: Profile, at the bottom, then My team.
+Ton patron te donne un code. Il le trouve dans son Irbah : Profil, en bas, puis Mon équipe.	The owner gives you a code. They’ll find it in their Irbah: Profile, at the bottom, then My team.
 Le code	The code
 ABCD-2345	=
 Rejoindre	Join
@@ -1076,7 +1076,7 @@ Retirer	Remove
 Inviter un employé	Invite an employee
 Son code	Their code
 Valable 48 heures, pour une seule personne.	Valid for 48 hours, for one person only.
-L’employé ouvre IRBAH sur son téléphone.	The employee opens IRBAH on their phone.
+L’employé ouvre Irbah sur son téléphone.	The employee opens Irbah on their phone.
 Il crée son compte avec son e-mail.	They create their account with their email.
 Il touche « J’ai un code d’équipe ».	They tap “I have a team code”.
 Envoyer le code	Send the code
@@ -1096,7 +1096,7 @@ Il faut les 6 chiffres.	I need the 6 digits.
 Le code a 8 lettres ou chiffres.	The code has 8 letters or digits.
 Écris ton prénom : ton patron saura qui a noté quoi.	Type your first name: the owner will know who logged what.
 Déconnecté	Signed out
-Rejoins {0} sur IRBAH :\n1. Ouvre {1}\n2. Crée ton compte avec ton e-mail\n3. Touche « J’ai un code d’équipe »\nTon code : {2} (valable 48 heures)	Join {0} on IRBAH:\n1. Open {1}\n2. Create your account with your email\n3. Tap “I have a team code”\nYour code: {2} (valid for 48 hours)
+Rejoins {0} sur Irbah :\n1. Ouvre {1}\n2. Crée ton compte avec ton e-mail\n3. Touche « J’ai un code d’équipe »\nTon code : {2} (valable 48 heures)	Join {0} on Irbah:\n1. Open {1}\n2. Create your account with your email\n3. Tap “I have a team code”\nYour code: {2} (valid for 48 hours)
 notre équipe	our team
 : accès retiré	: access removed
 Nouveau code envoyé	New code sent
@@ -1253,8 +1253,8 @@ La TVA n’est pas retirée.	{TAX} isn’t removed.
 Changer la TVA	Change {TAX}
 Retirer la TVA du calcul	Remove {TAX} from the figures
 {0} Pour tes déclarations, vois avec ton comptable.	{0} For your tax returns, talk to your accountant.
-IRBAH lit {0}, mais ne note rien sans toi. Il n’est pas relié à ta banque.	IRBAH reads {0}, but logs nothing without you. It isn’t connected to your bank.
-IRBAH n’est relié ni à ta caisse ni à ta banque.	IRBAH isn’t connected to your till or your bank.
+Irbah lit {0}, mais ne note rien sans toi. Il n’est pas relié à ta banque.	Irbah reads {0}, but logs nothing without you. It isn’t connected to your bank.
+Irbah n’est relié ni à ta caisse ni à ta banque.	Irbah isn’t connected to your till or your bank.
 Le total encaissé chaque jour.	The total you take each day.
 {0} noté{1} sur {2}{3}	{0} logged out of {2}{3}
 par jour noté	per day logged
@@ -1378,7 +1378,7 @@ Encaissé	Money in
 Factures et dépenses payées	Bills and expenses paid
 Il te reste	You have left
 Factures encore à payer	Bills still to pay
-IRBAH n’est pas relié à ta banque.	IRBAH isn’t connected to your bank.
+Irbah n’est pas relié à ta banque.	Irbah isn’t connected to your bank.
 Choisis le taux le plus courant chez toi. Avec plusieurs taux, le résultat reste approximatif.	Enter the rate you use most. With several rates, the result is only approximate.
 Sur tes ventes	On your sales
 Sur ta marchandise	On your goods
@@ -1441,14 +1441,14 @@ Le total encaissé chaque jour. Laisse vide si tu ne sais pas.	The total you too
 Ce qu’un client dépense en moyenne chez toi.	What a customer spends on average in your shop.
 Le soir, note aussi le nombre de tickets de la journée. Il est écrit sur le ticket Z de ta caisse, à côté du total.	In the evening, log the number of receipts for the day too. It’s on your till’s end-of-day report, next to the total.
 Activer	Turn on
-IRBAH change d’adresse	IRBAH is moving to a new address
+Irbah change d’adresse	Irbah is moving to a new address
 Ton stock et ton argent te suivent : ils sont dans ton compte.	Your stock and your money follow you: they’re in your account.
 Tes données sont seulement dans cet appareil.	Your data is only on this device.
 Tout est gardé en ligne. Tu peux y aller.	Everything is saved online. You can go ahead.
 Attends un peu : tout n’est pas encore en ligne. Vérifie ta connexion internet.	Wait a little: not everything is online yet. Check your internet connection.
 Crée d’abord ton compte : Profil, en bas, puis « Mon compte ». Sinon, ce qui est noté ici restera ici.	Create your account first: Profile, at the bottom, then “My account”. Otherwise, what’s logged here will stay here.
 Copie l’adresse, puis ouvre-la dans Safari ou Chrome.	Copy the address, then open it in Safari or Chrome.
-Ajoute IRBAH à ton écran d’accueil.	Add IRBAH to your home screen.
+Ajoute Irbah à ton écran d’accueil.	Add Irbah to your home screen.
 Ouvre la nouvelle icône et connecte-toi avec le même compte.	Open the new icon and sign in with the same account.
 Tout est là ? Supprime l’ancienne icône.	Is everything there? Delete the old icon.
 Copier l’adresse	Copy the address
@@ -1512,13 +1512,13 @@ Achats de marchandises	Goods purchases
 , avant impôts	, before tax
 Recettes notées {0} jour{1} sur {2}.	Sales logged: {0} of {2} days.
 Rien de noté pour : {0}.	Nothing logged for: {0}.
-Montants notés à la main dans IRBAH, sans lien avec la caisse ni la banque.	Amounts entered by hand in IRBAH, with no link to the till or the bank.
-Fait avec IRBAH le	Made with IRBAH on
+Montants notés à la main dans Irbah, sans lien avec la caisse ni la banque.	Amounts entered by hand in Irbah, with no link to the till or the bank.
+Fait avec Irbah le	Made with Irbah on
 . Ce n’est pas un document comptable.	. This isn’t an official accounting document.
 PDF	=
 Les photos n’ont pas pu être ajoutées.	The photos couldn’t be added.
 Texte copié : colle-le dans tes notes	Text copied: paste it into your notes
-Ce n’est pas une sauvegarde IRBAH, ou elle est abîmée. Rien n’a changé.	This isn’t an IRBAH backup, or it’s damaged. Nothing has changed.
+Ce n’est pas une sauvegarde Irbah, ou elle est abîmée. Rien n’a changé.	This isn’t an Irbah backup, or it’s damaged. Nothing has changed.
 Certaines photos n’ont pas pu être reprises.	Some photos couldn’t be restored.
 Sauvegarde reprise	Backup restored
 écart	difference
@@ -1526,7 +1526,7 @@ Inventaire validé	Stock count confirmed
 C’est noté. Tes anciens tickets restent.	Done. Your past receipts stay.
 Adresse copiée	Address copied
 Cette photo ne s’ouvre pas. Essaie avec une autre.	This photo won’t open. Try another one.
-Ce fichier est trop gros pour être une sauvegarde IRBAH.	This file is too big to be an IRBAH backup.
+Ce fichier est trop gros pour être une sauvegarde Irbah.	This file is too big to be an Irbah backup.
 Payé :	Paid:
 Comptage effacé	Count cleared
 data-paye="{0}"	=
@@ -1550,7 +1550,7 @@ Partager	Share
 en bas.	at the bottom first.
 Descends et choisis	Scroll down and choose
 Sur l’écran d’accueil	Add to Home Screen
-, puis ouvre IRBAH avec son icône.	, then open IRBAH from its icon.
+, puis ouvre Irbah avec son icône.	, then open Irbah from its icon.
 Ouvre le menu	Open the menu
 de ton navigateur.	in your browser.
 Choisis	Choose
@@ -1560,14 +1560,14 @@ Clique sur l’icône	Click the icon
 , à droite de l’adresse du site.	, to the right of the site’s address.
 Pas d’icône ? Menu	No icon? Menu
 , puis	, then
-Installer IRBAH	Install IRBAH
+Installer Irbah	Install Irbah
 Sur Mac : dans Safari, menu	On Mac: in Safari, menu
 Fichier	File
 Ajouter au Dock	Add to Dock
 Sur Windows : ouvre ce site avec	On Windows: open this site with
 pour l’installer.	to install it.
 Copier le lien	Copy the link
-Installe IRBAH sur	Install IRBAH on
+Installe Irbah sur	Install Irbah on
 ton iPad	your iPad
 ton téléphone	your phone
 ton ordinateur	your computer
@@ -1580,11 +1580,11 @@ Square	=
 Zettle	=
 Ta caisse ne répond pas. Réessaie plus tard.	Your till isn’t responding. Try again later.
 Trop de demandes. Attends quelques minutes.	Too many requests. Wait a few minutes.
-Reconnecte-toi d’abord à ton compte IRBAH.	Sign in to your IRBAH account first.
+Reconnecte-toi d’abord à ton compte Irbah.	Sign in to your Irbah account first.
 Ta caisse n’est plus reliée. Relie-la de nouveau.	Your till is no longer connected. Connect it again.
 Ta caisse refuse l’accès à tes ventes. Relie-la avec le compte du patron.	Your till won’t give access to your sales. Connect it with the owner’s account.
 Je ne trouve pas de commerce sur ce compte.	I can’t find a business on this account.
-Cette caisse n’est pas encore ouverte sur IRBAH.	This till isn’t available on IRBAH yet.
+Cette caisse n’est pas encore ouverte sur Irbah.	This till isn’t available on Irbah yet.
 Tu n’as pas donné l’accès. Rien n’est relié.	You didn’t give access. Nothing is connected.
 La connexion s’est perdue en route. Recommence d’ici.	The connection got lost on the way. Start again from here.
 S256	=
@@ -1598,20 +1598,20 @@ Pas encore lu	Not read yet
 Ta caisse, ton TPE	Your till, your card reader
 Je relie	Connecting
 Connecte-toi chez eux et accepte. Tu reviens ici tout seul.	Sign in on their site and accept. You’ll come back here automatically.
-Il faut d’abord un compte IRBAH : la clé de ta caisse est gardée à ton nom.	You need an IRBAH account first: your till’s key is kept in your name.
+Il faut d’abord un compte Irbah : la clé de ta caisse est gardée à ton nom.	You need an Irbah account first: your till’s key is kept in your name.
 Relier ta caisse ou ton TPE	Connect your till or card reader
-IRBAH lit tes encaissements. Il ne peut rien encaisser, ni rembourser.	IRBAH reads what you take. It can’t charge or refund anyone.
+Irbah lit tes encaissements. Il ne peut rien encaisser, ni rembourser.	Irbah reads what you take. It can’t charge or refund anyone.
 Relier {0}	Connect {0}
-{0} sur IRBAH : {1}.	{0} on IRBAH: {1}.
+{0} sur Irbah : {1}.	{0} on Irbah: {1}.
 Pas encore ouvert	Not available yet
 La liaison directe n’est pas encore ouverte	Direct connection isn’t available yet
 Une autre caisse	Another till
-Presque toutes savent donner un fichier de leurs ventes. IRBAH le lit.	Almost all of them can give you a file of their sales. IRBAH reads it.
+Presque toutes savent donner un fichier de leurs ventes. Irbah le lit.	Almost all of them can give you a file of their sales. Irbah reads it.
 Ouvrir le fichier de ma caisse	Open my till’s file
 Le TPE de ta banque	Your bank’s card reader
 Il ne se relie à aucune appli. Le soir, prends le total du ticket de fin de journée, et ajoute les espèces.	It doesn’t connect to any app. In the evening, take the total from the end-of-day receipt and add the cash.
 Lu à	Read at
-. IRBAH ne peut rien encaisser, ni rembourser.	. IRBAH can’t charge or refund anyone.
+. Irbah ne peut rien encaisser, ni rembourser.	. Irbah can’t charge or refund anyone.
 Voir une semaine de plus	See one more week
 Reprendre les produits vendus	Import the products sold
 Ta journée finit à	Your day ends at
@@ -1676,8 +1676,8 @@ Place le code-barres dans le cadre.	Put the barcode inside the frame.
 La caméra ne démarre pas. Prends le code en photo ou tape les chiffres.	The camera won’t start. Take a photo of the code or type the digits.
 J’ouvre la caméra…	Opening the camera…
 Pas d’image ? Autorise la caméra, ou prends le code en photo.	No picture? Allow the camera, or take a photo of the code.
-Rien ne s’allume ? Ce téléphone ne laisse pas IRBAH utiliser le flash. Prends le code en photo.	No light? This phone won’t let IRBAH use the torch. Take a photo of the code.
-Ce téléphone ne laisse pas IRBAH utiliser le flash. Prends le code en photo.	This phone won’t let IRBAH use the torch. Take a photo of the code.
+Rien ne s’allume ? Ce téléphone ne laisse pas Irbah utiliser le flash. Prends le code en photo.	No light? This phone won’t let Irbah use the torch. Take a photo of the code.
+Ce téléphone ne laisse pas Irbah utiliser le flash. Prends le code en photo.	This phone won’t let Irbah use the torch. Take a photo of the code.
 Le lecteur met du temps à démarrer. Tape les chiffres écrits sous les barres.	The reader is slow to start. Type the digits under the bars.
 Le lecteur n’a pas pu démarrer.	The reader couldn’t start.
 Il fait sombre. Touche « Flash ».	It’s dark. Tap “Torch”.
@@ -1697,7 +1697,7 @@ Ce code	This code
 : pas dans ton stock.	: not in your stock.
 : date dépassée, il faut le jeter.	: past its date, it has to be thrown away.
 : plus en stock.	: no longer in stock.
-{0} : il n’en reste que {1} dans IRBAH.	{0}: only {1} left in IRBAH.
+{0} : il n’en reste que {1} dans Irbah.	{0}: only {1} left in Irbah.
 Scanne ce que tu jettes	Scan what you’re throwing away
 Scanne ce que tu utilises	Scan what you’re using
 Scanne ce que tu vends	Scan what you’re selling
@@ -1708,7 +1708,7 @@ Tout noter	Log it all
 Scanner encore	Scan more
 Ne rien noter	Don’t log anything
 .srl li	=
-Il n’en reste que {0} dans IRBAH.	Only {0} left in IRBAH.
+Il n’en reste que {0} dans Irbah.	Only {0} left in Irbah.
 Rien n’a été noté	Nothing was logged
 C’est un ancien fichier Excel (.xls). Dans ta caisse, choisis plutôt CSV ou Excel (.xlsx).	This is an old Excel file (.xls). In your till, choose CSV or Excel (.xlsx) instead.
 C’est un PDF : je ne peux pas le lire. Dans ta caisse, choisis CSV ou Excel.	This is a PDF: I can’t read it. In your till, choose CSV or Excel.
@@ -1726,7 +1726,7 @@ par article	by item
 Choisis la journée, puis « Exporter », en CSV ou en Excel.	Choose the day, then “Export”, as CSV or Excel.
 Ouvre ce fichier ici. Je te montre tout avant de noter.	Open that file here. I’ll show you everything before logging.
 Le fichier reste sur ton appareil : il n’est ni envoyé, ni gardé.{0}	The file stays on your device: it isn’t sent or kept.{0}
-Ta caisse n’est pas reliée à IRBAH.	Your till isn’t connected to IRBAH.
+Ta caisse n’est pas reliée à Irbah.	Your till isn’t connected to Irbah.
 Relier ma caisse	Connect my till
 Colonne	Column
 Je ne reconnais pas les colonnes de ce fichier. Montre-les-moi une fois, je m’en souviendrai.	I don’t recognise this file’s columns. Show me once and I’ll remember.
@@ -1765,7 +1765,7 @@ Pas noté{0}. Si l’un d’eux est dans ton stock sous un autre nom, choisis-le
 Tu m’as dit qu’ils ne sont pas dans ton stock.	You told me they’re not in your stock.
 Me les redemander	Ask me again
 {0} au poids	{0} sold by weight
-IRBAH compte en unités. Ce qui est vendu au kilo n’est pas noté : {0}{1}	IRBAH counts in items. What’s sold by weight isn’t logged: {0}{1}
+Irbah compte en unités. Ce qui est vendu au kilo n’est pas noté : {0}{1}	Irbah counts in items. What’s sold by weight isn’t logged: {0}{1}
 Des ventes datées dans le futur ont été laissées de côté.	Sales dated in the future were left out.
 Rien de plus à noter{0}.	Nothing more to log{0}.
 : tout y est déjà	: it’s all there already
@@ -1882,7 +1882,7 @@ Le plus ancien devant, le nouveau derrière. À chaque livraison, tu avances les
 Regarde l’écran Prix : je compare ce que tu paies chez chacun.	Look at the Prices screen: I compare what you pay each supplier.
 Ajoute tes fournisseurs et mets le prix d’achat à chaque livraison : je te dirai qui est le moins cher.	Add your suppliers and enter the purchase price at each delivery: I’ll tell you who’s cheapest.
 Là, je ne veux pas te dire de bêtise. Pour les impôts, vois avec ton comptable. Pour l’hygiène et les températures, suis l’emballage et les règles officielles de ton métier.	I don’t want to get this one wrong. For tax, ask your accountant. For hygiene and temperatures, follow the packaging and the official rules for your trade.
-IRBAH s’installe depuis le menu et marche sans internet. Seule la recherche d’un nouveau code-barres a besoin de connexion.	IRBAH installs from the menu and works without internet. Only looking up a new barcode needs a connection.
+Irbah s’installe depuis le menu et marche sans internet. Seule la recherche d’un nouveau code-barres a besoin de connexion.	Irbah installs from the menu and works without internet. Only looking up a new barcode needs a connection.
 Je note pour toi : « ajoute 6 laits », « vendu 3 coca », « dépense 45 € électricité ». Et je réponds : « combien j’ai fait hier », « combien je dois à Metro », « quel est mon meilleur jour ».	I log things for you: “add 6 milks”, “sold 3 cokes”, “expense 45 electricity”. And I answer: “how much did I make yesterday”, “how much do I owe Metro”, “what’s my best day”.
 Ouvrir le menu	Open the menu
 Rien d’urgent côté dates.	Nothing urgent on dates.
@@ -1903,7 +1903,7 @@ Salut{0} ! {1}	Hi{0}! {1}
 Tu as {0} produit{1} à voir aujourd’hui.	You have {0} product{1} to look at today.
 !(facultatif)	(optional)
 leo:Léo	Leo
-Ces ventes ne sont pas en euros : je préfère ne rien noter.	For now, IRBAH only reads tills that sell in euros. Nothing has been logged.
+Ces ventes ne sont pas en euros : je préfère ne rien noter.	For now, Irbah only reads tills that sell in euros. Nothing has been logged.
 ventes:Du	From
 gestion:Le	
 app:!jours	days
@@ -1923,19 +1923,19 @@ gestion:!par	by
 gestion:!en	in
 !./en	=
 # les pages : l'appli et l'essai
-Installe IRBAH sur ton téléphone	Install IRBAH on your phone
+Installe Irbah sur ton téléphone	Install Irbah on your phone
 Continuer sans installer	Continue without installing
 Rechercher un produit, une action	Search for a product or an action
 Ctrl K	=
 Léo	Leo
-Assistant IRBAH	IRBAH assistant
+Assistant Irbah	Irbah assistant
 Terminer	Done
 Valider	OK
 Dates, stock et argent de ton commerce, avec Léo.	Your shop’s dates, stock and money, with Leo.
 Faire connaissance avec Léo	Meet Leo
 Revenir à la question d’avant	Back to the previous question
 Léo, un petit robot en casquette et tablier	Leo, a small robot in a cap and apron
-IRBAH, accueil	IRBAH, home
+Irbah, accueil	Irbah, home
 Écrans	Screens
 Ta question	Your question
 Envoyer	Send
@@ -1944,26 +1944,26 @@ Chiffres du code-barres	Barcode digits
 Ou tape les chiffres	Or type the digits
 Rechercher	Search
 Un produit, un fournisseur, une action	A product, a supplier, an action
-IRBAH, la démonstration	IRBAH, live demo
+Irbah, la démonstration	Irbah, live demo
 Démonstration	Demo
 , avec un commerce d’exemple	, with an example shop
 La démonstration n’a pas pu s’ouvrir.	The demo couldn’t open.
 L’application, sans compte, avec un commerce d’exemple.	The app, no account needed, with an example shop.
 # la page de présentation
-discover:IRBAH, l’application de gestion des commerces alimentaires	IRBAH, the app for running a small food shop
-discover:Stock, ventes, équipe et finances : IRBAH est l’application de gestion des commerces alimentaires, sur téléphone, tablette et ordinateur. Gratuite pendant la phase d’essai.	Stock, sales, team and money: IRBAH is the app for running a small food shop, on your phone, tablet or computer. Free during the trial phase.
-discover:IRBAH, un commerce plus simple à gérer	IRBAH, a shop that’s easier to run
+discover:Irbah, l’application de gestion des commerces alimentaires	Irbah, the app for running a small food shop
+discover:Stock, ventes, équipe et finances : Irbah est l’application de gestion des commerces alimentaires, sur téléphone, tablette et ordinateur. Gratuite pendant la phase d’essai.	Stock, sales, team and money: Irbah is the app for running a small food shop, on your phone, tablet or computer. Free during the trial phase.
+discover:Irbah, un commerce plus simple à gérer	Irbah, a shop that’s easier to run
 discover:L’application de gestion des commerces alimentaires, du stock aux finances.	The app for running a small food shop, from stock to money.
-discover:L’accueil d’IRBAH sur un téléphone	The IRBAH home screen on a phone
+discover:L’accueil d’Irbah sur un téléphone	The Irbah home screen on a phone
 discover:Produit	Product
 discover:Commerces	Shops
 discover:À propos	About
 discover:Se connecter	Log in
-discover:Essayer IRBAH	Try IRBAH
+discover:Essayer Irbah	Try Irbah
 discover:Menu	=
 discover:Un commerce plus simple à gérer.	A shop that’s easier to run.
-discover:IRBAH sur un ordinateur : la valeur du stock, les recettes du mois, les produits à traiter et les alertes.	IRBAH on a computer: stock value, this month’s sales, products to deal with and alerts.
-discover:L’accueil d’IRBAH : 23,82 € à récupérer sur 4 produits.	The IRBAH home screen: £23.82 to save on 4 products.
+discover:Irbah sur un ordinateur : la valeur du stock, les recettes du mois, les produits à traiter et les alertes.	Irbah on a computer: stock value, this month’s sales, products to deal with and alerts.
+discover:L’accueil d’Irbah : 23,82 € à récupérer sur 4 produits.	The Irbah home screen: £23.82 to save on 4 products.
 discover:Commencer	Start
 discover:Essaie directement sur l’écran.	Try it right here on the screen.
 discover:À traiter.	To deal with.
@@ -2007,9 +2007,9 @@ discover:Boucherie	Butcher
 discover:Primeur	Greengrocer
 discover:Fromagerie	Cheese shop
 discover:Traiteur	Deli and catering
-discover:Le stock dans IRBAH, réglé pour : Épicerie.	Stock in IRBAH, set up for: Convenience store.
+discover:Le stock dans Irbah, réglé pour : Épicerie.	Stock in Irbah, set up for: Convenience store.
 discover:À propos.	About.
-discover:IRBAH est conçu pour les commerçants indépendants. L’application est en phase d’essai.	IRBAH is made for independent shopkeepers. The app is in its trial phase.
+discover:Irbah est conçu pour les commerçants indépendants. L’application est en phase d’essai.	Irbah is made for independent shopkeepers. The app is in its trial phase.
 discover:Prix	Price
 discover:Gratuit pendant l’essai, sans carte bancaire	Free during the trial, no card needed
 discover:Appareils	Devices
@@ -2027,23 +2027,23 @@ discover:Dates	=
 discover:À toujours vérifier sur l’emballage	Always check them on the packaging
 discover:Captures	Screenshots
 discover:Écrans de l’application, commerce d’exemple	Real app screens, example shop
-discover:Léo, l’assistant d’IRBAH, te salue.	Leo, the IRBAH assistant, waving hello.
-discover:Essaie IRBAH avec tes propres produits.	Try IRBAH with your own products.
+discover:Léo, l’assistant d’Irbah, te salue.	Leo, the Irbah assistant, waving hello.
+discover:Essaie Irbah avec tes propres produits.	Try Irbah with your own products.
 discover:Pied de page	Footer
 discover:Tes données	Your data
 discover:nivocorporation@gmail.com	=
-discover:Site édité par IRBAH. Hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Noms des produits : Open Food Facts et ses bases sœurs, licence ODbL.	Published by IRBAH. Hosted by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Product names: Open Food Facts and its sister databases, ODbL licence.
+discover:Site édité par Irbah. Hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Noms des produits : Open Food Facts et ses bases sœurs, licence ODbL.	Published by Irbah. Hosted by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Product names: Open Food Facts and its sister databases, ODbL licence.
 discover:English	Français
 # la page « Tes données »
-en-privacy:IRBAH : tes données	IRBAH: your data
-en-privacy:Ce qu’IRBAH garde, où, pourquoi, et comment tout effacer.	What IRBAH keeps, where, why, and how to delete it all.
-en-privacy:Revenir à IRBAH	Back to IRBAH
+en-privacy:Irbah : tes données	Irbah: your data
+en-privacy:Ce qu’Irbah garde, où, pourquoi, et comment tout effacer.	What Irbah keeps, where, why, and how to delete it all.
+en-privacy:Revenir à Irbah	Back to Irbah
 en-privacy:Tes données	Your data
 en-privacy:Mis à jour le 28 décembre 2026.	Updated 28 December 2026.
-en-privacy:IRBAH garde seulement ce qu’il faut pour suivre ton stock et ton argent. Pas de publicité, pas de pistage, rien n’est vendu.	IRBAH only keeps what it needs to track your stock and your money. No ads, no tracking, nothing is sold.
-en-privacy:Ce qu’IRBAH garde	What IRBAH keeps
+en-privacy:Irbah garde seulement ce qu’il faut pour suivre ton stock et ton argent. Pas de publicité, pas de pistage, rien n’est vendu.	Irbah only keeps what it needs to track your stock and your money. No ads, no tracking, nothing is sold.
+en-privacy:Ce qu’Irbah garde	What Irbah keeps
 en-privacy:Ton compte	Your account
-en-privacy:Ton adresse e-mail. Si tu passes par Google : aussi ton nom et ta photo de profil, que Google transmet. IRBAH ne voit jamais ton mot de passe.	Your email address. If you use Google: also your name and profile photo, which Google passes on. IRBAH never sees your password.
+en-privacy:Ton adresse e-mail. Si tu passes par Google : aussi ton nom et ta photo de profil, que Google transmet. Irbah ne voit jamais ton mot de passe.	Your email address. If you use Google: also your name and profile photo, which Google passes on. Irbah never sees your password.
 en-privacy:Ton commerce	Your business
 en-privacy:Ton prénom, le nom et le type de ton commerce.	Your first name, and your business’s name and type.
 en-privacy:Ce que tu notes	What you log
@@ -2058,7 +2058,7 @@ en-privacy:À quoi ça sert	What it’s for
 en-privacy:À faire marcher l’appli : te prévenir avant les dates, compter ton stock, retrouver ton commerce sur tous tes appareils. À rien d’autre.	Making the app work: warning you before dates run out, counting your stock, finding your shop on all your devices. Nothing else.
 en-privacy:Où c’est gardé	Where it’s kept
 en-privacy:Sur ton appareil	On your device
-en-privacy:Pour marcher sans internet. IRBAH n’utilise pas de cookies publicitaires. Si tu relies ta caisse, un cookie technique garde la clé qui permet de la lire. Il est effacé quand tu ne la relies plus, ou quand tu te déconnectes.	So it works without internet. IRBAH uses no advertising cookies. If you connect your till, a technical cookie keeps the key used to read it. It’s deleted when you disconnect the till or log out.
+en-privacy:Pour marcher sans internet. Irbah n’utilise pas de cookies publicitaires. Si tu relies ta caisse, un cookie technique garde la clé qui permet de la lire. Il est effacé quand tu ne la relies plus, ou quand tu te déconnectes.	So it works without internet. Irbah uses no advertising cookies. If you connect your till, a technical cookie keeps the key used to read it. It’s deleted when you disconnect the till or log out.
 en-privacy:En ligne, si tu as un compte	Online, if you have an account
 en-privacy:Dans une base de données à Paris, chez l’hébergeur Supabase. Les échanges sont chiffrés. Chaque commerce est séparé : aucun ne peut lire les données d’un autre.	In a database in Paris, hosted by Supabase. Connections are encrypted. Each shop is separate: none can read another’s data.
 en-privacy:Qui d’autre intervient	Who else is involved
@@ -2067,16 +2067,16 @@ en-privacy:Garde la base et les comptes. Voit ton adresse internet (IP) quand l�
 en-privacy:Brevo	=
 en-privacy:Envoie l’e-mail avec ton code. Voit donc ton adresse e-mail.	Sends the email with your code, so it sees your email address.
 en-privacy:Cloudflare	=
-en-privacy:Héberge les pages de l’appli. Voit ton adresse internet (IP) quand tu l’ouvres. Si tu relies ta caisse, ses ventes passent par lui, mais IRBAH n’y garde rien.	Hosts the app’s pages. Sees your internet (IP) address when you open it. If you connect your till, its sales pass through Cloudflare, but IRBAH keeps nothing there.
+en-privacy:Héberge les pages de l’appli. Voit ton adresse internet (IP) quand tu l’ouvres. Si tu relies ta caisse, ses ventes passent par lui, mais Irbah n’y garde rien.	Hosts the app’s pages. Sees your internet (IP) address when you open it. If you connect your till, its sales pass through Cloudflare, but Irbah keeps nothing there.
 en-privacy:Google	=
 en-privacy:Seulement si tu choisis « Continuer avec Google ».	Only if you choose “Continue with Google”.
 en-privacy:SumUp, Square ou Zettle	SumUp, Square or Zettle
-en-privacy:Seulement si tu relies ta caisse. IRBAH lit tes ventes : il ne peut ni encaisser, ni rembourser. Tu peux arrêter quand tu veux.	Only if you connect your till. IRBAH reads your sales: it can’t take payments or give refunds. You can stop whenever you like.
+en-privacy:Seulement si tu relies ta caisse. Irbah lit tes ventes : il ne peut ni encaisser, ni rembourser. Tu peux arrêter quand tu veux.	Only if you connect your till. Irbah reads your sales: it can’t take payments or give refunds. You can stop whenever you like.
 en-privacy:Open Food Facts	=
-en-privacy:Quand tu scannes un produit qu’IRBAH ne connaît pas, son code-barres est cherché dans cette base libre. Elle ne reçoit que le code, pas qui le demande.	When you scan a product IRBAH doesn’t know, its barcode is looked up in this open database. It only receives the code, not who is asking.
+en-privacy:Quand tu scannes un produit qu’Irbah ne connaît pas, son code-barres est cherché dans cette base libre. Elle ne reçoit que le code, pas qui le demande.	When you scan a product Irbah doesn’t know, its barcode is looked up in this open database. It only receives the code, not who is asking.
 en-privacy:Certaines de ces sociétés, comme Cloudflare, Google ou Supabase, sont américaines.	Some of these companies, such as Cloudflare, Google and Supabase, are American.
 en-privacy:L’appareil photo et le micro	Camera and microphone
-en-privacy:Les codes-barres sont lus dans ton téléphone : aucune image n’est envoyée. Quand tu parles à Léo, c’est ton téléphone ou ton navigateur qui transforme ta voix en texte, et il peut passer par Apple ou Google. IRBAH n’enregistre pas ta voix.	Barcodes are read on your phone: no image is sent. When you talk to Leo, your phone or browser turns your voice into text, and may use Apple or Google to do it. IRBAH doesn’t record your voice.
+en-privacy:Les codes-barres sont lus dans ton téléphone : aucune image n’est envoyée. Quand tu parles à Léo, c’est ton téléphone ou ton navigateur qui transforme ta voix en texte, et il peut passer par Apple ou Google. Irbah n’enregistre pas ta voix.	Barcodes are read on your phone: no image is sent. When you talk to Leo, your phone or browser turns your voice into text, and may use Apple or Google to do it. Irbah doesn’t record your voice.
 en-privacy:Combien de temps	How long
 en-privacy:Tant que tu gardes ton compte. Quand tu l’effaces, ton commerce, tes chiffres et tes photos en ligne sont supprimés. Les journaux techniques et copies de secours des hébergeurs peuvent rester un peu plus longtemps chez eux.	For as long as you keep your account. When you delete it, your shop, figures and photos online are deleted. The hosts’ technical logs and backups may stay with them a little longer.
 en-privacy:Si un employé s’en va, ce qu’il a noté reste dans le commerce, avec son prénom sur les appareils du patron.	If an employee leaves, what they logged stays with the shop, with their first name on the owner’s devices.
@@ -2088,14 +2088,14 @@ en-privacy:Chaque produit, chaque montant et « Mon commerce » se modifient dan
 en-privacy:Tout effacer	Delete everything
 en-privacy:Profil, « Mon compte », puis « Effacer mon compte ».	Profile, “My account”, then “Delete my account”.
 en-privacy:Une question ?	A question?
-en-privacy:Pour toute question ou demande sur tes données, écris à IRBAH :	For any question or request about your data, write to IRBAH:
+en-privacy:Pour toute question ou demande sur tes données, écris à Irbah :	For any question or request about your data, write to Irbah:
 en-privacy:nivocorporation@gmail.com	=
-en-privacy:. IRBAH est en phase d’essai.	. IRBAH is in its trial phase.
+en-privacy:. Irbah est en phase d’essai.	. Irbah is in its trial phase.
 en-privacy:Tu peux aussi saisir la CNIL, sur	You can also contact the French data protection authority, at
 en-privacy:cnil.fr	=
 en-privacy:.	=
 # le programme de la page de présentation
-site:L’accueil d’IRBAH : 23,82 € à récupérer sur 4 produits.	The IRBAH home screen: £23.82 to save on 4 products.
+site:L’accueil d’Irbah : 23,82 € à récupérer sur 4 produits.	The Irbah home screen: £23.82 to save on 4 products.
 site:L’accueil : 15,72 € à récupérer, 1 produit déjà vu.	Home screen: £15.72 to save, 1 product already checked.
 site:L’accueil : 15,72 € à récupérer, 2 produits déjà vus.	Home screen: £15.72 to save, 2 products already checked.
 site:L’accueil : 10,22 € à récupérer, 3 produits déjà vus.	Home screen: £10.22 to save, 3 products already checked.
@@ -2113,8 +2113,8 @@ site:Remisé à −30 %.	Marked down 30%.
 site:5,50 € sauvés.	£5.50 saved.
 site:3,92 € sauvés.	£3.92 saved.
 site:Recommencer	Start again
-site:La page « {0} » d’IRBAH.	The “{0}” page in IRBAH.
-site:Le stock dans IRBAH, réglé pour : {0}.	Stock in IRBAH, set up for: {0}.
+site:La page « {0} » d’Irbah.	The “{0}” page in Irbah.
+site:Le stock dans Irbah, réglé pour : {0}.	Stock in Irbah, set up for: {0}.
 site:DOMContentLoaded	=
 site:0px 0px -8% 0px	=
 site:main .p, .fin .p	=
@@ -2141,10 +2141,14 @@ Un rayon à la fois. {0} sur {1} {2}.	One section at a time. {0} of {1} {2}.
 rayon	section
 Tu as compté {0} sur {1}. Les autres gardent leur nombre{2}.	You counted {0} out of {1}. The others keep their numbers{2}.
 , et cet inventaire ne servira pas à calculer ta marge	, and this stock count won’t be used to work out your margin
-Cette page est ouverte dans une autre appli, qui ne sait pas installer IRBAH.	This page is open inside another app, which can’t install IRBAH.
+Cette page est ouverte dans une autre appli, qui ne sait pas installer Irbah.	This page is open inside another app, which can’t install Irbah.
 Pas de « {0} » à compter.	No “{0}” to count.
 class="ok" aria-label="{0}, compté"	class="ok" aria-label="{0}, counted"
 Ajouter et scanner la suite	Add and scan the next
 Ajouter et finir	Add and finish
 Au suivant.	Next one.
 C’est encore le même produit. Éloigne-le, puis remontre-le pour l’ajouter aussi.	That’s the same product. Move it away, then show it again to add it too.
+Irbah Retail	=
+Votre partenaire au quotidien pour faire grandir	Your everyday partner for growing
+votre commerce.	your shop.
+Irbah, votre partenaire au quotidien pour faire grandir votre commerce	Irbah, your everyday partner for growing your shop

@@ -1,4 +1,4 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* La démonstration (/demo) : la vraie appli, sans compte, avec un commerce d'exemple. Rien n'est envoyé.
    Tout reste dans l'onglet et s'efface quand on le ferme : la mémoire de la vraie appli, sur le même appareil, n'est jamais ni lue ni touchée.
    demo.html est fabriqué par outils/version.js à partir de index.html : même appli, ce fichier à la place de serveur.js. */

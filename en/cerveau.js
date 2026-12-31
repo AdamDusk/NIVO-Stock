@@ -1,4 +1,4 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Le « cerveau » de Léo : Cerveau.demander(question, contexte, outils) -> { texte, etat, boutons }.
    Tout se passe dans le téléphone : gratuit, immédiat, sans connexion, et rien n'est envoyé.
    1. ordres d'argent, 2. questions sur les chiffres, 3. ordres sur le stock (comprendre.js), 4. mode d'emploi et conseils (savoir.js).

@@ -1,8 +1,8 @@
 /* Relier la caisse ou le TPE du commerçant : SumUp, Square ou Zettle, en lecture seule.
-   Il dit oui sur le site de sa caisse, puis IRBAH lit ses encaissements par le relais (serveur/relais.mjs). La clé de la caisse n'arrive
+   Il dit oui sur le site de sa caisse, puis Irbah lit ses encaissements par le relais (serveur/relais.mjs). La clé de la caisse n'arrive
    jamais ici : elle est dans un cookie que ce fichier ne peut pas lire. Cet appareil garde seulement le nom de la caisse et les totaux déjà lus.
    Rien n'est noté tout seul : le total est proposé dans « Recette du jour », et les produits passent par « Ventes de ta caisse ».
-   Seulement pour le patron, avec un compte IRBAH. Une caisse pas encore ouverte côté relais n'est pas proposée. */
+   Seulement pour le patron, avec un compte Irbah. Une caisse pas encore ouverte côté relais n'est pas proposée. */
 const Liaison = (() => {
 const K = 'nivo-caisse', KR = 'nivo-caisse-retour', NOMS = { sumup: 'SumUp', square: 'Square', zettle: 'Zettle' };
 const lit = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -42,8 +42,8 @@ const appel = async (r, b) => {
 };
 const DIT = {
   reseau: 'Pas de connexion internet. Réessaie dans un moment.', panne: 'Ta caisse ne répond pas. Réessaie plus tard.', trop: 'Trop de demandes. Attends quelques minutes.',
-  dehors: 'Reconnecte-toi d’abord à ton compte IRBAH.', relier: 'Ta caisse n’est plus reliée. Relie-la de nouveau.', interdit: 'Ta caisse refuse l’accès à tes ventes. Relie-la avec le compte du patron.',
-  compte: 'Je ne trouve pas de commerce sur ce compte.', devise: 'Ces ventes ne sont pas en euros : je préfère ne rien noter.', absente: 'Cette caisse n’est pas encore ouverte sur IRBAH.',
+  dehors: 'Reconnecte-toi d’abord à ton compte Irbah.', relier: 'Ta caisse n’est plus reliée. Relie-la de nouveau.', interdit: 'Ta caisse refuse l’accès à tes ventes. Relie-la avec le compte du patron.',
+  compte: 'Je ne trouve pas de commerce sur ce compte.', devise: 'Ces ventes ne sont pas en euros : je préfère ne rien noter.', absente: 'Cette caisse n’est pas encore ouverte sur Irbah.',
   access_denied: 'Tu n’as pas donné l’accès. Rien n’est relié.', perdu: 'La connexion s’est perdue en route. Recommence d’ici.',
 };
 const dit = k => DIT[k] || 'Ça n’a pas marché. Réessaie.';
@@ -114,7 +114,7 @@ const suite = async () => {
     if (e.cur()?.x === x) ouvrir(); else passe();
   } catch (y) { if (e.cur()?.x === x) ouvrir(dit(y.k == 'refus' ? 'perdu' : y.k)); else e.toast(dit(y.k)); }
 };
-/* on enlève le lien ici, puis chez la caisse. j : la clé du compte IRBAH, quand il est en train de sortir */
+/* on enlève le lien ici, puis chez la caisse. j : la clé du compte Irbah, quand il est en train de sortir */
 const quitte = async j => {
   if (!lit(K)) return;
   ecrit(K, null);
@@ -135,18 +135,18 @@ const P = {
   charge: () => h2('Ta caisse, ton TPE') + '<p class="s">Un instant…</p>',
   attend: x => h2('Je relie ' + x.nom) + '<p class="s">Un instant…</p>',
   part: x => h2('J’ouvre ' + x.nom) + '<p class="s">Connecte-toi chez eux et accepte. Tu reviens ici tout seul.</p><button class="large" data-lz="choix">Revenir</button>',
-  compte: () => h2('Ta caisse, ton TPE', 'Il faut d’abord un compte IRBAH : la clé de ta caisse est gardée à ton nom.') + '<div class="act"><button class="p one" data-lz="compte">Me connecter</button></div>',
+  compte: () => h2('Ta caisse, ton TPE', 'Il faut d’abord un compte Irbah : la clé de ta caisse est gardée à ton nom.') + '<div class="act"><button class="p one" data-lz="compte">Me connecter</button></div>',
   choix: x => {
     const L = Object.entries(ouvertes || {}), F = Object.values(NOMS).filter((n, i) => !(Object.keys(NOMS)[i] in (ouvertes || {})));
-    return h2('Relier ta caisse ou ton TPE', L.length ? 'IRBAH lit tes encaissements. Il ne peut rien encaisser, ni rembourser.' : '') + (x.e ? `<p class="e" role="alert">${e.esc(x.e)}</p>` : '')
+    return h2('Relier ta caisse ou ton TPE', L.length ? 'Irbah lit tes encaissements. Il ne peut rien encaisser, ni rembourser.' : '') + (x.e ? `<p class="e" role="alert">${e.esc(x.e)}</p>` : '')
       + (L.length ? `<div class="portes">${L.map(([f, C]) => `<button data-lf="${f}">Relier ${e.esc(C.nom)}</button>`).join('')}</div>` : '')
-      + (F.length ? `<p class="s">${L.length ? 'Pas encore ouvert' : 'La liaison directe n’est pas encore ouverte'} sur IRBAH : ${F.join(', ')}.</p>` : '')
-      + `<h3>Une autre caisse</h3><p class="s">Presque toutes savent donner un fichier de leurs ventes. IRBAH le lit.</p><button class="large" data-lz="fichier">Ouvrir le fichier de ma caisse</button>
+      + (F.length ? `<p class="s">${L.length ? 'Pas encore ouvert' : 'La liaison directe n’est pas encore ouverte'} sur Irbah : ${F.join(', ')}.</p>` : '')
+      + `<h3>Une autre caisse</h3><p class="s">Presque toutes savent donner un fichier de leurs ventes. Irbah le lit.</p><button class="large" data-lz="fichier">Ouvrir le fichier de ma caisse</button>
  <h3>Le TPE de ta banque</h3><p class="s">Il ne se relie à aucune appli. Le soir, prends le total du ticket de fin de journée, et ajoute les espèces.</p><button class="large" data-lz="recette">Noter la recette</button>`;
   },
   relie: x => {
     const l = lien(), D = Array.from({ length: x.n }, (_, i) => recule(auj(), i)), c = l.jours[D[0]];
-    return h2(e.esc(l.nom) + ' est reliée', c ? 'Lu à ' + new Date(c.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '. IRBAH ne peut rien encaisser, ni rembourser.' : 'IRBAH lit tes encaissements. Il ne peut rien encaisser, ni rembourser.')
+    return h2(e.esc(l.nom) + ' est reliée', c ? 'Lu à ' + new Date(c.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '. Irbah ne peut rien encaisser, ni rembourser.' : 'Irbah lit tes encaissements. Il ne peut rien encaisser, ni rembourser.')
       + (x.e ? `<p class="e" role="alert">${e.esc(x.e)}</p>` : '')
       + `<ul class="menu lij">${D.map(rang).join('')}</ul>${x.n < 14 ? '<button class="t large" data-lz="plus">Voir une semaine de plus</button>' : ''}
  <button class="p large" data-lz="produits">Reprendre les produits vendus</button>

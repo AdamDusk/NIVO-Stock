@@ -2,7 +2,7 @@
 // NIVO_LANGUE=en : la version anglaise (Londres, livres), à ranger avec NIVO_LANGUE=en python3 outils/vitrine/webp.py.
 // node outils/vitrine/images.js [dossier] : écrit les PNG, clairs et sombres. Puis python3 outils/vitrine/webp.py pour les ranger dans vitrine/.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const R = path.join(__dirname, '../..'), O = (process.argv[2] || require('os').tmpdir()) + '/', T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const R = path.join(__dirname, '../..'), O = (process.argv[2] || require('os').tmpdir()) + '/', T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const EN = process.env.NIVO_LANGUE == 'en', DE = EN ? '../../en/' : '../../'; if (EN) globalThis.Region = require('../../en/region.js');
 const LG = (fr, en) => EN ? en : fr;
 const D = '2027-01-12', J = (k, b = D) => new Date(Date.UTC(...b.split('-').map((x, i) => i == 1 ? x - 1 : +x)) + k * 864e5).toISOString().slice(0, 10);

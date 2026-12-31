@@ -1,4 +1,4 @@
-// IRBAH en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
+// Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
 /* Les longues listes : un rayon à la fois, avec une recherche et le scan. Sert à l'inventaire et à « Compter ce qu'il reste ».
    Jusqu'à SEUIL lignes, tout tient sur la page et rien de tout ça ne s'affiche. Rayons(env) reçoit les outils d'app.js. */
 const Rayons=e=>{

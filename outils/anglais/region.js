@@ -1,5 +1,5 @@
 /* Ce qui change d'un pays anglophone à l'autre : la monnaie, l'ordre jour/mois, le nom de la taxe. Rien n'est envoyé : tout reste sur l'appareil.
-   Au départ, IRBAH regarde le fuseau horaire du téléphone (Londres → £, Dublin → €, New York → $). Le commerçant peut changer dans « My business ». */
+   Au départ, Irbah regarde le fuseau horaire du téléphone (Londres → £, Dublin → €, New York → $). Le commerçant peut changer dans « My business ». */
 const Region = (() => {
   const lit = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, note = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const fuseau = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
