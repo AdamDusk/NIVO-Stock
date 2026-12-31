@@ -1,0 +1,33 @@
+// les dégradés : chaque texte est mesuré au pixel, sur le fond vraiment dessiné derrière lui (contraste 4,5). contraste.js, lui, ne voit que les couleurs unies
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '..'), T = { html: 'text/html;charset=utf-8', js: 'text/javascript;charset=utf-8', webp: 'image/webp', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
+let n = 0, bad = 0; const ok = (v, t, d) => { n++; if (!v) { bad++; console.log('RATÉ', t, d === undefined ? '' : JSON.stringify(d)); } };
+// 1. les textes en vue et leur couleur
+const textes = () => { const L = []; const C = s => { const m = s.match(/[\d.]+/g).map(Number); return /^color\(srgb/.test(s) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; };
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let t; t = w.nextNode();) { const e = t.parentElement; if (!t.data.trim() || t.data.trim() == '·' || e.closest('leo-bot,script,style,#print,button:disabled') || getComputedStyle(e).visibility == 'hidden' || +getComputedStyle(e).opacity < 1) continue;
+    const g = document.createRange(); g.selectNodeContents(t); const P = []; for (const r of g.getClientRects()) for (let i = 0; i < 9; i++) for (const k of [.2, .5, .8]) { const x = Math.round(r.left + (r.width - 1) * i / 8), y = Math.round(r.top + r.height * k); if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue; if (innerWidth < 1080 && y > innerHeight - 130 && !e.closest('nav,#sheet,#porte,#chat')) continue; /* la page s'efface exprès sous la barre */ const h = document.elementFromPoint(x, y); if (h && (h == e || e.contains(h) || h.contains(e) && getComputedStyle(e).pointerEvents == 'none')) P.push([x, y]); }
+    if (P.length) L.push({ t: t.data.trim().slice(0, 28), c: C(getComputedStyle(e).color), P }); } return L; };
+// 2. la même image sans les textes, relue pixel par pixel
+const mesure = async ([img, L]) => { const i = new Image; i.src = 'data:image/png;base64,' + img; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); const D = x.getImageData(0, 0, c.width, c.height).data, f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, lum = q => .2126 * f(q[0]) + .7152 * f(q[1]) + .0722 * f(q[2]);
+  return L.map(e => { let m = 99; for (const [a, b] of e.P) { const o = (b * c.width + a) * 4, F = [D[o], D[o + 1], D[o + 2]], t = e.c.slice(0, 3).map((v, k) => v * e.c[3] + F[k] * (1 - e.c[3])), p = lum(t), q = lum(F); m = Math.min(m, (Math.max(p, q) + .05) / (Math.min(p, q) + .05)); } return [e.t, +m.toFixed(2)]; }); };
+(async () => {
+  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; let f = R + (u == '/' ? '/index.html' : u); if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('content-type', T[f.split('.').pop()] || ''); r.end(fs.readFileSync(f)); }); await new Promise(f => srv.listen(0, f));
+  const U = 'http://localhost:' + srv.address().port, b = await chromium.launch(), lire = await b.newPage(); let vus = 0;
+  const tour = async (mode, w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, colorScheme: mode, locale: 'fr-FR', timezoneId: 'Europe/Paris', serviceWorkers: 'block', reducedMotion: 'reduce' }), p = await c.newPage(); p.on('pageerror', e => ok(false, 'erreur JS', e.message));
+    const clic = q => p.evaluate(q => { const e = document.querySelector(q); if (!e) throw Error('absent ' + q); e.click(); }, q);
+    const vue = async nom => { let L, i; await p.evaluate(() => document.fonts.ready);
+      // on ne garde la mesure que si rien n'a bougé entre la lecture des textes et la photo
+      for (let k = 0; ; k++) { await p.waitForTimeout(450); L = await p.evaluate(textes); const s = await p.addStyleTag({ content: '*,*::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' }); i = (await p.screenshot()).toString('base64'); await s.evaluate(e => e.remove()); if (JSON.stringify(await p.evaluate(textes)) == JSON.stringify(L)) break; if (k == 6) { ok(false, `${mode} ${w} ${nom} : l'écran ne se pose pas`); break; } }
+      const M = await lire.evaluate(mesure, [i, L]), F = M.filter(x => x[1] < 4.5); vus += M.length; ok(M.length > 2, `${mode} ${w} ${nom} : des textes à mesurer`); ok(!F.length, `${mode} ${w} ${nom} : textes trop pâles sur leur dégradé`, F.slice(0, 6)); };
+    await p.goto(U + '/demo'); await p.waitForSelector('#sum .p'); await vue('accueil'); await p.evaluate(() => scrollTo(0, 500)); await vue('accueil, plus bas'); await p.evaluate(() => scrollTo(0, 0));
+    await clic('#sum .p'); await p.waitForSelector('#sheet:not([hidden])'); await vue('un produit'); await p.keyboard.press('Escape');
+    for (const [t, nom] of [['2', 'stock'], ['3', 'bilan'], ['4', 'profil'], ['1', 'ajouter']]) { await clic(`#tabs [data-t="${t}"]`); await vue(nom); }
+    await clic('#tabs [data-t="0"]'); await p.waitForTimeout(100); await clic('#list [data-do=vente]'); await vue('vendre'); await clic('[data-do=reste]'); await p.waitForSelector('.p.colle'); await vue('compter');
+    if (w < 1080) { const o = await p.evaluate(() => { const e = document.querySelector('.p.colle'), s = getComputedStyle(e); return [s.position, s.boxShadow]; }); ok(o[0] == 'sticky' && / 14px/.test(o[1]) && / 140px /.test(o[1]), `${mode} le bouton collé cache toujours la liste derrière lui`, o); }
+    await clic('#fab'); await p.waitForTimeout(900); await vue('Léo');
+    await p.goto(U + '/'); await p.waitForSelector('#porte .p'); await vue('connexion');
+    // les couleurs unies restent dessous, et le contraste renforcé retire les dégradés
+    await p.goto(U + '/demo'); await p.waitForSelector('#sum .p'); const G = () => p.evaluate(() => ['body', '#sum .p', '#sum'].map(q => getComputedStyle(document.querySelector(q)).backgroundImage != 'none')); const a = await G(); await p.emulateMedia({ contrast: 'more' }); const z = await G(); ok(a.every(Boolean) && !z[1], `${mode} ${w} contraste renforcé : boutons unis`, [a, z]); await c.close(); };
+  await Promise.all([tour('light', 390, 844), tour('dark', 390, 844)]); await Promise.all([tour('light', 1280, 800), tour('dark', 1280, 800)]);
+  await b.close(); srv.close(); console.log(`${n} vérifications, ${bad} problème(s), ${vus} textes mesurés`); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('ARRÊT', e.message.slice(0, 500)); process.exit(1); });

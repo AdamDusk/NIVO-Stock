@@ -39,7 +39,7 @@ jobs:
           - t5 t7 appli date serie
           - t8 bilan clair t9 barre reste semaine ventes
           - commerces liaison decouvrir demo gros
-          - essai_anglais
+          - essai_anglais degrades
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

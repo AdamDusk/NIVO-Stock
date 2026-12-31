@@ -12,6 +12,7 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 | Nom des fichiers exportés | `irbah-….csv`, `irbah-sauvegarde-….json` (une ancienne sauvegarde NIVO se relit toujours) |
 | Logo | un seul dessin fait foi : `outils/marque/logo.svg`, tracé le 31 décembre 2026 d'après l'image choisie par Adam. `node outils/marque/logo.js` en tire tout le reste : `icones/`, `#sym` dans `index.html` et `decouvrir.html`, et les images 4K (`node outils/marque/logo.js un-dossier`) |
 | Couleurs | en haut de `index.html`, `decouvrir.html` et `donnees.html` |
+| Dégradés | en bas du style de `index.html`, « Les dégradés » : un voile posé par-dessus la couleur unie, jamais à sa place. Listes et champs restent unis. `outils/degrades.js` mesure chaque texte au pixel |
 | Captures, image de partage, fiche A4 | `vitrine/`, `outils/vitrine/`, `outils/fiche/` |
 
 ## D'IRBAH à Irbah Retail
