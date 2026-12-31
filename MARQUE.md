@@ -11,9 +11,9 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 | Nom, avec les élisions (« d’IRBAH », « qu’IRBAH », « an IRBAH account ») | `index.html`, les `.js` de l'appli, `donnees.html`, `404.html`, `decouvrir.html`, `vitrine/site.js`, `outils/anglais/textes.txt` |
 | Nom des fichiers exportés | `irbah-….csv`, `irbah-sauvegarde-….json` (une ancienne sauvegarde NIVO se relit toujours) |
 | Logo | un seul dessin fait foi : `outils/marque/logo.svg`, tracé le 31 décembre 2026 d'après l'image choisie par Adam. Le même jour, il a validé la tuile en dégradé terre cuite ; le nom reste d'une seule couleur. `node outils/marque/logo.js` en tire tout le reste : `icones/` et les images 4K (`node outils/marque/logo.js un-dossier`). L'appli, le site et la fiche affichent `icones/irbah.svg` et `icones/mot.svg` |
-| Badge « Retail » | dans l'appli, à côté du nom : `.rt` dans `index.html`, `bureau.js` et `compte.js`. Même couleur que le surligné du slogan |
+| Badge « Retail » | dans l'appli, à côté du nom : `.rt` dans `index.html`, `bureau.js` et `compte.js`. Discret : le fond et le contour d'un bouton secondaire |
 | Couleurs | en haut de `index.html`, `decouvrir.html` et `donnees.html` |
-| Dégradés | en bas du style de `index.html`, « Les dégradés » : le terre cuite du logo pour les boutons pleins, la carte de Léo et la lueur ; ailleurs, un simple voile sur la couleur unie. Listes et champs restent unis. `outils/degrades.js` mesure chaque texte au pixel |
+| Lumière | en bas du style de `index.html`, « La lumière » : deux dégradés seulement, très léger sur un bouton plein, et la lumière derrière Léo. Tout le reste est uni. `outils/degrades.js` mesure chaque texte au pixel, et vérifie que « Commencer » porte au moins la moitié de la couleur vive de l'accueil |
 | Captures, image de partage, fiche A4 | `vitrine/`, `outils/vitrine/`, `outils/fiche/` |
 
 ## D'IRBAH à Irbah Retail
@@ -24,10 +24,10 @@ Décision du 31 décembre 2026 : deux applications. Irbah Retail, celle-ci, pour
 
 - Nom affiché : « Irbah », une seule majuscule. Nom complet : « Irbah Retail ».
 - Slogan, toujours en entier : « Votre partenaire au quotidien pour faire grandir votre commerce. » Sur le site et les images de partage, pas dans les écrans de travail.
-- Logo : la tuile brune `#451a07` et son store `#fbf4ee` (`#sym` dans `index.html`), puis le nom dessiné (`icones/mot.svg`), jamais retapé avec une police.
-- Fond crème `#fdf1e5` en clair, brun profond `#1c0d07` en sombre. Jamais de noir ni de gris neutre.
+- Logo : la tuile terre cuite en dégradé et son store crème (`icones/irbah.svg`), puis le nom dessiné (`icones/mot.svg`), jamais retapé avec une police.
+- Dans l'appli, un fond calme : crème très pâle `#fbf6f0` en clair, presque noir à peine tiédi `#16110f` en sombre (validé par Adam le 31 décembre 2026 : trop d'orange fatiguait les yeux et cachait les boutons). Pas de grand aplat brun ni orange. Le site garde sa crème `#fdf1e5` et son brun `#1c0d07` ; ses captures sans cadre prennent son fond.
 - `--plein` : le fond de l'action principale (terre cuite en clair, orange en sombre), `--sur` : son texte. Une seule action pleine par écran.
-- `--vif` : un lien, une icône active. `--soft` : le reste.
+- L'orange veut dire « touche ici » : le bouton plein, un lien (`--vif`), l'icône d'une ligne à ouvrir. Les raccourcis, l'onglet actif et les compteurs sont à l'encre (`--ink`). `--soft` : le reste.
 - Le rouge framboise, le miel et le vert feuille ne servent qu'à prévenir : urgent, bientôt, bon. L'orange de la marque n'est jamais une alerte.
 - Police : Nunito pour les titres et les grands montants, Inter pour tout le reste.
 - Décor (store rayé, feuillage) : en haut du site et sur les visuels seulement. Jamais dans les écrans de travail.
