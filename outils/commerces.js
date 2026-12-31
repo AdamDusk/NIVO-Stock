@@ -1,6 +1,6 @@
 // chaque commerce, à l'écran : la rencontre avec Léo, ses rayons, ses mots, ses exemples, sur téléphone, iPad et ordinateur, en clair et en sombre
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), M = require('../metiers.js');
-const O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', R = require('path').join(__dirname, '..'), T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png' }, K = 'nivo-apercu-1';
+const O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', R = require('path').join(__dirname, '..'), T = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' }, K = 'nivo-apercu-1';
 let n = 0, bad = 0;
 const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ ') + m + (c || x === undefined ? '' : ' ' + JSON.stringify(x).slice(0, 400))); };
 (async () => {

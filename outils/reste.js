@@ -1,5 +1,5 @@
 // compter ce qu'il reste, taper la quantité sur la fiche, choisir le fournisseur d'un produit
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',webp:'image/webp',wasm:'application/wasm',png:'image/png'},K='nivo-apercu-1';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',wasm:'application/wasm',png:'image/png'},K='nivo-apercu-1';
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m)},J=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
 const base=(o={})=>({v:2,day:J(0),nid:1000,step:4,done:1,a:{nom:'Alex',shop:'Épicerie du coin',type:'epi',need:'tout'},note:'x',hist:[],codes:{},fou:[{id:71,n:'Metro'},{id:72,n:'Promocash'}],
  lots:[{id:1,n:'Lait frais 1 L',t:'DLC',e:J(6),q:5,p:1},{id:2,n:'Lait frais 1 L',t:'DLC',e:J(2),q:2,p:.9},{id:3,n:'Lait frais 1 L',t:'DLC',e:J(-1),q:1,p:.9},{id:4,n:'Riz 1 kg',t:'DDM',e:J(200),q:2,p:2},{id:5,n:'Steak haché',t:'DLC',e:J(3),q:38,p:.8}],...o});

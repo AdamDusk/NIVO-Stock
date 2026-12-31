@@ -1,5 +1,5 @@
 // un gros stock : l'accueil reste court, l'inventaire et « Compter ce qu'il reste » se font rayon par rayon, la recherche accepte les mots dans le désordre
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',webp:'image/webp',png:'image/png'},K='nivo-apercu-1';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',png:'image/png'},K='nivo-apercu-1';
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m,x)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m+(c||x===undefined?'':' : '+JSON.stringify(x)))},J=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
 // 45 lignes dans 3 rayons, dates lointaines
 const B=['Coca-Cola 33 cl','Coca-Cola 1,5 L','Eau de source 1,5 L','Jus d’orange 1 L','Limonade 1,5 L'],F=['Lait demi-écrémé 1 L','Yaourt nature x4','Beurre doux 250 g','Crème fraîche 20 cl','Emmental râpé 200 g'],P=['Riz long 1 kg','Pâtes coquillettes 500 g','Farine de blé 1 kg','Sucre en poudre 1 kg','Huile d’olive 75 cl'];

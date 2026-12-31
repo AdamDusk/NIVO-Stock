@@ -1,7 +1,7 @@
 // Relier sa caisse, à l'écran, du premier bouton jusqu'à la recette et au stock. Le vrai relais (serveur/relais.mjs) tourne ici, avec une fausse caisse
 // faite d'après la documentation de SumUp. node outils/liaison.js [nom de l'essai]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', R = path.join(__dirname, '..'), T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png' }, K = 'nivo-apercu-1';
+const O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', R = path.join(__dirname, '..'), T = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' }, K = 'nivo-apercu-1';
 const seul = process.argv[2]?.split(',');
 let n = 0, bad = 0;
 const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ ') + m + (c || x === undefined ? '' : ' ' + JSON.stringify(x).slice(0, 700))); };

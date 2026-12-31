@@ -10,9 +10,10 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 |---|---|
 | Nom, avec les élisions (« d’IRBAH », « qu’IRBAH », « an IRBAH account ») | `index.html`, les `.js` de l'appli, `donnees.html`, `404.html`, `decouvrir.html`, `vitrine/site.js`, `outils/anglais/textes.txt` |
 | Nom des fichiers exportés | `irbah-….csv`, `irbah-sauvegarde-….json` (une ancienne sauvegarde NIVO se relit toujours) |
-| Logo | un seul dessin fait foi : `outils/marque/logo.svg`, tracé le 31 décembre 2026 d'après l'image choisie par Adam. `node outils/marque/logo.js` en tire tout le reste : `icones/`, `#sym` dans `index.html` et `decouvrir.html`, et les images 4K (`node outils/marque/logo.js un-dossier`) |
+| Logo | un seul dessin fait foi : `outils/marque/logo.svg`, tracé le 31 décembre 2026 d'après l'image choisie par Adam. Le même jour, il a validé la tuile en dégradé terre cuite ; le nom reste d'une seule couleur. `node outils/marque/logo.js` en tire tout le reste : `icones/` et les images 4K (`node outils/marque/logo.js un-dossier`). L'appli, le site et la fiche affichent `icones/irbah.svg` et `icones/mot.svg` |
+| Badge « Retail » | dans l'appli, à côté du nom : `.rt` dans `index.html`, `bureau.js` et `compte.js`. Même couleur que le surligné du slogan |
 | Couleurs | en haut de `index.html`, `decouvrir.html` et `donnees.html` |
-| Dégradés | en bas du style de `index.html`, « Les dégradés » : un voile posé par-dessus la couleur unie, jamais à sa place. Listes et champs restent unis. `outils/degrades.js` mesure chaque texte au pixel |
+| Dégradés | en bas du style de `index.html`, « Les dégradés » : le terre cuite du logo pour les boutons pleins, la carte de Léo et la lueur ; ailleurs, un simple voile sur la couleur unie. Listes et champs restent unis. `outils/degrades.js` mesure chaque texte au pixel |
 | Captures, image de partage, fiche A4 | `vitrine/`, `outils/vitrine/`, `outils/fiche/` |
 
 ## D'IRBAH à Irbah Retail

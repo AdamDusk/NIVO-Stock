@@ -1,5 +1,5 @@
 // scanner (photo, caméra en direct, code tapé), raccourcis et menu
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',webp:'image/webp',wasm:'application/wasm'};
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',wasm:'application/wasm'};
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m)};// images fabriquées pour l'essai (photos_dures.py) : aucune vraie photo. La « caméra » est une petite vidéo, serrée
 const PH=R+'/outils/photos/',[CA,CB]=['3175460123457','5411188112204'];fs.writeFileSync(O+'v.y4m',require('zlib').gunzipSync(fs.readFileSync(PH+'camera.y4m.gz')));
 (async()=>{const srv=http.createServer((q,r)=>{const f=R+(q.url=='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.setHeader('content-type',T[f.split('.').pop()]||'');r.end(/serveur\.js$/.test(f)?"const SERVEUR={url:'',cle:''}":fs.readFileSync(f))}).listen(0);const U='http://localhost:'+srv.address().port+'/';

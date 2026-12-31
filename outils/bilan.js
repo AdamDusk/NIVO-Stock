@@ -1,5 +1,5 @@
 // Bilan > Argent et Achats : chiffre du haut, graphique, périodes, repères, export, factures, fournisseurs, prix. L'horloge est fixée : dimanche 27 décembre 2026.
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),R=require('path').join(__dirname,'..'),pales=require('./contraste.js'),T={html:'text/html',js:'text/javascript',webp:'image/webp',woff2:'font/woff2'};
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),R=require('path').join(__dirname,'..'),pales=require('./contraste.js'),T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2'};
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m,x)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m,c||x===undefined?'':JSON.stringify(x).slice(0,700))};
 const D='2026-12-27',J=(k,b=D)=>new Date(Date.UTC(...b.split('-').map((x,i)=>i==1?x-1:+x))+k*864e5).toISOString().slice(0,10);
 const vide={v:2,day:D,nid:9000,step:4,done:1,note:D,a:{nom:'Alex',shop:'Burger du Port',type:'ff',need:'tout'},lots:[{id:1,n:'Lait frais 1 L',t:'DLC',e:J(9),q:6,p:.95}],hist:[],rec:{},dep:[],rep:[],fou:[],ach:[],buy:[]};

@@ -1935,7 +1935,8 @@ Dates, stock et argent de ton commerce, avec Léo.	Your shop’s dates, stock an
 Faire connaissance avec Léo	Meet Leo
 Revenir à la question d’avant	Back to the previous question
 Léo, un petit robot en casquette et tablier	Leo, a small robot in a cap and apron
-Irbah, accueil	Irbah, home
+Irbah Retail, accueil	Irbah Retail, home
+Retail	Retail
 Écrans	Screens
 Ta question	Your question
 Envoyer	Send

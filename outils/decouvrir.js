@@ -1,6 +1,6 @@
 // Le site d’Irbah : peu de mots et beaucoup d'appli, lisible partout, vrai (métiers de l'appli, images présentes, rien d'extérieur), et ses boutons ouvrent Irbah, même chez ceux qui l'ont installé.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), M = require('../metiers.js'), pales = require('./contraste.js');
-const R = path.join(__dirname, '..'), O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webmanifest: 'application/json' };
+const R = path.join(__dirname, '..'), O = (process.env.NIVO_ESSAIS || require('os').tmpdir()) + '/', T = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webmanifest: 'application/json' };
 let n = 0, bad = 0; const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ ') + m, c || x === undefined ? '' : JSON.stringify(x).slice(0, 600)); };
 const page = fs.readFileSync(R + '/decouvrir.html', 'utf8');
 (async () => {

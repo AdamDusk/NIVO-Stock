@@ -1,5 +1,5 @@
 // noter plusieurs ventes ou pertes d'affilée en scannant, et grand historique serré dans l'appareil
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',webp:'image/webp',wasm:'application/wasm',png:'image/png'},K='nivo-apercu-1';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',wasm:'application/wasm',png:'image/png'},K='nivo-apercu-1';
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m)},J=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
 const ean=d=>d+(10-[...d].reduce((s,x,i)=>s+ +x*(i%2?3:1),0)%10)%10,LAIT=ean('300000000001'),RIZ=ean('300000000002'),JAMB=ean('300000000003'),COCA='5449000000996',INC=ean('300000000009');
 const base=(o={})=>({v:2,day:J(0),nid:1000,step:4,done:1,a:{nom:'Alex',shop:'Épicerie du coin',type:'epi',need:'tout'},note:'x',hist:[],codes:{[LAIT]:'Lait frais 1 L',[RIZ]:'Riz 1 kg',[JAMB]:'Jambon'},

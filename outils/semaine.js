@@ -1,5 +1,5 @@
 // « Sauvé à temps » et « Ta semaine » : dans l'appli, de la vente au résultat envoyé
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',webp:'image/webp',png:'image/png'},K='nivo-apercu-1';
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const O=(process.env.NIVO_ESSAIS||require('os').tmpdir())+'/',R=require('path').join(__dirname,'..'),T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',png:'image/png'},K='nivo-apercu-1';
 const only=process.argv[2]?.split(',');let bad=0,n=0;const ok=(c,m)=>{n++;if(!c)bad++;console.log((c?'ok   ':'RATÉ ')+m)},J=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')},wd=(new Date().getDay()+6)%7,L=k=>J(-wd-7+k); // L(0) : lundi dernier
 const base=(o={})=>({v:2,day:J(0),nid:1000,step:4,done:1,a:{nom:'Alex',shop:'Épicerie du coin',type:'epi',need:'tout'},note:'x',hist:[{d:J(-20),k:'add',n:'Yaourt',q:9,v:4.5,l:1},{d:J(0),k:'add',n:'Salade',q:3,v:3,l:3}],
  lots:[{id:1,n:'Yaourt',t:'DLC',e:J(2),q:6,p:.5},{id:2,n:'Riz',t:'DDM',e:J(200),q:5,p:2},{id:3,n:'Salade',t:'DLC',e:J(2),q:3,p:1},{id:4,n:'Miel',t:'DDM',e:J(90),q:4,p:4,r:1}],...o});
