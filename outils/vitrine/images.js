@@ -22,7 +22,9 @@ const M = require(DE + 'metiers.js'), metier = k => { const e = etat(), m = M.de
     await p.addInitScript(s => { localStorage.setItem('nivo-installe', 'vu'); if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('nivo-apercu-1', s); } Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: () => Promise.reject(new DOMException('n', 'NotAllowedError')) } }); }, JSON.stringify(s));
     await p.goto(U); await p.waitForSelector('#sum', { state: 'attached' }); await p.waitForTimeout(leo ? 1500 : 500); return p;
   };
-  const vue = async (p, n, o = {}) => { await p.waitForTimeout(500); await p.screenshot({ path: O + n + '.png', ...o }); }, fin = p => p.context().close();
+  // ces captures se posent sur la page du site sans cadre : la lueur du haut de l'écran y serait coupée net au bord
+  const SANS_CADRE = /^(grand|stock|argent|achats|depenses|marges|metier)/;
+  const vue = async (p, n, o = {}) => { if (SANS_CADRE.test(n)) await p.addStyleTag({ content: 'body{background-image:none!important}' }); await p.waitForTimeout(500); await p.screenshot({ path: O + n + '.png', ...o }); }, fin = p => p.context().close();
   const stock = async p => { await p.locator('#tabs button:visible').nth(1).tap(); await p.waitForTimeout(600); };
   const REMISE = `#sheet button:has-text("${LG('Remiser', 'Mark down')}")`, S = {
     async ordi(m) { const p = await page(m, 1440, 900); await vue(p, 'ordi-' + m); await fin(p); },
