@@ -19,6 +19,8 @@ const TYPES={loyer:'Loyer',energie:'Électricité, eau',salaire:'Salaires',tel:'
 /* catégories d'un achat (facultatif) : cinq au plus. « Viandes » en fast-food, « Frais » en épicerie, « Fromages » en fromagerie : même case */
 const CATS={viande:'Viandes',boisson:'Boissons',epicerie:'Épicerie',emballage:'Emballages',autre:'Autres'},MODES={carte:'Carte',especes:'Espèces',virement:'Virement',prelevement:'Prélèvement',cheque:'Chèque'},nomCat=(S,k)=>k=='viande'?Mt.de(S.a.type).frais:CATS[k]||'';
 const RAISON={date:'Date passée',abime:'Abîmé',vol:'Volé',autre:'Autre'};
+/* celles que l'appli écrit elle-même : un plat invendu, une vente à −30 % (c'est aussi une vente « à temps ») */
+const RAISONS={...RAISON,invendu:'Invendu',remise:'Remisé'},REMISE=.7;
 
 /* mois k : 0 = en cours, -1 = le précédent… ; le mois en cours s'arrête aujourd'hui */
 const mois=(auj,k=0)=>{const d=at(auj),a=new Date(d.getFullYear(),d.getMonth()+k,1,12),f=new Date(d.getFullYear(),d.getMonth()+k+1,0,12);return[iso(a),k==0?auj:iso(f)]};
@@ -89,6 +91,13 @@ const besoin=(S,n,auj,R=rythmes(S,auj))=>{const r=R[net(n)],deb=plus(auj,-27);if
 const produits=S=>{const G={};for(const l of S.lots)if(!l.ex)(G[net(l.n)]??={n:l.n,p:null,q:0,id:l.id}).q+=l.q,G[net(l.n)].p=l.p??G[net(l.n)].p;
  return Object.entries(G).map(([k,x])=>{const v=S.pv[k]??null,ok=v!=null&&x.p!=null;return{...x,v,gain:ok?c2(v-x.p):null,taux:ok?Math.round((v-x.p)/v*100):null}}).sort((a,b)=>(a.taux??999)-(b.taux??999)||a.n.localeCompare(b.n))};
 
+/* ce que chaque produit a vraiment rapporté sur la période : ventes notées × prix de vente, moins ce qu'elles ont coûté, moins ce qui a été jeté.
+   Un produit sans prix de vente ou sans prix d'achat n'est pas compté : il est dans « sans ». Une vente remisée compte 30 % de moins */
+const gains=(S,a,b)=>{const G={};for(const h of S.hist){if(h.ex||!h.n||h.d<a||h.d>b||h.k!='ok'&&h.k!='jet')continue;const k=net(h.n),x=G[k]??={k,n:h.n,q:0,ca:0,cout:0,jq:0,jete:0,trou:0};if(h.v==null)x.trou=1;if(h.k=='jet'){x.jq+=h.q;x.jete+=h.v||0}else{x.q+=h.q;x.cout+=h.v||0;x.ca+=h.q*(S.pv[k]||0)*(h.r=='remise'?REMISE:1)}}
+ const T=Object.values(G),L=T.filter(x=>!x.trou&&(!x.q||S.pv[x.k]!=null)).map(x=>({...x,ca:c2(x.ca),cout:c2(x.cout),jete:c2(x.jete),gain:c2(x.ca-x.cout-x.jete)})).sort((x,y)=>y.gain-x.gain||x.n.localeCompare(y.n)),R={};
+ for(const x of L){const r=rayon(S,x.n),y=R[r]??={n:r,nb:0,q:0,ca:0,jete:0,gain:0};y.nb++;y.q+=x.q;for(const k of['ca','jete','gain'])y[k]=c2(y[k]+x[k])}
+ return{L,rayons:Object.values(R).sort((x,y)=>y.gain-x.gain),gain:som(L,x=>x.gain),ca:som(L,x=>x.ca),jete:som(L,x=>x.jete),sans:T.filter(x=>!L.some(y=>y.k==x.k)).map(x=>x.n)}};
+
 /* la marge la plus juste : entre deux inventaires, le stock du début et de la fin est compté */
 const inventaires=S=>{const[x,y]=S.inv.slice(-2);if(!y||x.d>=y.d||x.sans||y.sans)return null;const a=plus(x.d,1),t=total(S,a,y.d);if(!t.rec)return null;const cout=c2(x.v+t.ach-y.v),m=c2(t.rec-cout);return cout<0?null:{a,b:y.d,cout,rec:t.rec,marge:m,taux:Math.round(m/t.rec*100),jours:t.jours,sur:t.sur}};
 
@@ -151,7 +160,7 @@ const T=(v,n)=>String(v??'').slice(0,n),NB=(v,m=1e7)=>typeof v=='number'&&isFini
 const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!Array.isArray(o.lots)||!Array.isArray(o.hist))return null;const E=x=>Number.isInteger(x)&&x>0&&x<1e9?x:null,S=vide;
  S.a={nom:T(o.a.nom,40),shop:T(o.a.shop,40),type:Mt.est(o.a.type)?o.a.type:'epi',need:['jeter','dates','stock','tout'].includes(o.a.need)?o.a.need:'tout'};S.step=4;S.done=1;
  S.lots=L(o.lots).map(l=>({id:E(l?.id),n:T(l?.n,80),t:l?.t=='DLC'?'DLC':'DDM',e:DT(l?.e),q:Math.max(1,Math.min(99999,Math.round(NB(l?.q)||0))),p:NB(l?.p),...(l?.r?{r:1}:{}),...(l?.ok?{ok:1}:{}),...(l?.ex?{ex:1}:{})})).filter(l=>l.id&&l.n&&l.e);
- S.hist=L(o.hist).map(h=>({d:DT(h?.d),k:['ok','jet','add','rem','ver','sup','cor','inv'].includes(h?.k)?h.k:null,n:T(h?.n,80),q:Math.round(NB(h?.q)||0),v:NB(h?.v),...(h?.ex?{ex:1}:{}),...(E(h?.f)?{f:h.f}:{}),...(Object.hasOwn(RAISON,h?.r)?{r:h.r}:{})})).filter(h=>h.d&&h.k);
+ S.hist=L(o.hist).map(h=>({d:DT(h?.d),k:['ok','jet','add','rem','ver','sup','cor','inv'].includes(h?.k)?h.k:null,n:T(h?.n,80),q:Math.round(NB(h?.q)||0),v:NB(h?.v),...(h?.ex?{ex:1}:{}),...(E(h?.f)?{f:h.f}:{}),...(Object.hasOwn(RAISONS,h?.r)?{r:h.r}:{})})).filter(h=>h.d&&h.k);
  S.out=L(o.out).map(x=>T(x,80));S.buy=L(o.buy).map(x=>T(x,80));S.mem=L(o.mem).slice(-30).map(x=>T(x,140));S.h=[];
  const nb=(src)=>Object.fromEntries(O(src).map(([k,v])=>[k,NB(v)]).filter(x=>x[1]!=null&&x[1]>=0));S.min=nb(o.min);S.pv=nb(o.pv);S.ray=Object.fromEntries(O(o.ray).map(([k,v])=>[k,T(v,30)]));S.codes=Object.fromEntries(O(o.codes).filter(([k])=>/^\d{4,16}$/.test(k)).map(([k,v])=>[k,T(v,80)]));
  S.cat=Object.fromEntries(O(o.cat).filter(([,c])=>c&&c.n).map(([k,c])=>[k,{n:T(c.n,80),t:c.t=='DLC'?'DLC':'DDM',p:NB(c.p),...(E(c.f)?{f:c.f}:{})}]));
@@ -163,12 +172,12 @@ const propre=(o,vide)=>{if(!o||typeof o!='object'||!o.a||typeof o.a!='object'||!
  S.ach=L(o.ach).map(x=>({id:E(x?.id),d:DT(x?.d),m:NB(x?.m),f:E(x?.f),paye:DT(x?.paye),ech:DT(x?.ech),num:T(x?.num,30),...(Object.hasOwn(CATS,x?.cat)?{cat:x.cat}:{}),...(Object.hasOwn(MODES,x?.mp)?{mp:x.mp}:{}),...(x?.ph?{ph:1}:{})})).filter(x=>x.id&&x.d&&x.m>0);
  S.cde=L(o.cde).map(c=>({id:E(c?.id),d:DT(c?.d),f:E(c?.f),L:L(c?.L).map(l=>({n:T(l?.n,80),q:Math.max(0,Math.min(99999,Math.round(NB(l?.q)||0)))})).filter(l=>l.n&&l.q),rec:DT(c?.rec)})).filter(c=>c.id&&c.d&&c.L.length);
  S.inv=L(o.inv).map(x=>({d:DT(x?.d),v:NB(x?.v),q:NB(x?.q)||0,ec:NB(x?.ec)||0,sans:NB(x?.sans)||0})).filter(x=>x.d&&x.v!=null);
- const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.imp={n:Object.fromEntries(Object.entries(O(o.imp?.n)).slice(-5e3).map(([k,v])=>[T(k,80),T(v,80)])),c:Object.fromEntries(Object.entries(O(o.imp?.c)).slice(-20).filter(([,v])=>Array.isArray(v)&&v.every(x=>x==null||Number.isInteger(x)&&x>=0&&x<200)))};S.semv=DT(o.semv)||'';S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
+ const TX=[0,2.1,5.5,10,20];S.tva=o.tva&&TX.includes(o.tva.v)&&TX.includes(o.tva.a)&&o.tva.v+o.tva.a?{v:o.tva.v,a:o.tva.a}:null;S.sauve=DT(o.sauve)||'';S.imp={n:Object.fromEntries(Object.entries(O(o.imp?.n)).slice(-5e3).map(([k,v])=>[T(k,80),T(v,80)])),c:Object.fromEntries(Object.entries(O(o.imp?.c)).slice(-20).filter(([,v])=>Array.isArray(v)&&v.every(x=>x==null||Number.isInteger(x)&&x>=0&&x<200)))};S.semv=DT(o.semv)||'';S.fic=(typeof Fiches!='undefined'?Fiches:require('./fiches.js')).propre(o.fic);S.nid=Math.max(1000,...[S.lots,S.fou,S.dep,S.rep,S.ach,S.cde,S.fic].flat().map(x=>x.id),E(o.nid)||0);S.day=DT(o.day)||S.day;return S};
 
 /* tableau pour Excel : point-virgule, virgule décimale, et aucune cellule qui se prendrait pour une formule */
 const csv=(S,nomF)=>{const c=v=>{if(typeof v=='number')return String(v).replace('.',',');v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},M={ok:Mt.cuisine(S.a.type)?'Utilisé':'Vendu',jet:'Jeté',add:'Ajouté au stock',inv:'Écart d’inventaire'};
  const L=[...Object.entries(S.rec).map(([d,m])=>[d,'Recette du jour','','','',m,S.tk?.[d]?S.tk[d]+' tickets':'']),...S.ach.map(x=>[x.d,'Achat de marchandises',nomF(x.f),x.num,'',-x.m,[x.paye?'Payé le '+x.paye:'À payer'+(x.ech?' le '+x.ech:''),MODES[x.mp],nomCat(S,x.cat)].filter(Boolean).join(', ')]),...S.dep.map(x=>[x.d,'Dépense',TYPES[x.c],x.n,'',-x.m,x.r?'Chaque mois':'']),
-  ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?h.k=='ok'?'À temps':RAISON[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
+  ...S.hist.filter(h=>M[h.k]&&h.n&&!h.ex).map(h=>[h.d,M[h.k],h.n,'',h.q,h.v??'',h.r?h.k=='ok'?'À temps':RAISONS[h.r]:h.f?nomF(h.f):''])].sort((a,b)=>a[0].localeCompare(b[0]));
  return'\ufeff'+[['Date','Type','Détail','Note','Quantité','Montant €','Info'],...L].map(l=>l.map(c).join(';')).join('\r\n')};
-return{TYPES,CATS,MODES,nomCat,parCategorie,ticket,RAISON,rayons,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
+return{TYPES,CATS,MODES,nomCat,parCategorie,ticket,RAISON,RAISONS,gains,rayons,net,montant,mois,avant,periode,precedente,resultat,oublis,coutMatiere,salaires,seuil,tva,parRayon,parFournisseur,delai,neuves,cleH,total,apayer,mensuelles,prix,hausses,besoin,rythmes,produits,inventaires,tasser,rayon,propre,csv,plus,ecart,som,fois,unefois}})();
 if(typeof module!='undefined')module.exports=Argent;

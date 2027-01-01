@@ -21,6 +21,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 |---|---|
 | `app.js` | écrans, stock, dates |
 | `gestion.js`, `argent.js` | recettes, dépenses, achats, marge, sauvegarde |
+| `fiches.js` | ce que coûte et rapporte un plat ou une fabrication, ce que rend une pièce découpée. Essais : `outils/fiches.js` (calculs) et `outils/plats.js` (écrans) |
 | `metiers.js` | les dix commerces (épicerie, fast-food, restaurant, boulangerie, café, boucherie, primeur, fromagerie, traiteur, autre) : rayons, mots, exemples. En ajouter un : une fiche ici, rien d'autre |
 | `cerveau.js`, `reponses.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
 | `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |
@@ -31,7 +32,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `memoire.js` | l'historique rangé serré dans l'appareil, sans rien perdre |
 | `wrangler.jsonc`, `.assetsignore`, `_headers`, `404.html` | réglages de sécurité et page introuvable, pour Cloudflare |
 | `decouvrir.html`, `vitrine/` | le site qui présente IRBAH (`/decouvrir`) : une page, son petit programme (`vitrine/site.js`, le mouvement seulement) et ses images, à part de l'appli. Images refaites par `outils/vitrine/images.js`, `webp.py` puis `partage.js`, à relancer si l'appli change de visage |
-| `demo.html`, `demo.js` | la démonstration en libre accès (`/demo`) : la même appli sans compte, avec un commerce d'exemple, dans une mémoire à part qui s'efface avec l'onglet. `demo.html` est fabriqué par `outils/version.js`, ne pas le modifier à la main |
+| `demo.html`, `demo.js` | la démonstration en libre accès (`/demo`) : la même appli sans compte, avec un commerce d'exemple (épicerie, ou fast-food avec `/demo?exemple=ff`), dans une mémoire à part qui s'efface avec l'onglet. `demo.html` est fabriqué par `outils/version.js`, ne pas le modifier à la main |
 | `en.html`, `try.html`, `discover.html`, `en-privacy.html`, `en/`, `sw-en.js`, `vitrine/site-en.js` | la version anglaise (`/en`, `/try`, `/discover`) : **fabriquée** à partir de la française par `outils/version.js`, ne jamais la modifier à la main. Voir « La version anglaise » |
 | `aide.js`, `donnees.html` | « Un souci ? », et la page sur les données personnelles (à relire dès qu'une donnée nouvelle est gardée) |
 | `scanner.js`, `produits.js`, `base/` | codes-barres et noms des produits |
@@ -75,4 +76,5 @@ Essais : `node outils/relais.mjs` (sans navigateur) et `node outils/liaison.js` 
 - `serveur/04-achats.sql` : quatre cases en plus, à coller une fois après la troisième (catégorie et moyen de paiement d'un achat, mail d'un fournisseur, nombre de tickets du jour). Sans elle, ces quatre-là restent sur l'appareil, « Mon compte » le dit, et tout part le jour où la base les a. `ligne.js` le vérifie tout seul.
 - `serveur/05-commerces.sql` : accepter les autres commerces que l'épicerie et le fast-food, à coller une fois après la quatrième. Sans elle, le vrai métier reste sur l'appareil, les autres appareils affichent le plus proche, « Mon compte » le dit, et tout part le jour où la base l'accepte. Fait sur la vraie base le 30 décembre 2026.
 - `serveur/06-taxes.sql` : accepter les taux de taxe des autres pays, à coller une fois après la cinquième. Sans elle, un taux étranger reste sur l'appareil. Fait sur la vraie base le 30 décembre 2026.
+- `serveur/07-fiches.sql` : les plats et les découpes (patron seulement), à coller une fois après la sixième. Sans elle, ils restent sur l'appareil, « Mon compte » le dit, et tout part le jour où la base les accepte. Essayée sur une base locale, pas encore posée sur la vraie base.
 - `serveur/essais.js` (accès entre commerces, employés, DLC) et `outils/compte.js` (écran) : seulement sur un Supabase d'essai local, lancé avec `supabase start`.

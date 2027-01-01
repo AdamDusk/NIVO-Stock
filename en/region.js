@@ -18,13 +18,15 @@ const Region = (() => {
     // « 1,250.50 », « £1250.5 » et même « 0,95 » → « 1250.50 », « 1250.5 », « 0.95 » ; le reste est rendu tel quel, et sera refusé
     nb: v => { const t = String(v ?? '').replace(/[\s\u00a0\u202f€£$]/g, ''); return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : /^\d+,\d{1,2}$/.test(t) ? t.replace(',', '.') : t; },
     // « 3 products », « 1 product », « 2 sold » : en anglais, zéro est au pluriel, et ces mots-ci ne changent pas
-    pl: (n, w) => n.toLocaleString(R.loc) + ' ' + (n == 1 || /^(sold|used|thrown away|past the date|logged|saved)$/.test(w) ? w : /^day of /.test(w) ? 'days' + w.slice(3) : /(s|x|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's'),
+    pl: (n, w) => n.toLocaleString(R.loc) + ' ' + (n == 1 || /^(sold|used|thrown away|past the date|logged|saved|unsold)$/.test(w) ? w : /^day of /.test(w) ? 'days' + w.slice(3) : /(s|x|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's'),
     ord: n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'),
     taxe: usa ? 'sales tax' : gst ? 'GST' : 'VAT', get Taxe() { return R.taxe[0].toUpperCase() + R.taxe.slice(1); },
     get tauxEx() { return usa ? '8.25' : gst ? '10' : /Dublin/.test(fuseau) ? '23' : '20'; },
     get JJ() { return R.us ? 'MM/DD/YY' : 'DD/MM/YY'; }, get J1() { return R.us ? '12/27/26' : '27/12/26'; },
     // un poids écrit à la française : la virgule devient un point, et les centilitres des millilitres
     poids: (v, u) => { v = String(v || '').replace(',', '.'); u = String(u || ''); return u == 'cl' && +v ? +v < 100 ? { v: String(+(v * 10).toFixed(1)), u: 'ml' } : { v: String(+(v / 100).toFixed(3)), u: 'L' } : { v, u }; },
+    // les découpes se pèsent en kilos, en livres aux États-Unis
+    get KG() { return R.us ? 'lb' : 'kg'; }, get KILO() { return R.us ? 'pound' : 'kilo'; },
     jm: (j, m, a) => (R.us ? [m, j, a] : [j, m, a]).filter(x => x != null && x !== '').map(x => String(x).padStart(2, '0')).join('/'),
     jma: d => R.jm(d.slice(8), d.slice(5, 7), d.slice(0, 4)),
   };

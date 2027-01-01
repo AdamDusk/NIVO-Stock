@@ -2,21 +2,24 @@
 /* Tout garder en ligne et le retrouver sur chaque appareil. L'appli marche toujours sur l'appareil d'abord : sans réseau rien ne bloque, tout part au retour.
    Principe : S.sy garde l'empreinte de chaque ligne connue de la base. Une ligne différente de son empreinte part ; une ligne reçue ne remplace jamais une modification pas encore partie.
    Le stock ne s'envoie pas comme un nombre : chaque entrée ou sortie est un mouvement, avec son numéro. Deux ventes en même temps comptent toutes les deux, une vente renvoyée ne compte qu'une fois.
-   Ajouté à S : com (commerce), ep (époque), cu (dernière lecture), ids (numéro local → numéro en ligne), sy (empreintes), sq (stock connu de la base, par lot), cor (corrections à envoyer), eq (prénoms de l'équipe), role (« employe » : ni montants reçus, ni montants envoyés), pho (photos en ligne), phx (photos à effacer), ko (lignes refusées), rem (tout remplacer), b4 (la base a les cases de 04-achats.sql ; sinon elles restent sur l'appareil en attendant), b5 (la base accepte tous les commerces de metiers.js, voir 05-commerces.sql ; sinon elle reçoit le plus proche, épicerie ou fast-food). */
+   Ajouté à S : com (commerce), ep (époque), cu (dernière lecture), ids (numéro local → numéro en ligne), sy (empreintes), sq (stock connu de la base, par lot), cor (corrections à envoyer), eq (prénoms de l'équipe), role (« employe » : ni montants reçus, ni montants envoyés), pho (photos en ligne), phx (photos à effacer), ko (lignes refusées), rem (tout remplacer), b4 (la base a les cases de 04-achats.sql ; sinon elles restent sur l'appareil en attendant), b5 (la base accepte tous les commerces de metiers.js, voir 05-commerces.sql ; sinon elle reçoit le plus proche, épicerie ou fast-food), b7 (la base a les fiches de 07-fiches.sql, et cet appareil a repris celles qui y étaient ; sinon elles restent ici en attendant). */
 const Ligne=(()=>{
-const A=typeof Argent!='undefined'?Argent:require('./argent.js'),Mt=typeof Metiers!='undefined'?Metiers:require('./metiers.js'),net=A.net,LIEN=['com','ep','cu','ids','sy','sq','cor','pho','phx','ko','rem','eq','role','b4','b5'],ARGENT=['prix_achat','prix_produit','recettes','charges','depenses','achats','inventaires','tva'];
+const A=typeof Argent!='undefined'?Argent:require('./argent.js'),Mt=typeof Metiers!='undefined'?Metiers:require('./metiers.js'),Fc=typeof Fiches!='undefined'?Fiches:require('./fiches.js'),net=A.net,LIEN=['com','ep','cu','ids','sy','sq','cor','pho','phx','ko','rem','eq','role','b4','b5','b7'],ARGENT=['prix_achat','prix_produit','recettes','charges','depenses','achats','inventaires','tva','fiches'];
 const empreinte=o=>{const s=JSON.stringify(o);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return 4294967296*(2097151&b)+(a>>>0)};
 /* cases ajoutées par 04-achats.sql. Vides, elles ne changent pas l'empreinte : une ligne d'avant ne repart pas pour rien */
 const NEUFS={achats:['categorie','paiement'],fournisseurs:['mail'],recettes:['tickets']},marque=(k,l)=>{if(!NEUFS[k]?.some(y=>y in l&&!l[y]))return empreinte(l);const o={...l};for(const y of NEUFS[k])if(!o[y])delete o[y];return empreinte(o)};
 const uuid=()=>crypto.randomUUID(),derive=(u,s)=>u.slice(0,24)+(BigInt('0x'+u.slice(24))^BigInt(empreinte(s))).toString(16).padStart(12,'0').slice(-12); // même origine, même numéro sur tous les appareils
 const eu=v=>v==null?null:Math.min(9999999999,Math.max(0,Math.round(v*100)/100)),ent=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)||0)),t=(s,n)=>String(s??'').slice(0,n);
-const prepare=S=>{S.ids??={};S.sy??={};S.sq??={};S.cor??=[];S.pho??={};S.phx??=[];S.ko??={};S.tk??={};return S};
-const CLE={fournisseurs:'id',produits:'cle',codes_barres:'code',lots:'id',prix_achat:'lot',prix_produit:'cle',recettes:'jour',charges:'id',depenses:'id',achats:'id',commandes:'id',inventaires:'id',tva:'une'},TABLES=Object.keys(CLE);
+const prepare=S=>{S.ids??={};S.sy??={};S.sq??={};S.cor??=[];S.pho??={};S.phx??=[];S.ko??={};S.tk??={};S.fic??=[];return S};
+const CLE={fournisseurs:'id',produits:'cle',codes_barres:'code',lots:'id',prix_achat:'lot',prix_produit:'cle',recettes:'jour',charges:'id',depenses:'id',achats:'id',commandes:'id',inventaires:'id',tva:'une',fiches:'id'},TABLES=Object.keys(CLE);
 // un commerce inconnu de cette version (appareil plus récent) est gardé tel quel, jamais remplacé
 const metier=S=>{const m=/^[a-z]{2,10}$/.test(S.a.type||'')?S.a.type:'epi';return S.b5?m:Mt.proche(m)};
 const metierAttend=S=>!S.b5&&!S.role&&!!S.done&&!Mt.ancien(S.a.type||'epi');
 const reglage=S=>({nom:t(S.a.shop,40).trim()||'My business',type:metier(S),besoin:['jeter','dates','stock','tout'].includes(S.a.need)?S.a.need:'tout'});
 
+// une fiche (plat ou découpe) tient en une ligne, avec ses produits dedans ; les clés sont dans l'ordre où la base les rend
+const ficheL=(f,id)=>({id,genre:f.k=='d'?'d':'p',nom:t(f.n,60),vente:f.k=='d'?null:eu(f.v),parts:f.k=='d'?1:ent(f.parts,1,9999),poids:f.k=='d'&&f.b?Math.round(f.b*1000)/1000:null,paye:f.k=='d'?eu(f.a):null,lignes:f.L.map(l=>f.k=='d'?{n:l.n,q:l.q,v:l.v??null}:{m:l.m,n:l.n,...(l.p?{p:l.p}:{}),q:l.q})}),
+ ficheS=(x,i)=>Fc.propre([{id:i,k:x.genre,n:x.nom,...(x.genre=='d'?{b:x.poids,a:x.paye}:{v:x.vente,parts:x.parts}),L:x.lignes}])[0];
 /* --- De l'appareil vers la base : chaque table, ligne par ligne --- */
 const lignes=S=>{prepare(S);const M=Object.fromEntries(TABLES.map(k=>[k,new Map()])),u=id=>S.ids[id]??=uuid(),fous=new Set(S.fou.map(f=>f.id)),F=id=>fous.has(id)?u(id):null;
  // les produits d'exemple ne partent jamais
@@ -35,6 +38,7 @@ const lignes=S=>{prepare(S);const M=Object.fromEntries(TABLES.map(k=>[k,new Map(
  for(const x of S.ach)M.achats.set(u(x.id),{id:u(x.id),jour:x.d,montant:eu(x.m),fournisseur:F(x.f),numero:t(x.num,30),paye_le:x.paye||null,echeance:x.ech||null,photo:!!x.ph,...(S.b4?{categorie:t(x.cat,20),paiement:t(x.mp,20)}:{})});
  for(const c of S.cde)M.commandes.set(u(c.id),{id:u(c.id),jour:c.d,fournisseur:F(c.f),lignes:c.L.map(l=>({n:l.n,q:l.q})),recue:c.rec||null});
  if(S.com)for(const x of S.inv){const i=derive(S.com,x.d);M.inventaires.set(i,{id:i,jour:x.d,valeur:eu(x.v),quantite:ent(x.q,0,2e9),ecart:Math.round((x.ec||0)*100)/100,sans_prix:ent(x.sans,0,2e9)})}
+ if(S.b7)for(const f of S.fic)M.fiches.set(u(f.id),ficheL(f,u(f.id)));
  if(S.tva)M.tva.set('1',{vente:S.tva.v,achat:S.tva.a});if(S.role)for(const k of ARGENT)M[k].clear();return M};
 
 /* --- Ce qui doit partir. Les numéros sont écrits dans S : il faut l'enregistrer avant d'envoyer --- */
@@ -78,9 +82,10 @@ const applique=(S,r,uid)=>{const M=lignes(S),sy=S.sy,inv={},vu=[],perime=[];for(
   achats(x){if(x.efface)return ote('ach',x.id);const i=L(x.id);met('ach',{id:i,d:x.jour,m:x.montant,f:L(x.fournisseur),paye:x.paye_le,ech:x.echeance,num:x.numero,...garde('ach',x.id,{cat:x.categorie,mp:x.paiement}),...(x.photo?{ph:1}:{})});if(x.photo){S.pho[i]=1;perime.push(i)}},
   commandes(x){if(x.efface)return ote('cde',x.id);met('cde',{id:L(x.id),d:x.jour,f:L(x.fournisseur),L:x.lignes.map(l=>({n:l.n,q:l.q})),rec:x.recue})},
   inventaires(x){S.inv=S.inv.filter(y=>y.d!=x.jour);if(!x.efface)S.inv.push({d:x.jour,v:x.valeur,q:x.quantite,ec:x.ecart,sans:x.sans_prix})},
+  fiches(x){if(x.efface)return ote('fic',x.id);const f=ficheS(x,L(x.id));if(f)met('fic',f)},
   tva(x){S.tva=x.vente||x.achat?{v:x.vente,a:x.achat}:null}};
  const change=(k,c)=>{const l=M[k].get(c);return(l?marque(k,l):undefined)!==sy[k]?.[c]};
- for(const k of['fournisseurs','produits','codes_barres','prix_produit','recettes','charges','depenses','achats','commandes','inventaires','tva'])for(const x of r[k]||[]){const c=k=='tva'?'1':x[CLE[k]],l=M[k].get(c);
+ for(const k of['fournisseurs','produits','codes_barres','prix_produit','recettes','charges','depenses','achats','commandes','inventaires','tva',...(S.b7?['fiches']:[])])for(const x of r[k]||[]){const c=k=='tva'?'1':x[CLE[k]],l=M[k].get(c);
   if(change(k,c)){ // changé ici aussi : le nôtre gagne, mais on prend ce qui nous manque
    if(k=='produits'&&l&&!x.efface){if(!S.cat[c]&&x.mention){S.cat[c]={n:x.nom,t:x.mention,p:null,...(x.fournisseur?{f:L(x.fournisseur)}:{})};bouge=true}if(S.cat[c]){const p=S.cat[c].p;prixDe(x);if(S.cat[c].p!==p)bouge=true}}
    if(l||!x.efface)(sy[k]??={})[c]=0; // la base a autre chose que nous : le nôtre repart, même si on le remet comme avant
@@ -108,11 +113,17 @@ const complete=(S,r)=>{prepare(S);const M=lignes(S),inv={},vu=[];for(const[k,v]o
  for(const k in NEUFS)for(const x of r[k]||[]){const c=x[CLE[k]],l=M[k].get(c);if(!l)continue;if(marque(k,l)===S.sy[k]?.[c])vu.push([k,c,x]);
   if(k=='recettes')met(S.tk,c,x.tickets);else{const o=S[k=='achats'?'ach':'fou'].find(y=>y.id==inv[c]);if(k=='achats'){met(o,'cat',x.categorie);met(o,'mp',x.paiement)}else met(o,'mail',x.mail)}}
  const N=lignes(S);for(const[k,c,x]of vu){const l=N[k].get(c);if(NEUFS[k].every(y=>(l[y]||'')==(x[y]||'')))S.sy[k][c]=marque(k,l)}return bouge};
+/* la base vient de recevoir la table des fiches, ou cet appareil vient d'être mis à jour : on prend celles des autres appareils, les nôtres partiront. La même fiche faite des deux côtés n'en fait qu'une ; deux fiches différentes du même nom sont gardées toutes les deux */
+const fiches=(S,L)=>{prepare(S);const inv={},pris=new Set();for(const[k,v]of Object.entries(S.ids))inv[v]=+k;S.b7=1;const E=S.sy.fiches??={};let bouge=false;
+ for(const x of L){if(x.efface||S.fic.some(f=>f.id==inv[x.id]))continue;const nu=o=>JSON.stringify({...o,id:0}),{efface,...y}=x,f=ficheS(x,1);if(!f)continue;const m=nu(ficheL(f,0)),v=S.fic.find(z=>!S.ids[z.id]&&!pris.has(z.id)&&nu(ficheL(z,0))==m);
+  if(v){pris.add(v.id);S.ids[v.id]=x.id}else{const i=Math.max(S.nid||0,...Object.keys(S.ids).map(Number),...S.fic.map(z=>z.id),0)+1;S.nid=i;S.ids[i]=x.id;S.fic.push({...f,id:i});bouge=true}
+  E[x.id]=marque('fiches',lignes(S).fiches.get(x.id))}
+ return bouge};
 // ce qui attend que la base ait ces cases
-const enAttente=S=>!!S.com&&!S.b4&&(S.ach.some(x=>x.cat||x.mp)||S.fou.some(x=>x.mail)||Object.keys(S.tk||{}).length>0);
+const enAttente=S=>!!S.com&&!S.b4&&(S.ach.some(x=>x.cat||x.mp)||S.fou.some(x=>x.mail)||Object.keys(S.tk||{}).length>0),ficheAttend=S=>!!S.com&&!S.b7&&!S.role&&S.fic?.length>0;
 // numéros qui ne servent plus à rien (celui d'un fournisseur supprimé reste tant qu'une facture s'en sert : il peut revenir d'un autre appareil)
-const range=S=>{const g=new Set([S.lots,S.fou,S.dep,S.rep,S.ach,S.cde].flat().map(x=>String(x.id)));for(const h of S.hist)if(h.l&&!h.s)g.add(String(h.l));for(const x of[...S.ach,...S.cde,...S.hist,...Object.values(S.cat)])if(x.f)g.add(String(x.f));for(const k in S.ids)if(!g.has(k)&&!S.phx.includes(S.ids[k]))delete S.ids[k];for(const k in S.pho)if(!g.has(k))delete S.pho[k];const l=new Set(S.lots.map(x=>S.ids[x.id]));for(const h of S.hist)if(h.l&&!h.s)l.add(S.ids[h.l]);for(const c of S.cor)l.add(c.l);for(const i in S.sy.lots||{})if(!l.has(i)&&!(S.sq[i]>0)){delete S.sy.lots[i];delete S.sq[i]}};
-const vraies=S=>{const M=lignes(S);return TABLES.some(k=>k!='tva'&&M[k].size)||S.hist.some(h=>!h.ex&&h.n)},pleine=r=>TABLES.some(k=>k!='tva'&&(r[k]||[]).some(x=>!x.efface))||r.mouvements.length>0;
+const range=S=>{const g=new Set([S.lots,S.fou,S.dep,S.rep,S.ach,S.cde,S.fic||[]].flat().map(x=>String(x.id)));for(const h of S.hist)if(h.l&&!h.s)g.add(String(h.l));for(const x of[...S.ach,...S.cde,...S.hist,...Object.values(S.cat)])if(x.f)g.add(String(x.f));for(const k in S.ids)if(!g.has(k)&&!S.phx.includes(S.ids[k]))delete S.ids[k];for(const k in S.pho)if(!g.has(k))delete S.pho[k];const l=new Set(S.lots.map(x=>S.ids[x.id]));for(const h of S.hist)if(h.l&&!h.s)l.add(S.ids[h.l]);for(const c of S.cor)l.add(c.l);for(const i in S.sy.lots||{})if(!l.has(i)&&!(S.sq[i]>0)){delete S.sy.lots[i];delete S.sq[i]}};
+const vraies=S=>{const M=lignes(S);return TABLES.some(k=>k!='tva'&&M[k].size)||S.fic.length>0||S.hist.some(h=>!h.ex&&h.n)},pleine=r=>TABLES.some(k=>k!='tva'&&(r[k]||[]).some(x=>!x.efface))||r.mouvements.length>0;
 const detache=S=>{for(const k of LIEN)delete S[k];for(const h of S.hist){delete h.s;delete h.i;delete h.l;delete h.w;delete h.ko;delete h.a}return S};
 
 /* --- Le va-et-vient avec la base --- */
@@ -145,6 +156,9 @@ let vu4=0;const nouvelles=async c=>{if(e.S().b4||Date.now()-vu4<6e5)return;const
 /* le vrai métier part dès que la base l'accepte. On le lui propose au plus toutes les dix minutes ; si elle refuse, rien ne change et on attend */
 let vu5=0;const nouveauMetier=async c=>{const t=e.S().a.type;if(!metierAttend(e.S())||Date.now()-vu5<6e5)return;try{await Compte.api('PATCH','commerces?id=eq.'+c,{type:t})}catch(x){if(x.k!='23514')throw x;vu5=Date.now();return}
  await libre();const S=e.S();if(S.com!=c)return;S.b5=1;e.garde()};
+/* la base connaît les fiches dès que « nouveautes » en parle : on lit alors toutes celles qui y sont, une seule fois */
+const mesFiches=async(c,r)=>{if(e.S().b7||e.S().role||!('fiches'in r))return;const R=[];for(let n=0;;n+=500){const L=await Compte.api('GET',`fiches?commerce=eq.${c}&efface=is.false&select=id,genre,nom,vente,parts,poids,paye,lignes&order=id&limit=500&offset=${n}`);R.push(...L);if(L.length<500)break}
+ await libre();const S=e.S();if(S.com!=c)return;if(fiches(S,R))e.redessine();else e.garde()};
 const refait=(c,r,autre)=>{e.repart();const S=prepare(e.S());S.com=c;if(autre)S.a={...S.a,type:r.commerce.type};prend(r)}; // on repart de ce qui est en ligne
 const tour=async choix=>{const S0=e.S();if(!S0.done&&!S0.rem)return;if(navigator.onLine===false)throw Object.assign(Error('reseau'),{k:'reseau'});
  let L=Compte.liste();if(!L?.length)L=await Compte.commerces();if(!L.length&&!S0.done)return;if(!L.length&&S0.role)return e.exclu();if(!L.length)L=await Compte.creer({...S0.a,shop:reglage(S0).nom});const c=L[0].id;if(S0.com&&S0.com!=c)return dit('autre');
@@ -154,7 +168,7 @@ const tour=async choix=>{const S0=e.S();if(!S0.done&&!S0.rem)return;if(navigator
  else if(!S.com){const a=vraies(S);if(a&&pleine(r)&&choix!='enligne')return dit('choix');if(a&&!pleine(r)){prepare(S);S.com=c;S.ep=r.commerce.epoque;S.cu=r.quand;e.garde()}else{if(a)e.copie();refait(c,r,pleine(r))}}
  else if(S.ep!=r.commerce.epoque){e.copie();r=await tirer(c,null);await libre();refait(c,r)} // les données ont été remplacées sur un autre appareil
  else if(e.calme(1))prend(r);
- await nouvelles(c);await nouveauMetier(c);await libre();if(await pousser(c)){r=await tirer(c,e.S().cu);if(e.calme(1)&&e.S().com==c)prend(r)}
+ await nouvelles(c);await nouveauMetier(c);await mesFiches(c,r);await libre();if(await pousser(c)){r=await tirer(c,e.S().cu);if(e.calme(1)&&e.S().com==c)prend(r)}
  reste=0;await images(c);quand=Date.now();encore=false;dit('ok')};
 /* une seule synchronisation à la fois, même avec deux onglets */
 const va=choix=>{if(!e||!Compte.actif||!Compte.mail())return Promise.resolve();if(tourne&&!choix){encore=true;return tourne}clearTimeout(minuteur);
@@ -165,5 +179,5 @@ const attente=()=>{const S=e.S();return S.com?aPartir(S,e.now()).n+[...S.dep,...
 const refuses=()=>{const S=e.S();return Object.keys(S.ko||{}).length+S.hist.filter(h=>h.ko).length};
 const photo=async id=>{const S=e.S();if(!S.com||!S.pho[id])return null;const b=await Compte.fichier('GET','object/authenticated/photos/'+S.com+'/'+S.ids[id]+'.jpg');await Photos.garder(id,b);return b};
 const lance=x=>{e=x;addEventListener('online',()=>va());document.addEventListener('visibilitychange',()=>{if(document.hidden)e.relache();va()});va()};
-return{LIEN,NEUFS,metierAttend,metierEnAttente:()=>!!e&&!!e.S().com&&metierAttend(e.S()),complete,enAttente:()=>!!e&&enAttente(e.S()),lignes,aPartir,recu,applique,prepare,detache,range,vraies,empreinte,derive,TABLES,CLE,lance,va,bientot,attente,refuses,photo,etat:()=>etat,quand:()=>quand,lie:()=>!!e?.S().com}})();
+return{LIEN,NEUFS,metierAttend,metierEnAttente:()=>!!e&&!!e.S().com&&metierAttend(e.S()),complete,fiches,fichesEnAttente:()=>!!e&&ficheAttend(e.S()),enAttente:()=>!!e&&enAttente(e.S()),lignes,aPartir,recu,applique,prepare,detache,range,vraies,empreinte,derive,TABLES,CLE,lance,va,bientot,attente,refuses,photo,etat:()=>etat,quand:()=>quand,lie:()=>!!e?.S().com}})();
 if(typeof module!='undefined')module.exports=Ligne;

@@ -2212,3 +2212,213 @@ discover:I	=
 story:I	=
 story:اِرْبَحْ	=
 translate3d({0}px,0,0) scale({1})	=
+# ce que rapporte chaque produit, et les fiches de plats et de découpes (fiches.js)
+Ce qui te rapporte	What makes you money
+Par rayon et par produit, pertes déduites	By section and by product, minus waste
+Invendu	Unsold
+Remisé	Reduced
+Voir mes plats	See my dishes
+cerveau:!s	=
+Dis-moi ce que tu mets dans tes plats, et je calcule leur coût et ce qu’ils te rapportent.	Tell me what goes into your dishes, and I’ll work out what they cost and what they make you.
+Ajouter un plat	Add a dish
+Voir le détail	See the details
+Ce mois-ci, aucun produit ne te fait perdre d’argent, d’après ce que tu as noté.	No product is losing you money this month, going by what you’ve logged.
+Il me faut des ventes notées, avec le prix d’achat et le prix de vente. Ensuite, je te dis ce qui te rapporte.	I need some logged sales, with cost and selling prices. Then I’ll tell you what makes you money.
+{0} te coûte {1} de produits. Mets son prix de vente, et je te dis ce qu’il te rapporte.	{0} costs you {1} in products. Add its selling price, and I’ll tell you what it makes you.
+{0} te coûte {1} de produits et te rapporte {2} par vente. Le coût fait {3} % du prix.{4}	{0} costs you {1} in products and makes you {2} per sale. The cost is {3}% of the price.{4}
+Pour repasser sous {0} %, vends-le au moins {1}.	To get back under {0}%, sell it for at least {1}.
+Le plat qui te rapporte le plus : {0}, {1} par vente.{2}	The dish that makes you the most: {0}, {1} per sale.{2}
+À surveiller : {0}, son coût fait {1} % du prix.	One to watch: {0}, its cost is {1}% of the price.
+Ce mois-ci, tu perds sur : {0}.	This month, you’re losing money on: {0}.
+Ce mois-ci, ce qui te rapporte le plus : {0}.{1} Pertes déduites, d’après ce que tu as noté.	This month, what makes you the most: {0}.{1} After waste, going by what you’ve logged.
+Et tu perds sur : {0}.	And you’re losing on: {0}.
+Tes plats et tes découpes restent sur cet appareil : la base en ligne attend une petite mise à jour.	Your dishes and cuts stay on this device for now: the online database is waiting for a small update.
+F-994	=
+F-981	=
+F-966	=
+Tomates coupées (bac)	Sliced tomatoes (tub)
+Salade émincée (bac)	Shredded lettuce (tub)
+Steak haché 100 g	Beef patty 100 g
+Filets de poulet 1 kg	Chicken fillets 1 kg
+Cheddar (paquet de 50)	Cheddar slices (pack of 50)
+Pains burger (sachet de 6)	Burger buns (bag of 6)
+Galettes wrap (paquet de 12)	Tortilla wraps (pack of 12)
+Sauce burger (bouteille)	Burger sauce (bottle)
+Frites surgelées 2,5 kg	Frozen fries 2.5 kg
+Soda cola 33 cl	Cola can 330 ml
+Eau de source 50 cl	Spring water 500 ml
+Wrap poulet	Chicken wrap
+Le snack d’Alex	Alex’s Burger Bar
+Boucherie du port	Harbour Butchers
+mardi et vendredi	Tuesday and Friday
+B-218	=
+B-211	=
+B-204	=
+B-197	=
+B-188	=
+B-176	=
+F-771	=
+F-764	=
+F-759	=
+F-748	=
+F-739	=
+F-722	=
+F-705	=
+Cheeseburger	=
+Double cheese	Double cheeseburger
+Frites	Fries
+fl oz	=
+un bac	a tub
+un sachet	a bag
+une bouteille	a bottle
+un pot	a jar
+un seau	a bucket
+une barquette	a tray
+une boîte	a tin
+un carton	a box
+une cagette	a crate
+un paquet	a pack
+Mes plats	My dishes
+Un plat	A dish
+Un plat invendu	An unsold dish
+Ce que chaque plat te coûte et te rapporte.	What each dish costs you and makes you.
+Coût, marge et invendus	Cost, margin and unsold
+Combien te coûte ton meilleur plat ?	What does your best dish cost you?
+Choisis les produits que tu mets dedans. Je calcule son coût et ce qu’il te rapporte.	Pick the products that go into it. I work out its cost and what it makes you.
+Ex. : burger classique	e.g. classic burger
+fiches:!plat	dish
+Mes fabrications	My bakes
+Une fabrication	A bake
+Une fabrication invendue	An unsold bake
+Ajouter une fabrication	Add a bake
+Ce que chaque fabrication te coûte et te rapporte.	What each bake costs you and makes you.
+Combien te coûte une baguette ?	What does a loaf cost you?
+Choisis les produits que tu mets dedans. Je calcule son coût et ce qu’elle te rapporte.	Pick the products that go into it. I work out its cost and what it makes you.
+Ex. : baguette tradition	e.g. sourdough loaf
+pièce	piece
+Mes découpes	My cuts
+Une découpe	A joint
+Ajouter une découpe	Add a joint
+Ce que chaque pièce te rend et te rapporte.	What each joint yields and makes you.
+Rendement et prix réel au kilo	Yield and true price per {KILO}
+Une pièce achetée, combien elle te rend ?	You buy a joint: what does it yield?
+Note ce que tu as payé et les morceaux que tu en tires. Je calcule le prix réel au kilo.	Enter what you paid and the cuts you get from it. I work out the true price per {KILO}.
+Ex. : épaule d’agneau	e.g. lamb shoulder
+fiches:!kg	{KG}
+{0} unité{1}	{0} unit{1}
+Il manque un poids ou un prix	A weight or a price is missing
+Il manque le prix de :	Price missing:
+Aucun produit dedans	Nothing in it yet
+Repère courant en restauration : un coût sous 35 %.	Usual guide for food businesses: cost under 35%.
+Les morceaux pèsent plus que la pièce achetée. Vérifie les poids.	The cuts weigh more than the joint you bought. Check the weights.
+Il manque le poids ou le prix de la pièce.	The joint’s weight or price is missing.
+Rendement	Yield
+Perdu à la découpe	Lost in cutting
+Prix réel au kilo	True price per {KILO}
+Si tu vends tout	If you sell it all
+Tu gagnes	You make
+Mets un prix au kilo sur chaque morceau pour voir ce que tu gagnes.	Add a price per {KILO} to each cut to see what you make.
+Il te coûte	It costs you
+Il te rapporte	It makes you
+Mets son prix de vente pour voir ce qu’il te rapporte.	Add its selling price to see what it makes you.
+TVA retirée, avec tes taux.	{TAX} taken out, at your rates.
+Prix ?	Price?
+Ajouter un morceau	Add a cut
+Choisir les produits	Pick the products
+La pièce	The joint
+Ce que tu en tires	What you get from it
+Ce que tu mets dedans	What goes into it
+Ton stock est vide. Écris le nom du produit au-dessus.	Your stock is empty. Type the product’s name above.
+Que mets-tu dedans ?	What goes into it?
+Touche un produit, ou écris son nom.	Tap a product, or type its name.
+Combien de pièces ?	How many pieces?
+Combien d’unités ?	How many units?
+À la pièce	By the piece
+À l’unité	By the unit
+(pour toute la recette)	(for the whole batch)
+Ex. : 20	e.g. 20
+Ex. : 1	e.g. 1
+Un morceau	A cut
+Sans le prix de tous les produits, je note seulement le nombre.	Without a price for every product, I only log the number.
+Combien d’invendus ?	How many unsold?
+Lequel est invendu ?	Which one is unsold?
+Écris un nombre, par exemple	Type a number, for example
+Le prix n’est pas clair. Écris par exemple 2,80.	That price isn’t clear. Type 2.80, for example.
+Prix changé aussi dans ton stock	Price changed in your stock too
+Écris son poids en kilos, par exemple 1,8.	Type its weight in {KILO}s, 1.8 for example.
+Le prix n’est pas clair. Écris par exemple 24,90.	That price isn’t clear. Type 24.90, for example.
+Écris un nombre, par exemple 3.	Type a number, 3 for example.
+invendu	unsold
+Il manque le nom de la pièce.	The joint’s name is missing.
+Ce nom existe déjà. Choisis-en un autre.	That name is already taken. Choose another one.
+Écris le poids acheté en kilos, par exemple 5.	Type the weight you bought in {KILO}s, 5 for example.
+Écris le prix payé, par exemple 55.	Type what you paid, 55 for example.
+Le prix de vente n’est pas clair. Écris par exemple 8,50.	That selling price isn’t clear. Type 8.50, for example.
+{0} pour {1}	{0} for {1}
+Rendement {0},	Yield {0},
+{0} le kilo	{0} per {KILO}
+{0} de marge	{0} margin
+Prix réel {0} le kilo	True price {0} per {KILO}
+Du plus coûteux au plus rentable	From most costly to most profitable
+Coûte {0},	Costs {0},
+vendu {0}	sold at {0}
+Coût {0}	Cost {0}
+Te coûte {0}, sans prix de vente	Costs you {0}, no selling price
+{0}Seuls les produits sont comptés, pas le personnel, le loyer ni l’énergie.	{0}Only products are counted, not staff, rent or energy.
+{0} kg ne sont pas encore notés. Il manque des morceaux ?	{0} {KG} not accounted for yet. Any cuts missing?
+Il manque le prix de : {0}.	Price missing: {0}.
+Pour repasser sous {0} %, vends-le au moins	To get back under {0}%, sell it for at least
+Depuis la dernière hausse de {0}, il te coûte {1} de plus.	Since the last price rise on {0}, it costs you {1} more.
+, vendu {0} le kilo	, sold at {0} per {KILO}
+Poids acheté (kg)	Weight bought ({KG})
+Ex. : 5	e.g. 5
+Prix payé (€)	Price paid ({C})
+Ex. : 55	e.g. 55
+(ce que paie le client)	(what the customer pays)
+Ex. : 8,50 €	e.g. {C8.50}
+La recette en fait plusieurs	The recipe makes several
+Combien en tout ?	How many in total?
+Les quantités des produits sont alors pour toute la recette.	Product amounts are then for the whole batch.
+Noter des invendus	Log unsold ones
+Soit {0} par {1}.	That’s {0} per {1}.
+Tu comptes comment ?	How do you count it?
+{0} fait plusieurs {1}s	{0} makes more than one
+{0} fait combien de {1}s ?	{0} makes how many?
+Ex. : 2,80 €	e.g. {C2.80}
+Ex. : rôti	e.g. roasting joint
+Poids (kg)	Weight ({KG})
+Ex. : 1,8	e.g. 1.8
+Prix de vente au kilo	Selling price per {KILO}
+Ex. : 24,90	e.g. 24.90
+Os, gras et parures ne se vendent pas ? Ne les mets pas : c’est ta perte.	Bones, fat and trimmings don’t sell? Leave them out: that’s your loss.
+Soit {0} de produits.	That’s {0} of products.
+Nombre d’invendus	Number unsold
+Noter comme jetés	Log as thrown away
+{0} : {1} par vente	{0}: {1} per sale
+Tes prix, un par un	Your prices, one by one
+Ventes notées, moins le prix d’achat et les pertes.	Logged sales, minus cost price and waste.
+Hors du calcul : je n’invente rien.	Left out: I never make things up.
+Il manque tes prix	Your prices are missing
+Rien de vendu ni jeté ce mois-là	Nothing sold or thrown away that month
+Mets le prix d’achat et le prix de vente de tes produits.	Add the cost price and selling price of your products.
+Note tes ventes et tes pertes : je te dis ce qui te rapporte vraiment.	Log your sales and your waste: I’ll tell you what really makes you money.
+Par rayon	By section
+Par produit	By product
+Voir {0}	See {0}
+{0} sans prix	{0} without a price
+Gagné sur tes produits	Made on your products
+Enlever le filtre {0}	Remove the {0} filter
+data-gs="p" data-gr="{0}"	=
+Avec tes prix de vente d’aujourd’hui. Une vente remisée compte 30 % de moins. Les ventes que tu n’as pas notées ne sont pas là.	Using today’s selling prices. A reduced sale counts for 30% less. Sales you didn’t log aren’t here.
+fiches?commerce=eq.{0}&efface=is.false&select=id,genre,nom,vente,parts,poids,paye,lignes&order=id&limit=500&offset={1}	=
+Retour	Back
+Recommencer à zéro avec :	Start fresh with:
+Une épicerie	A corner shop
+Un fast-food	A burger bar
+La démonstration d’Irbah	The Irbah demo
+C’est la vraie application, avec un commerce d’exemple : une épicerie ou un fast-food. Aucun compte, aucune donnée envoyée.	This is the real app, with a sample business: a corner shop or a burger bar. No account, no data sent.
+Elle a besoin de JavaScript, et ce navigateur ne le lance pas. Ouvre cette page dans Safari ou Chrome pour l’essayer.	It needs JavaScript, and this browser isn’t running it. Open this page in Safari or Chrome to try it.
+On y trouve : les dates à traiter, le stock estimé, les ventes et les pertes, les recettes, les achats et les dépenses, la marge, les commandes, l’inventaire, et Léo, l’assistant.	Inside: dates to deal with, estimated stock, sales and waste, takings, purchases and expenses, margin, orders, stock take, and Leo, the assistant.
+Voir les écrans sur le site	See the screens on the website
+Rien ne s’affiche ?	Nothing showing?
+fiches:Son nom	Its name

@@ -57,7 +57,15 @@ const R = {
     ["fin?e.slice(5,7)+'/'+e.slice(0,4):e.slice(8)+'/'+e.slice(5,7)+'/'+e.slice(2,4)", "fin?Region.us?e.slice(5,7)+'/00/'+e.slice(2,4):e.slice(5,7)+'/'+e.slice(0,4):Region.jm(e.slice(8),e.slice(5,7),e.slice(2,4))"],
     ["AIDE='Pas de jour écrit ? Tape le mois : 03/2027.'", "AIDE=Region.us?'No day on it? Type 00 for the day: 03/00/27.':'No day on it? Type the month: 03/2027.'"],
   ],
-  demo: [["P = 'demo:'", "P = 'demo-en:'"], ["'demo-' + n", "'demo-en-' + n"], ["location.replace('./decouvrir')", "location.replace('./discover')"], ["j: 'mardi'", "j: 'Tuesday'"], ["j: 'jeudi'", "j: 'Thursday'"]],
+  demo: [["P = 'demo:'", "P = 'demo-en:'"], ["'demo-' + n", "'demo-en-' + n"], ["location.replace('./decouvrir')", "location.replace('./discover')"], ["j: 'mardi'", "j: 'Tuesday'"], ["j: 'jeudi'", "j: 'Thursday'", 2], ["'demo-nivo-photos'", "'demo-en-nivo-photos'"]],
+  // les fiches de plats : onces et livres aux États-Unis, grammes et kilos ailleurs. La base garde toujours des grammes et des millilitres
+  fiches: [
+    ["pint: ['ml', 568] }", "get pint() { return ['ml', Region.us ? 473 : 568]; } }"], ['const PU = { g: 1, ml: 1 };', 'const PU = { get g() { return Region.us ? 28.35 : 1; }, get ml() { return Region.us ? 29.57 : 1; } };'],
+    ["const gramme = (m, q) => m == 'g' ? (q >= 1000 ? N(q / 1000) + ' kg' : N(q) + ' g') : q >= 1000 ? N(q / 1000) + ' L' : N(q) + ' ml';", "const gramme = (m, q) => Region.us ? N(Math.round(q / PU[m] * 10) / 10) + (m == 'g' ? ' oz' : ' fl oz') : m == 'g' ? (q >= 1000 ? N(q / 1000) + ' kg' : N(q) + ' g') : q >= 1000 ? N(q / 1000) + ' L' : N(q) + ' ml';"],
+    ["g: 'Combien de grammes\u00a0?', ml: 'Combien de millilitres\u00a0?',", "get g() { return Region.us ? 'How many ounces?' : 'How many grams?'; }, get ml() { return Region.us ? 'How many fluid ounces?' : 'How many millilitres?'; },"],
+    ["g: 'En grammes', ml: 'En millilitres',", "get g() { return Region.us ? 'In ounces' : 'In grams'; }, get ml() { return Region.us ? 'In fluid ounces' : 'In millilitres'; },"],
+    ["{ g: 'Ex.\u00a0: 80', ml: 'Ex.\u00a0: 30',", "{ g: 'e.g. ' + (Region.us ? 3 : 80), ml: 'e.g. ' + (Region.us ? 1 : 30),"], ["({ g: '80', ml: '30',", "({ g: Region.us ? '3' : '80', ml: Region.us ? '1' : '30',"],
+  ],
   // les noms et les poids viennent de la base française : « 1,5 L » → « 1.5 L », « 33 cl » → « 330 ml », « lot de 6 » → « x6 »
   produits: [
     ["return{n,v:v||'',u:u||'',m:", "return{n:n.replace(/ lot de (\\d+)$/,' x$1').replace(/^Eau (\\S+)$/,'$1 water'),...Region.poids(v,u),m:"],
@@ -109,5 +117,5 @@ module.exports = { ...R, partout, copie: ['icones', 'serveur', 'leo'], pages: [
     ['--x:9.5;--y:33.4;--w:36.5;--k:5.9', '--x:9.49;--y:33.49;--w:21.92;--k:5.92'], [/vitrine\/(?!inter|site|store|feuillage)/g, 'vitrine/en/'], ['vitrine/site.js', 'vitrine/site-en.js'], ['Irbah%20%3A%20une%20question', 'Irbah%3A%20a%20question']]],
   ['histoire.html', 'story.html', [...tete(), ['hreflang="fr" href="https://irbah.pages.dev/histoire"', 'hreflang="fr" href="FRANCE"'], ['pages.dev/histoire"', 'pages.dev/story"', '*'], ['"FRANCE"', '"https://irbah.pages.dev/histoire"'], ['content="fr_FR"', 'content="en_GB"'], ['href="./story" hreflang="en" lang="en"', 'href="./FR" hreflang="fr" lang="fr"'], ['href="./"', 'href="./en"', '*'], ['./histoire', './story', '*'], ['./decouvrir', './discover', '*'], ['./FR', './histoire'], ['donnees.html', 'en-privacy.html'],
     ['vitrine/partage.jpg', 'vitrine/en/partage.jpg'], ['vitrine/site.js', 'vitrine/site-en.js'], ['Irbah%20%3A%20une%20question', 'Irbah%3A%20a%20question']]],
-  ['demo.html', 'try.html', [['<html lang="fr">', '<html lang="en">'], ['<script defer src="demo.js?demo" data-suite="', '<script defer src="en/demo.js?demo" data-suite="en/region.js '], [/ ([a-z]+\.js)(?=[ "])/g, ' en/$1'], ['href="./demo"', 'href="./try"'], ['<a href="./">', '<a href="./en">'], ['fabriqué par outils/version.js à partir de index.html', 'fabriqué par outils/version.js']]],
+  ['demo.html', 'try.html', [['<html lang="fr">', '<html lang="en">'], ['<script defer src="demo.js?demo" data-suite="', '<script defer src="en/demo.js?demo" data-suite="en/region.js '], [/ ([a-z]+\.js)(?=[ "])/g, ' en/$1'], ['href="./demo"', 'href="./try"'], ['href="./demo?exemple=', 'href="./try?exemple=', 2], ['href="./decouvrir"', 'href="./discover"'], ['<a href="./">', '<a href="./en">'], ['fabriqué par outils/version.js à partir de index.html', 'fabriqué par outils/version.js']]],
 ] };

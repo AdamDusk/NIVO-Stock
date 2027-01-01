@@ -6,7 +6,7 @@
      retouches.js  les endroits où il ne suffit pas de traduire (dates, montants, pluriels)
      ecrits/       les fichiers écrits directement en anglais (la conversation avec Leo, les métiers)
    Une phrase française ajoutée dans l'appli et oubliée ici fait échouer la fabrication : l'anglais ne prend jamais de retard en silence.
-   Dans l'anglais : {TAX} = VAT, GST ou sales tax ; {C} = £, $ ou € ; {C0.95} = £0.95 ; {JJ} = DD/MM/YY ; {J1} = 27/12/26. « ' » et « " » deviennent les bons signes. */
+   Dans l'anglais : {TAX} = VAT, GST ou sales tax ; {C} = £, $ ou € ; {C0.95} = £0.95 ; {JJ} = DD/MM/YY ; {J1} = 27/12/26 ; {KG} et {KILO} = lb et pound aux États-Unis. « ' » et « " » deviennent les bons signes. */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), A = path.join(__dirname, 'anglais');
 const { jetons } = require('./anglais/lecture.js'), { phrases, net } = require('./anglais/phrases.js');
 const lu = f => fs.readFileSync(f, 'utf8');
@@ -17,7 +17,7 @@ function dictionnaire() {
 }
 const GARDE = () => new Set(lu(path.join(A, 'garde.txt')).split('\n').filter(l => l && !l.startsWith('# ')));
 // les signes d'un pays : {TAX}, {C}… deviennent du code. Au début d'une phrase, la taxe prend une majuscule
-const signes = t => t.replace(/(^|[.!?] )\{TAX\}/g, '$1${Region.Taxe}').replace(/\{TAX\}/g, '${Region.taxe}').replace(/\{C\}/g, '${Region.sym}').replace(/\{C([\d.]+)\}/g, "${Region.px('$1')}").replace(/\{(JJ|J1)\}/g, '${Region.$1}');
+const signes = t => t.replace(/(^|[.!?] )\{TAX\}/g, '$1${Region.Taxe}').replace(/\{TAX\}/g, '${Region.taxe}').replace(/\{C\}/g, '${Region.sym}').replace(/\{C([\d.]+)\}/g, "${Region.px('$1')}").replace(/\{(JJ|J1|KG|KILO)\}/g, '${Region.$1}');
 const code = c => /\\\\|\|.*\|.*\||^#version|^[#.\w\[{} ,:="'-]+\]$/.test(c) || c.length < 2 && !/\p{L}/u.test(c); // une liste de mots, un bout d'expression, un sélecteur : jamais montré
 const bref = c => /^[^\s\u00c0-\u017f’«»{}A-Z]*$/.test(c);
 // ce qui reste d'un gabarit ou d'une chaîne sans texte : les espaces d'avant « : ; ! ? % » n'existent pas en anglais

@@ -140,7 +140,7 @@ const compte=i=>{const li=i.closest('[data-k]');qc[li.dataset.k]=Math.max(0,pars
 
 /* --- Menu de côté --- */
 const cote=(tab,sub,filtre)=>{const s=S();$('marque').innerHTML=`<i class="sym" aria-hidden="true"></i><div><b>Irbah</b><i class="rt">Retail</i><span>${esc(s.a.shop||'My business')}</span></div>`;const W=attente().length,n=P.aCommander(s,now(),e.bas()).length;
- const L=[['Stock',[['commandes',PI.caddie,'Orders',W||n,tab=='2'&&sub=='cde'],['inventaire',I.liste,'Stock count','',tab=='2'&&sub=='inv']]],['Money',[['depenses',I.carte,'Expenses','',tab=='3'&&sub=='dep'],['factures',I.camion,'Purchases',A.apayer(s).length||'',tab=='3'&&sub=='ach'],...(e.ff()?[]:[['marge',I.euro,'Margins','',tab=='3'&&sub=='marge']])]]];
+ const L=[['Stock',[['commandes',PI.caddie,'Orders',W||n,tab=='2'&&sub=='cde'],['inventaire',I.liste,'Stock count','',tab=='2'&&sub=='inv']]],['Money',[['depenses',I.carte,'Expenses','',tab=='3'&&sub=='dep'],['factures',I.camion,'Purchases',A.apayer(s).length||'',tab=='3'&&sub=='ach'],...(Fiches.mots(s)?[['fiches',I.assiette,Fiches.mots(s).t,'',tab=='3'&&sub=='fic']]:[]),...(e.ff()?[]:[['gain',I.euro,'What makes you money','',tab=='3'&&(sub=='gain'||sub=='marge')]])]]];
  $('cote2').innerHTML=L.slice(0,s.role?1:2).map(([t,M])=>`<h4>${t}</h4>`+M.map(x=>`<button data-do="${x[0]}" ${x[4]?'aria-current="page"':''}>${ic(x[1])}<span>${x[2]}</span>${x[3]?`<em>${x[3]}</em>`:''}</button>`).join('')).join('')+`<button data-do="plus" class="mm">${ic(I.reglages)}<span>Settings</span></button>`};
 
 /* --- Recherche partout (⌘K) --- */
