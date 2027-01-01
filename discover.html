@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="fr" href="https://irbah.pages.dev/decouvrir"><link rel="alternate" hreflang="en" href="https://irbah.pages.dev/discover">
 <link rel="icon" type="image/svg+xml" href="icones/irbah.svg"><link rel="alternate icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><meta name="theme-color" content="#1c0d07" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#fdf1e5" media="(prefers-color-scheme:light)">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Irbah"><meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Irbah, your everyday partner for growing your shop"><meta property="og:description" content="The app for running a small food shop, from stock to money.">
+<meta property="og:title" content="Irbah. Your ambition. Our technology. Your success."><meta property="og:description" content="The app for running a small food shop, from stock to money.">
 <meta property="og:url" content="https://irbah.pages.dev/discover"><meta property="og:image" content="https://irbah.pages.dev/vitrine/en/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Irbah home screen on a phone"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="vitrine/inter-titre.woff2" as="font" type="font/woff2" crossorigin>
 <script src="vitrine/site-en.js"></script>
@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Inter N"
 img{display:block;width:100%;height:auto}h1,h2,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--soft)}:focus-visible{outline:3px solid var(--vif);outline-offset:4px;border-radius:6px}
 .l{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
-h1,.st b{font-family:var(--titre)}h1{font-size:clamp(1.5rem,min(7.5vw,1.3rem + 2.9vw),4rem);line-height:1.04;letter-spacing:-.028em;font-weight:880;text-wrap:balance}
+h1,.st b{font-family:var(--titre)}h1{font-size:min(10vw,3.5rem);line-height:1.06;letter-spacing:-.028em;font-weight:880;text-wrap:balance}h1 span{white-space:nowrap}@media(max-width:719px) and (max-height:600px){.hero h1{font-size:8.6vw}.hero.hero{padding-top:10px}}
 /* le seul format de texte de la page : un nom, une phrase */
 .st{font-size:clamp(1.625rem,1.25rem + 1.75vw,2.75rem);line-height:1.13;letter-spacing:-.034em;font-weight:560;color:var(--soft);text-wrap:balance;max-width:19em}.st b{color:var(--ink);font-weight:820;letter-spacing:-.02em}.st.m{font-size:clamp(1.5rem,1.25rem + .9vw,2rem);max-width:15em}
 .p{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:13px;background:var(--plein);color:var(--sur);font-weight:620;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,transform .25s var(--vite),color .3s}
@@ -71,6 +71,9 @@ h1,.st b{font-family:var(--titre)}h1{font-size:clamp(1.5rem,min(7.5vw,1.3rem + 2
 .js .fin-vue picture,.js .met-vue picture{overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),#0000);mask-image:linear-gradient(#000 calc(100% - 150px),#0000)}
 
 /* les métiers */
+/* le nom qui se retourne : les mêmes lignes dans histoire.html */
+.nom{display:flex;width:-moz-fit-content;width:fit-content;margin:0 0 0 -.05em;font:900 min(28vw,19rem)/.86 var(--titre);letter-spacing:-.02em;color:var(--ink);cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nom.tenu{cursor:grabbing}.nom span{display:block;position:relative;will-change:transform}
+.nom-s{padding-top:var(--air);overflow:hidden}.nom-t{margin-top:clamp(28px,3.4vw,48px)}.suite{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-weight:600;color:var(--vif);text-decoration-color:currentColor}
 .met-s,.apropos{padding-top:var(--air)}.met-s{overflow:hidden}.met{gap:0 18px}.choix button{min-height:48px;font-size:1.1875rem;letter-spacing:-.02em;font-weight:560;color:var(--soft);transition:color .2s;position:relative}.choix button::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:1px;background:var(--ink);transform:scaleX(var(--v,0));transform-origin:var(--o,0) 0}.choix button:hover,.choix [aria-pressed=true]{color:var(--ink)}html:not(.js) .choix [aria-pressed=true]{--v:1}.choix button:active{color:var(--ink)}
 .met-vue{position:relative;aspect-ratio:800/1330;margin-top:20px}.met-vue picture,.fin-vue picture{position:absolute;inset:0;background:var(--bg)}.met-vue .neuf,.fin-vue .neuf{animation:fondu .35s ease-out}
 
@@ -86,9 +89,9 @@ footer{border-top:1px solid var(--line);padding-block:24px calc(32px + env(safe-
 .js .trait{opacity:0}.js .vu .trait{animation:lit 1.9s var(--vite) .3s both}@keyframes lit{0%{top:4%;opacity:0}15%{opacity:1}70%{top:94%;opacity:1}to{top:50%;opacity:1}}
 .js .reconnu{opacity:0;transform:translateY(10px);transition:opacity .5s 1.3s,transform .7s var(--vite) 1.3s}.js .vu .reconnu{opacity:1;transform:none}}
 
-@media(min-width:720px){h1{font-size:clamp(2.5rem,5.6vw,4.75rem)}.ecran{display:block;max-width:1328px;margin:clamp(36px,4vw,60px) auto 0;padding-inline:24px}.ecran div{border-radius:clamp(12px,1.3vw,18px);overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -48px #00000052}
-.hero .bas p{max-width:23em;text-wrap:balance}.hero .bas{grid-template-columns:1fr auto;align-items:end;justify-items:stretch;margin-top:20px}.essai{padding-top:var(--air)}.essai .l{grid-template-columns:1fr 1fr;align-items:center;gap:48px}.essai .st{order:-1}
-.pan .vue{aspect-ratio:2240/1520}.hero{padding-top:clamp(36px,8vh,88px)}.code svg{height:210px}.duo .l{grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,120px)}.duo .im{width:100%}
+@media(min-width:720px){h1{font-size:clamp(3rem,6.2vw,5rem)}h1 span,h1 mark{display:block;width:-moz-fit-content;width:fit-content}.ecran{display:block;max-width:1328px;margin:clamp(32px,3.2vw,48px) auto 0;padding-inline:24px}.ecran div{border-radius:clamp(12px,1.3vw,18px);overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -48px #00000052}
+/* grand écran : la ligne qui explique et le bouton à droite du slogan, pour que l'appli reste visible sans défiler */.hero>.l{display:grid;grid-template-columns:max-content minmax(0,21em);justify-content:space-between;align-items:end;gap:40px}.hero .bas{margin:0 0 .5em}.hero .bas p{max-width:15em;text-wrap:balance}.essai{padding-top:var(--air)}.essai .l{grid-template-columns:1fr 1fr;align-items:center;gap:48px}.essai .st{order:-1}
+.pan .vue{aspect-ratio:2240/1520}.hero{padding-top:clamp(28px,6vh,72px)}.code svg{height:210px}.duo .l{grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,120px)}.duo .im{width:100%}
 .met-g{display:grid;grid-template-columns:1fr minmax(0,400px);gap:clamp(48px,8vw,120px)}.met{display:block;margin-top:36px}.met button{display:block;width:-moz-fit-content;width:fit-content;font-size:1.375rem}.met-vue{margin:0}.js .met-vue{margin:0 -20px;aspect-ratio:440/665;overflow:hidden}.js .met-vue picture{inset:0 20px}
 .apropos .l{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(48px,8vw,120px)}.specs{margin-top:0}.fin section .l,footer .l{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}.leo{order:1;width:100%;max-width:380px;align-self:end}.fin .t{padding-block:72px 88px}}
 @media(min-width:960px){.l{padding-inline:40px}
@@ -103,19 +106,19 @@ footer{border-top:1px solid var(--line);padding-block:24px calc(32px + env(safe-
 /* le décor de la marque : le store rayé en haut de page, le feuillage dans les coins de l'ouverture. Jamais dans les écrans de travail */
 body::before{content:"";display:block;height:48px;background:url(vitrine/store-raye.svg) repeat-x 50% 0/72px 48px}@media(max-width:719px){body::before{height:32px;background-size:48px 32px}}
 .hero{position:relative;overflow-x:clip}.hero::before,.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:url(vitrine/feuillage.svg) center/contain no-repeat;width:clamp(110px,17vw,250px);aspect-ratio:320/340}.hero::before{right:-22px;top:-34px;transform:scaleX(-1)}.hero::after{left:-40px;bottom:6%;transform:rotate(-64deg)}@media(max-width:900px){.hero::after{display:none}.hero::before{top:auto;bottom:-46px;right:-30px}}
-h1 mark{background:#fdce96;color:#682005;border-radius:.34em;padding:0 .2em .04em;margin:0 -.06em;display:inline-block;line-height:1.04}@media(min-width:1180px){.hero h1{font-size:3.5rem;max-width:none}}
+h1 mark{background:#fdce96;color:#682005;border-radius:.34em;padding:0 .2em .04em;margin:0 -.06em;display:inline-block;line-height:1.04}
 </style></head><body>
 
 <header class="barre" id="haut"><div class="l">
 <a class="marque" href="#haut"><img src="icones/irbah.svg" alt="" width="34" height="34"><b>Irbah</b></a>
-<nav id="menu" aria-label="Menu"><a href="#produit">Product</a><a href="#commerces">Shops</a><a href="#a-propos">About</a><a href="./en">Log in</a></nav>
+<nav id="menu" aria-label="Menu"><a href="#produit">Product</a><a href="#commerces">Shops</a><a href="./story">Story</a><a href="#a-propos">About</a><a href="./en">Log in</a></nav>
 <a class="p" href="./en">Try Irbah</a>
 <button type="button" class="ouvre" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
 </div></header>
 
 <main>
 <section class="hero"><div class="l">
-<h1>Your everyday partner for growing <mark>your shop.</mark></h1>
+<h1><span>Your ambition.</span> <span>Our technology.</span> <mark>Your success.</mark></h1>
 <div class="bas"><p>The app for running a small food shop, from stock to money.</p>
 <a class="p" href="./en">Try Irbah</a></div></div>
 <div class="ecran"><div><picture><source srcset="vitrine/en/ordi-sombre-petit.webp 1240w,vitrine/en/ordi-sombre.webp 2400w" sizes="(min-width:1328px) 1280px,96vw" media="(prefers-color-scheme:dark)"><img src="vitrine/en/ordi-clair.webp" srcset="vitrine/en/ordi-clair-petit.webp 1240w,vitrine/en/ordi-clair.webp 2400w" sizes="(min-width:1328px) 1280px,96vw" width="2400" height="1500" alt="Irbah on a computer: stock value, this month’s sales, products to deal with and alerts."></picture></div></div>
@@ -168,6 +171,12 @@ h1 mark{background:#fdce96;color:#682005;border-radius:.34em;padding:0 .2em .04e
 <li><button type="button" data-m="trai" aria-pressed="false">Deli and catering</button></li>
 </ul></div>
 <div class="vue fondu met-vue" data-r><picture><source srcset="vitrine/en/metier-epi-sombre.webp" media="(prefers-color-scheme:dark)"><img src="vitrine/en/metier-epi-clair.webp" loading="lazy" alt="Stock in Irbah, set up for: Convenience store."></picture></div>
+</div></section>
+
+<section class="nom-s" id="histoire"><div class="l">
+<button type="button" class="nom" aria-label="Habri turns around and becomes Irbah"><span>H</span><span>A</span><span>B</span><span>R</span><span>I</span></button>
+<div class="nom-t" data-r><h2 class="st"><b>The name.</b> Habri, the founder’s family name, written backwards. In Arabic, irbah means “win”.</h2>
+<a class="suite" href="./story">Read the story</a></div>
 </div></section>
 
 <section class="apropos" id="a-propos"><div class="l">

@@ -905,3 +905,5 @@ ry
 .defile
 nivo-stock.nivocorporation.workers.dev
 irbah.pages.dev
+#1c0d07
+.nom

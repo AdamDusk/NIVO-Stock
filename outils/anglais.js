@@ -1,5 +1,5 @@
 /* Irbah en anglais, fabriqué à partir d’Irbah en français : un seul code, deux langues.
-   node outils/anglais.js          → fabrique en/*.js, en.html, try.html, discover.html, en-privacy.html
+   node outils/anglais.js          → fabrique en/*.js, en.html, try.html, discover.html, story.html, en-privacy.html
    Appelé par outils/version.js. Rien n'est traduit automatiquement : tout vient de outils/anglais/.
      textes.txt    une phrase par ligne : le français, une tabulation, l'anglais ({0}, {1}… : ce que l'appli met à cet endroit ; « = » : ne pas traduire)
      garde.txt     les mots techniques, jamais montrés

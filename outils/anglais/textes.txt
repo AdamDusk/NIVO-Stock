@@ -2150,6 +2150,65 @@ Ajouter et finir	Add and finish
 Au suivant.	Next one.
 C’est encore le même produit. Éloigne-le, puis remontre-le pour l’ajouter aussi.	That’s the same product. Move it away, then show it again to add it too.
 Irbah Retail	=
-Votre partenaire au quotidien pour faire grandir	Your everyday partner for growing
-votre commerce.	your shop.
-Irbah, votre partenaire au quotidien pour faire grandir votre commerce	Irbah, your everyday partner for growing your shop
+Votre ambition.	Your ambition.
+Notre technologie.	Our technology.
+Votre réussite.	Your success.
+Irbah. Votre ambition. Notre technologie. Votre réussite.	Irbah. Your ambition. Our technology. Your success.
+Histoire	Story
+Habri se retourne et devient Irbah	Habri turns around and becomes Irbah
+Le nom.	The name.
+Habri, le nom du fondateur, à l’envers. En arabe, irbah veut dire « gagne ».	Habri, the founder’s family name, written backwards. In Arabic, irbah means “win”.
+Lire l’histoire	Read the story
+Irbah : l’histoire du nom	Irbah: the story behind the name
+Habri, à l’envers, donne Irbah. En arabe, ce mot veut dire « gagne ». L’histoire d’une application faite pour les petits commerces.	Habri, written backwards, becomes Irbah. In Arabic, it means “win”. The story of an app made for small shops.
+Toute réussite commence par une ambition	Every success begins with an ambition
+Toute réussite commence par une ambition.	Every success begins with an ambition.
+Habri, à l’envers, donne Irbah. L’histoire du nom.	Habri, written backwards, becomes Irbah. The story behind the name.
+Tout part d’un nom.	It started with a name.
+Habri, c’est mon nom de famille. À l’envers, il donne Irbah.	Habri is my family name. Written backwards, it becomes Irbah.
+Au début, c’était juste un jeu de lettres. Puis j’ai compris ce que le mot voulait dire.	At first, it was simply an inversion. Then I realised what the word meant.
+irbah	=
+« gagne », en arabe	“win”, in Arabic
+Un hasard dans les lettres. Une conviction dans le sens.	A coincidence in form. A conviction in meaning.
+Construire à partir de rien.	Building from nothing.
+Partir de rien et construire quelque chose, ça m’a toujours attiré. J’ai exploré des idées, testé des projets, développé des outils numériques. Chaque fois, j’ai appris.	I have always been drawn to building something from nothing. I explored ideas, tested projects and developed digital tools. Each one taught me something.
+Et la même question revenait toujours.	And one question kept coming back.
+Et si la technologie rendait la vie d’un entrepreneur plus simple ?	What if technology made an entrepreneur’s life easier?
+Derrière chaque commerce, il y a quelqu’un.	Behind every shop, there is someone.
+Un commerçant qui suit chaque produit. Une patronne qui surveille chaque dépense. Une équipe qui travaille dur pour que ça tienne.	A shopkeeper keeping track of every product. An owner watching every expense. A team working every day to make it last.
+Ils n’ont pas besoin d’un logiciel de plus. Ils ont besoin d’y voir clair, de garder la main et de gagner du temps.	They don’t need one more piece of software. They need clarity, control and time.
+Aujourd’hui, gérer prend trop de temps, et beaucoup de décisions se prennent sans les bons chiffres. C’est ça que je veux changer.	Today, running a shop takes too much time, and too many decisions are made without the right numbers. That is what I want to change.
+Ce que je construis.	What I am building.
+La technologie doit rendre un commerce plus fort, pas plus dur à gérer.	Technology should make a business stronger, not harder to run.
+Irbah Business	=
+Pour les commerces alimentaires : le stock, les dates, les pertes et l’argent, au même endroit.	For food shops: stock, dates, waste and money, all in one place.
+En phase d’essai	In trial
+Pour les PME : les finances, les dépenses et le suivi de l’activité.	For small and medium-sized businesses: finances, expenses and day-to-day oversight.
+En projet, pas encore disponible	Planned, not available yet
+À la portée de tous.	Within everyone’s reach.
+Irbah porte mon nom. Mais une marque se juge à ceux qu’elle aide et aux problèmes qu’elle règle.	Irbah carries my name. But a brand is defined by the people it serves and the problems it solves.
+La réussite ne devrait pas être réservée à ceux qui ont le plus de moyens. Elle doit être à la portée de ceux qui ont l’ambition de construire.	Success should not be reserved for those with the most resources. It should be within reach of those with the ambition to build something.
+Aider les commerces à gagner : tout est dans le nom.	Helping businesses win: it’s all in the name.
+Présentation	Overview
+story:Commerces	Shops
+story:À propos	About
+story:Se connecter	Log in
+story:Essayer Irbah	Try Irbah
+story:Tes données	Your data
+story:nivocorporation@gmail.com	=
+story:English	Français
+story:L’accueil d’Irbah sur un téléphone	The Irbah home screen on a phone
+story:Menu	=
+story:Pied de page	Footer
+discover:H	=
+story:H	=
+discover:A	=
+story:A	=
+discover:B	=
+story:B	=
+discover:R	=
+story:R	=
+discover:I	=
+story:I	=
+story:اِرْبَحْ	=
+translate3d({0}px,0,0) scale({1})	=

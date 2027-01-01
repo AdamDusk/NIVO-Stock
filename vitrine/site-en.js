@@ -1,5 +1,5 @@
 // Irbah en anglais, fabriqué par outils/anglais.js : ne pas modifier ici
-/* Le site d’Irbah : la démonstration à toucher, les pages à faire glisser, le menu, les apparitions au défilement.
+/* Le site d’Irbah, pour ses deux pages (la présentation et l’histoire) : la démonstration à toucher, les pages à faire glisser, le nom qui se retourne, le menu, les apparitions au défilement.
    Sans ce fichier, tout reste lisible : la classe « js » ne fait qu'ajouter. Rien n'est envoyé nulle part. */
 document.documentElement.classList.add('js');
 // l'ancienne adresse, au nom de NIVO : la même page, à la nouvelle
@@ -37,15 +37,15 @@ addEventListener('DOMContentLoaded', () => {
   const nuits = $$('body>.nuit,main>.nuit'), teintes = $$('meta[name=theme-color]'), jour = teintes.map(m => m.content); let noire;
   const pose = () => {
     barre.classList.toggle('pose', scrollY > 8); const h = barre.offsetHeight / 2, n = nuits.some(e => { const r = e.getBoundingClientRect(); return r.top <= h && r.bottom > h; });
-    if (n != noire) { noire = n; barre.classList.toggle('nuit', n); teintes.forEach((m, i) => m.content = n ? '#080808' : jour[i]); }
+    if (n != noire) { noire = n; barre.classList.toggle('nuit', n); teintes.forEach((m, i) => m.content = n ? '#1c0d07' : jour[i]); }
   };
   addEventListener('scroll', pose, { passive: true }); addEventListener('resize', pose); pose();
   const dores = new Map(), or = new IntersectionObserver(L => { L.forEach(x => dores.set(x.target, x.isIntersecting)); barre.classList.toggle('loin', ![...dores.values()].some(Boolean)); });
   $$('main .p, .fin .p').forEach(b => or.observe(b));
 
   // un ressort, réglé comme dans l'appli : il part de là où on est, garde la vitesse du doigt, et se rattrape en plein mouvement
-  const ressort = (fin, dessine, arrive) => {
-    let r = 0, t = 0; const w = 2 * Math.PI / .36, o = {
+  const ressort = (fin, dessine, arrive = () => {}, duree = .36) => {
+    let r = 0, t = 0; const w = 2 * Math.PI / duree, o = {
       x: 0, v: 0, but: 0, tient() { cancelAnimationFrame(r); r = 0; },
       va(but, v = o.v) {
         o.tient(); o.but = but; o.v = v; if (calme.matches) { o.x = but; o.v = 0; dessine(); arrive(); return; } t = performance.now();
@@ -71,6 +71,7 @@ addEventListener('DOMContentLoaded', () => {
   const neuf = (c, tag = 'div') => { const e = document.createElement(tag); e.className = c; if (tag == 'button') e.type = 'button'; return e; };
 
   // la démonstration : comme dans l'appli, la feuille monte du bas, s'attrape par le haut, et passe d'un produit au suivant sans se fermer
+  if ($('.demo')) {
   const demo = $('.demo'), tel = demo.querySelector('.tel'), ici = demo.querySelector('.la'), aide = demo.querySelector('.aide'), dit = demo.querySelector('.cache'), consigne = aide.innerHTML, voile = neuf('noir'), feuille = neuf('feuille-d'), mot = neuf('mot'); let pas = 0;
   feuille.innerHTML = '<div class="prise"></div><div class="grip"></div>'; feuille.hidden = mot.hidden = true; tel.append(voile, feuille, mot);
   const H = () => feuille.offsetHeight * .84, leve = () => { const y = monte.x; feuille.style.transform = `translate3d(0,${y < 0 ? -mou(-y, 260) : y}px,0)`; voile.style.opacity = Math.max(0, Math.min(1, 1 - y / H())) * .6; }, monte = ressort(.5, leve, () => { if (monte.but > 0) feuille.hidden = true; });
@@ -90,6 +91,7 @@ addEventListener('DOMContentLoaded', () => {
   let y0 = 0; glisse(feuille, { ressort: monte, axe: 'y', peut: v => v.pointerType == 'mouse' || v.target.closest('.prise'), prend() { monte.tient(); y0 = monte.x; }, suit(d) { monte.x = y0 + d; leve(); }, lache(v) { if (monte.x + elan(v, .99) > Math.min(H() / 2, 106)) range(v); else monte.va(0, v); } });
   voile.addEventListener('click', () => range()); addEventListener('keydown', e => { if (e.key == 'Escape' && tel.classList.contains('ouverte')) range(); });
   ici.addEventListener('click', ouvre); addEventListener('load', () => prepare(0));
+  }
 
   // des pages côte à côte, avec leurs noms : on touche un nom, ou on fait glisser. Le trait doré suit le doigt.
   const pages = (boite, noms, ecrit) => {
@@ -109,8 +111,21 @@ addEventListener('DOMContentLoaded', () => {
     const pret = new IntersectionObserver(L => { if (L.some(x => x.isIntersecting)) { pret.disconnect(); noms.forEach((_, k) => page(k)); } }, { rootMargin: '300px' }); pret.observe(boite); dessine();
   };
   // l'argent (téléphone ou ordinateur, toujours en sombre), les métiers
-  pages($('.fin-vue'), $$('.pages button'), (b, s, i) => { const p = b.dataset.p, g = `vitrine/en/grand${p}-sombre`; i.alt = `The “${b.textContent}” page in Irbah.`; s.srcset = `vitrine/en/${p}-sombre.webp`; i.srcset = `${g}-petit.webp 1240w,${g}.webp 2240w`; i.src = g + '.webp'; });
-  pages($('.met-vue'), $$('.met button'), (b, s, i) => { const g = 'vitrine/en/metier-' + b.dataset.m; i.alt = `Stock in Irbah, set up for: ${b.textContent}.`; s.srcset = g + '-sombre.webp'; i.src = g + '-clair.webp'; });
+  if ($('.fin-vue')) pages($('.fin-vue'), $$('.pages button'), (b, s, i) => { const p = b.dataset.p, g = `vitrine/en/grand${p}-sombre`; i.alt = `The “${b.textContent}” page in Irbah.`; s.srcset = `vitrine/en/${p}-sombre.webp`; i.srcset = `${g}-petit.webp 1240w,${g}.webp 2240w`; i.src = g + '.webp'; });
+  if ($('.met-vue')) pages($('.met-vue'), $$('.met button'), (b, s, i) => { const g = 'vitrine/en/metier-' + b.dataset.m; i.alt = `Stock in Irbah, set up for: ${b.textContent}.`; s.srcset = g + '-sombre.webp'; i.src = g + '-clair.webp'; });
+
+  // le nom du fondateur, à l'envers : HABRI tourne sur lui-même et devient IRBAH. Un demi-tour tout seul quand on y arrive, puis au doigt, autant qu'on veut.
+  // o.x compte les demi-tours ; chaque lettre va à sa place dans le mot retourné, celles qui vont vers la gauche passent devant
+  $$('.nom').forEach(nom => {
+    const L = [...nom.children]; let va = [], loin = 1, x0 = 0, glissee = -1e3, seul = 0;
+    const dessine = () => { const a = Math.PI * o.x, c = (1 - Math.cos(a)) / 2, s = Math.sin(a); L.forEach((e, i) => { const z = -va[i] / loin * s; e.style.transform = `translate3d(${va[i] * c}px,0,0) scale(${1 + .14 * z})`; e.style.opacity = 1 - .62 * Math.max(0, -z); e.style.zIndex = z > .01 ? 1 : 0; }); };
+    const o = ressort(.0005, dessine, undefined, .95), mesure = () => { const w = L.map(e => e.offsetWidth), x = L.map(e => e.offsetLeft); va = L.map((_, i) => x[0] + w.slice(i + 1).reduce((a, b) => a + b, 0) - x[i]); loin = Math.max(...va.map(Math.abs)) || 1; dessine(); };
+    const tourne = (but, v) => { clearTimeout(seul); if (calme.matches) nom.animate([{ opacity: 0 }, { opacity: 1 }], 260); o.va(but, v); };
+    mesure(); document.fonts?.ready.then(mesure); addEventListener('resize', mesure);
+    nom.addEventListener('click', () => { if (performance.now() - glissee > 350) tourne(Math.round(o.but) + 1); });
+    glisse(nom, { ressort: o, axe: 'x', peut: v => v.pointerType == 'mouse' || v.clientX > 24, prend() { clearTimeout(seul); o.tient(); x0 = o.x; }, suit(d) { o.x = x0 - d / loin; dessine(); }, lache(v) { glissee = performance.now(); const w = -v / loin; tourne(Math.round(o.x + Math.max(-.49, Math.min(.49, elan(w, .998)))), w); /* lancé, un demi-tour de plus au maximum */ } });
+    const la = new IntersectionObserver(E => { if (E.some(x => x.isIntersecting)) { la.disconnect(); seul = setTimeout(() => tourne(1), 900); } }, { threshold: .9 }); la.observe(nom);
+  });
 
   // le menu du téléphone
   const bouton = $('.ouvre'), nav = $('#menu'), ouvert = () => bouton.getAttribute('aria-expanded') == 'true';

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Irbah : l’histoire du nom</title>
+<meta name="description" content="Habri, à l’envers, donne Irbah. En arabe, ce mot veut dire « gagne ». L’histoire d’une application faite pour les petits commerces.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self';font-src 'self';base-uri 'none';form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://irbah.pages.dev/histoire">
+<link rel="alternate" hreflang="fr" href="https://irbah.pages.dev/histoire"><link rel="alternate" hreflang="en" href="https://irbah.pages.dev/story">
+<link rel="icon" type="image/svg+xml" href="icones/irbah.svg"><link rel="alternate icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><meta name="theme-color" content="#1c0d07" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#fdf1e5" media="(prefers-color-scheme:light)">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Irbah"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Toute réussite commence par une ambition"><meta property="og:description" content="Habri, à l’envers, donne Irbah. L’histoire du nom.">
+<meta property="og:url" content="https://irbah.pages.dev/histoire"><meta property="og:image" content="https://irbah.pages.dev/vitrine/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="L’accueil d’Irbah sur un téléphone"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vitrine/inter-titre.woff2" as="font" type="font/woff2" crossorigin>
+<script src="vitrine/site.js"></script>
+
+<style>
+/* ===== L'histoire d'Irbah =====
+   Une page à lire, écrite par le fondateur, à la première personne. Couleurs, en-tête et pied de page : ceux de decouvrir.html, à changer ensemble.
+   Rien d'inventé : Irbah Business est un projet, c'est écrit. Essai : outils/decouvrir.js */
+@font-face{font-family:"Inter N";src:url(vitrine/inter-titre.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Nunito;src:url(polices/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Arabe;src:url(vitrine/arabe.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light;--mot:#451a07;--titre:Nunito,"Inter N",-apple-system,system-ui,sans-serif;--plein:#b3451a;--plein2:#97380f;--sur:#fff8f1;--bg:#fdf1e5;--voile:#fdf1e5e8;--ink:#2b1208;--soft:#77513c;--vif:#a03c12;--line:#e9cfb8;--calme:#f1dcc8;--vite:cubic-bezier(.2,.8,.2,1);--h:64px;--air:clamp(88px,11vw,176px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--mot:#fdeee0;--plein:#f07f2e;--plein2:#ff9446;--sur:#241007;--bg:#1c0d07;--voile:#1c0d07e4;--ink:#fdeee0;--soft:#ccaa94;--vif:#ffb27a;--line:#402316;--calme:#371d11}}
+.nuit{color-scheme:dark;--mot:#fdeee0;--plein:#f07f2e;--plein2:#ff9446;--sur:#241007;--bg:#1c0d07;--voile:#1c0d07e4;--calme:#371d11;--ink:#fdeee0;--soft:#ccaa94;--vif:#ffb27a;--line:#402316;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Inter N",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{display:block;width:100%;height:auto}h1,h2,p,dl,dd{margin:0;padding:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--soft)}:focus-visible{outline:3px solid var(--vif);outline-offset:4px;border-radius:6px}
+.l{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.p{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:13px;background:var(--plein);color:var(--sur);font-weight:620;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .18s,transform .25s var(--vite),color .3s}
+.p:hover{background:var(--plein2)}.p:active{transform:scale(.975);transition-duration:.06s}
+
+/* en-tête */
+.barre{position:sticky;top:0;z-index:9;padding-top:env(safe-area-inset-top,0px)}.barre .l{display:flex;align-items:center;height:var(--h)}
+.barre.nuit{background:none}.barre,.barre a{transition:color .3s}.barre::before{content:"";position:absolute;z-index:-1;inset:0 0 -14px;background:var(--bg);opacity:0;transition:opacity .25s,background-color .3s;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000);pointer-events:none}.pose.barre::before{opacity:1}
+@supports(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.barre::before{background:var(--voile);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)}}
+.marque{display:flex;align-items:center;gap:10px;min-height:48px;margin-right:auto;text-decoration:none;color:var(--mot)}.marque img{width:34px;height:34px}.marque b{display:block;position:relative;top:-1px;overflow:hidden;white-space:nowrap;text-indent:120px;font-size:1rem;line-height:23px;width:71px;height:23px;color:var(--bg);background:var(--mot);-webkit-mask:url(icones/mot.svg) left center/contain no-repeat;mask:url(icones/mot.svg) left center/contain no-repeat}
+.barre .p{display:none}
+.ouvre{display:none;position:relative;width:48px;height:48px;margin-right:-12px}.js .ouvre{display:block}.ouvre::before,.ouvre::after{content:"";position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--vite)}.ouvre::before{top:19px}.ouvre::after{top:27px}.menu .ouvre::before{transform:translateY(4px) rotate(45deg)}.menu .ouvre::after{transform:translateY(-4px) rotate(-45deg)}
+#menu{position:absolute;top:100%;left:0;right:0;padding:4px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--vite),visibility .2s}
+.menu #menu{visibility:visible;opacity:1;transform:none}.menu .barre::before{opacity:1;background:var(--bg);-webkit-mask-image:none;mask-image:none;bottom:0}#menu a{display:flex;align-items:center;min-height:52px;font-size:1.25rem;letter-spacing:-.02em;font-weight:560;text-decoration:none}#menu [aria-current]{color:var(--vif)}
+
+/* l'ouverture : le nom, puis le titre */
+.nom{display:flex;width:-moz-fit-content;width:fit-content;margin:0 0 0 -.05em;font:900 min(28vw,19rem)/.86 var(--titre);letter-spacing:-.02em;color:var(--ink);cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nom.tenu{cursor:grabbing}.nom span{display:block;position:relative;will-change:transform}
+.tete{padding-top:clamp(36px,8vh,88px);overflow:hidden}h1{margin-top:clamp(20px,2.6vw,36px);font-family:var(--titre);font-weight:880;font-size:clamp(2rem,1.3rem + 3.1vw,4rem);line-height:1.06;letter-spacing:-.028em;max-width:13em;text-wrap:balance}
+
+/* un chapitre : son titre, qui reste à côté sur grand écran, et quelques phrases */
+.ch{padding-top:var(--air)}.ch h2{font-family:var(--titre);font-weight:820;font-size:clamp(1.5rem,1.25rem + .9vw,2rem);line-height:1.13;letter-spacing:-.02em;text-wrap:balance}
+.tx{margin-top:20px;display:grid;gap:1.1em;font-size:clamp(1.1875rem,1.06rem + .6vw,1.5rem);line-height:1.5;letter-spacing:-.012em;color:var(--soft);max-width:29em}.tx b{font-weight:560;color:var(--ink)}
+.fort{font-family:"Inter N",sans-serif;font-size:clamp(1.625rem,1.25rem + 1.75vw,2.75rem);line-height:1.15;letter-spacing:-.034em;font-weight:560;color:var(--ink);text-wrap:balance;margin-block:.35em}
+.ar{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(20px,3vw,40px);margin-block:.2em}.ar [lang]{font:800 clamp(5rem,17vw,9rem)/1.5 Arabe,sans-serif;letter-spacing:0;color:var(--vif);padding-inline:.06em}.ar b{font-size:1.15em}.ar span span{display:block}
+.deux{margin:12px 0 0;font-size:1.0625rem;line-height:1.45;letter-spacing:0}.deux div{padding:22px 0;border-top:1px solid var(--line)}.deux dt{font-family:var(--titre);font-weight:820;font-size:1.5rem;letter-spacing:-.02em;color:var(--ink)}.deux dd{margin-top:4px;max-width:34em}.deux .ou{color:var(--ink);font-weight:560}
+
+/* la signature */
+.fin{margin-top:var(--air);overflow:hidden}.fin section{padding-block:clamp(72px,10vw,144px)}.sign{font-family:var(--titre);font-weight:880;font-size:min(10vw,5.25rem);line-height:1.1;letter-spacing:-.028em}.sign span{display:block;white-space:nowrap}.sign span:last-child{color:var(--vif)}.fin .p{margin-top:clamp(28px,3.4vw,48px)}
+footer{border-top:1px solid var(--line);padding-block:24px calc(32px + env(safe-area-inset-bottom,0px));font-size:1rem;color:var(--soft)}footer nav{display:flex;flex-wrap:wrap;gap:0 26px;color:var(--ink)}footer nav a{display:flex;align-items:center;min-height:48px;text-decoration:none}footer nav a:hover{text-decoration:underline}
+
+@media(prefers-reduced-motion:no-preference){.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .9s var(--vite)}.js .vu[data-r]{opacity:1;transform:none}.js .sign span:nth-child(2){transition-delay:.12s}.js .sign span:nth-child(3){transition-delay:.24s}}
+@media(min-width:860px){.ch .l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(40px,6vw,96px)}.ch h2{position:sticky;top:calc(var(--h) + 28px);align-self:start}.tx{margin-top:0}}
+@media(min-width:960px){.l{padding-inline:40px}
+.js .ouvre{display:none}#menu{position:static;display:flex;gap:28px;padding:0;background:none;border:0;visibility:visible;opacity:1;transform:none;margin-right:24px}#menu a{min-height:48px;font-size:1rem;letter-spacing:-.005em;font-weight:500}#menu a:hover{text-decoration:underline}
+.barre .p{display:inline-flex;min-height:48px;padding:8px 16px;border-radius:12px;font-size:1rem;font-weight:580;background:var(--calme);color:var(--ink)}.loin.barre .p{background:var(--plein);color:var(--sur)}.loin.barre .p:hover{background:var(--plein2)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,visibility!important}}
+@media(prefers-reduced-transparency:reduce){.barre::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--soft:#4a2a1a;--line:#a07961;--voile:#fdf1e5}.nuit{--soft:#ecd5c4;--line:#8a6450;--voile:#1c0d07}}
+@media(prefers-contrast:more) and (prefers-color-scheme:dark){:root{--soft:#ecd5c4;--line:#8a6450;--voile:#1c0d07}}
+body::before{content:"";display:block;height:48px;background:url(vitrine/store-raye.svg) repeat-x 50% 0/72px 48px}@media(max-width:719px){body::before{height:32px;background-size:48px 32px}}
+</style></head>
+<body>
+
+<header class="barre" id="haut"><div class="l">
+<a class="marque" href="./decouvrir"><img src="icones/irbah.svg" alt="" width="34" height="34"><b>Irbah</b></a>
+<nav id="menu" aria-label="Menu"><a href="./decouvrir#produit">Produit</a><a href="./decouvrir#commerces">Commerces</a><a href="./histoire" aria-current="page">Histoire</a><a href="./decouvrir#a-propos">À propos</a><a href="./">Se connecter</a></nav>
+<a class="p" href="./">Essayer Irbah</a>
+<button type="button" class="ouvre" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+</div></header>
+
+<main>
+<section class="tete"><div class="l">
+<button type="button" class="nom" aria-label="Habri se retourne et devient Irbah"><span>H</span><span>A</span><span>B</span><span>R</span><span>I</span></button>
+<h1>Toute réussite commence par une ambition.</h1>
+</div></section>
+
+<section class="ch"><div class="l">
+<h2>Tout part d’un nom.</h2>
+<div class="tx">
+<p data-r><b>Habri, c’est mon nom de famille. À l’envers, il donne Irbah.</b></p>
+<p data-r>Au début, c’était juste un jeu de lettres. Puis j’ai compris ce que le mot voulait dire.</p>
+<p class="ar" data-r><span lang="ar" dir="rtl">اِرْبَحْ</span><span><b>irbah</b><span>« gagne », en arabe</span></span></p>
+<p data-r>Un hasard dans les lettres. Une conviction dans le sens.</p>
+</div>
+</div></section>
+
+<section class="ch"><div class="l">
+<h2>Construire à partir de rien.</h2>
+<div class="tx">
+<p data-r>Partir de rien et construire quelque chose, ça m’a toujours attiré. J’ai exploré des idées, testé des projets, développé des outils numériques. Chaque fois, j’ai appris.</p>
+<p data-r>Et la même question revenait toujours.</p>
+<p class="fort" data-r>Et si la technologie rendait la vie d’un entrepreneur plus simple ?</p>
+</div>
+</div></section>
+
+<section class="ch"><div class="l">
+<h2>Derrière chaque commerce, il y a quelqu’un.</h2>
+<div class="tx">
+<p data-r>Un commerçant qui suit chaque produit. Une patronne qui surveille chaque dépense. Une équipe qui travaille dur pour que ça tienne.</p>
+<p data-r><b>Ils n’ont pas besoin d’un logiciel de plus. Ils ont besoin d’y voir clair, de garder la main et de gagner du temps.</b></p>
+<p data-r>Aujourd’hui, gérer prend trop de temps, et beaucoup de décisions se prennent sans les bons chiffres. C’est ça que je veux changer.</p>
+</div>
+</div></section>
+
+<section class="ch"><div class="l">
+<h2>Ce que je construis.</h2>
+<div class="tx">
+<p class="fort" data-r>La technologie doit rendre un commerce plus fort, pas plus dur à gérer.</p>
+<dl class="deux" data-r>
+<div><dt>Irbah Retail</dt><dd>Pour les commerces alimentaires : le stock, les dates, les pertes et l’argent, au même endroit.</dd><dd class="ou">En phase d’essai</dd></div>
+<div><dt>Irbah Business</dt><dd>Pour les PME : les finances, les dépenses et le suivi de l’activité.</dd><dd class="ou">En projet, pas encore disponible</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="ch"><div class="l">
+<h2>À la portée de tous.</h2>
+<div class="tx">
+<p data-r>Irbah porte mon nom. Mais une marque se juge à ceux qu’elle aide et aux problèmes qu’elle règle.</p>
+<p data-r><b>La réussite ne devrait pas être réservée à ceux qui ont le plus de moyens. Elle doit être à la portée de ceux qui ont l’ambition de construire.</b></p>
+<p data-r>Aider les commerces à gagner : tout est dans le nom.</p>
+</div>
+</div></section>
+</main>
+
+<div class="nuit fin"><section><div class="l">
+<p class="sign"><span data-r>Votre ambition.</span> <span data-r>Notre technologie.</span> <span data-r>Votre réussite.</span></p>
+<a class="p" href="./">Essayer Irbah</a>
+</div></section>
+<footer><div class="l"><nav aria-label="Pied de page"><a href="./decouvrir">Présentation</a><a href="./">Se connecter</a><a href="donnees.html">Tes données</a><!--email_off--><a href="mailto:nivocorporation@gmail.com?subject=Irbah%20%3A%20une%20question">nivocorporation@gmail.com</a><!--/email_off--><a href="./story" hreflang="en" lang="en">English</a></nav></div></footer>
+</div>
+</body></html>
