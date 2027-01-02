@@ -36,6 +36,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-dec
 .barre.nuit{background:none}.barre,.barre a{transition:color .3s}.barre::before{content:"";position:absolute;z-index:-1;inset:0 0 -14px;background:var(--bg);opacity:0;transition:opacity .25s,background-color .3s;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000);pointer-events:none}.pose.barre::before{opacity:1}
 @supports(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.barre::before{background:var(--voile);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)}}
 .marque{display:flex;align-items:center;gap:10px;min-height:48px;margin-right:auto;text-decoration:none;color:var(--mot)}.marque img{width:34px;height:34px}.marque b{display:block;position:relative;top:-1px;overflow:hidden;white-space:nowrap;text-indent:120px;font-size:1rem;line-height:23px;width:71px;height:23px;color:var(--bg);background:var(--mot);-webkit-mask:url(icones/mot.svg) left center/contain no-repeat;mask:url(icones/mot.svg) left center/contain no-repeat}
+.marque .rt{flex:none;padding:0 8px;border-radius:8px;font:800 1rem/25px var(--titre);letter-spacing:.005em;color:var(--vif);background:var(--calme);box-shadow:inset 0 0 0 1px var(--line)}
 .barre .p{display:none}
 .ouvre{display:none;position:relative;width:48px;height:48px;margin-right:-12px}.js .ouvre{display:block}.ouvre::before,.ouvre::after{content:"";position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--vite)}.ouvre::before{top:19px}.ouvre::after{top:27px}.menu .ouvre::before{transform:translateY(4px) rotate(45deg)}.menu .ouvre::after{transform:translateY(-4px) rotate(-45deg)}
 #menu{position:absolute;top:100%;left:0;right:0;padding:4px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--vite),visibility .2s}
@@ -70,7 +71,7 @@ body::before{content:"";display:block;height:48px;background:url(vitrine/store-r
 <body>
 
 <header class="barre" id="haut"><div class="l">
-<a class="marque" href="./decouvrir"><img src="icones/irbah.svg" alt="" width="34" height="34"><b>Irbah</b></a>
+<a class="marque" href="./decouvrir"><img src="icones/irbah.svg" alt="" width="34" height="34"><b>Irbah</b> <i class="rt">Retail</i></a>
 <nav id="menu" aria-label="Menu"><a href="./decouvrir#produit">Produit</a><a href="./decouvrir#commerces">Commerces</a><a href="./histoire" aria-current="page">Histoire</a><a href="./decouvrir#a-propos">À propos</a><a href="./">Se connecter</a></nav>
 <a class="p" href="./">Essayer Irbah</a>
 <button type="button" class="ouvre" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
