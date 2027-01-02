@@ -2212,26 +2212,17 @@ discover:I	=
 story:I	=
 story:اِرْبَحْ	=
 translate3d({0}px,0,0) scale({1})	=
-# ce que rapporte chaque produit, et les fiches de plats et de découpes (fiches.js)
-Ce qui te rapporte	What makes you money
-Par rayon et par produit, pertes déduites	By section and by product, minus waste
+# les fiches de plats et de découpes (fiches.js)
 Invendu	Unsold
-Remisé	Reduced
 Voir mes plats	See my dishes
 cerveau:!s	=
 Dis-moi ce que tu mets dans tes plats, et je calcule leur coût et ce qu’ils te rapportent.	Tell me what goes into your dishes, and I’ll work out what they cost and what they make you.
 Ajouter un plat	Add a dish
-Voir le détail	See the details
-Ce mois-ci, aucun produit ne te fait perdre d’argent, d’après ce que tu as noté.	No product is losing you money this month, going by what you’ve logged.
-Il me faut des ventes notées, avec le prix d’achat et le prix de vente. Ensuite, je te dis ce qui te rapporte.	I need some logged sales, with cost and selling prices. Then I’ll tell you what makes you money.
 {0} te coûte {1} de produits. Mets son prix de vente, et je te dis ce qu’il te rapporte.	{0} costs you {1} in products. Add its selling price, and I’ll tell you what it makes you.
 {0} te coûte {1} de produits et te rapporte {2} par vente. Le coût fait {3} % du prix.{4}	{0} costs you {1} in products and makes you {2} per sale. The cost is {3}% of the price.{4}
 Pour repasser sous {0} %, vends-le au moins {1}.	To get back under {0}%, sell it for at least {1}.
 Le plat qui te rapporte le plus : {0}, {1} par vente.{2}	The dish that makes you the most: {0}, {1} per sale.{2}
 À surveiller : {0}, son coût fait {1} % du prix.	One to watch: {0}, its cost is {1}% of the price.
-Ce mois-ci, tu perds sur : {0}.	This month, you’re losing money on: {0}.
-Ce mois-ci, ce qui te rapporte le plus : {0}.{1} Pertes déduites, d’après ce que tu as noté.	This month, what makes you the most: {0}.{1} After waste, going by what you’ve logged.
-Et tu perds sur : {0}.	And you’re losing on: {0}.
 Tes plats et tes découpes restent sur cet appareil : la base en ligne attend une petite mise à jour.	Your dishes and cuts stay on this device for now: the online database is waiting for a small update.
 F-994	=
 F-981	=
@@ -2395,21 +2386,7 @@ Soit {0} de produits.	That’s {0} of products.
 Nombre d’invendus	Number unsold
 Noter comme jetés	Log as thrown away
 {0} : {1} par vente	{0}: {1} per sale
-Tes prix, un par un	Your prices, one by one
-Ventes notées, moins le prix d’achat et les pertes.	Logged sales, minus cost price and waste.
-Hors du calcul : je n’invente rien.	Left out: I never make things up.
-Il manque tes prix	Your prices are missing
-Rien de vendu ni jeté ce mois-là	Nothing sold or thrown away that month
-Mets le prix d’achat et le prix de vente de tes produits.	Add the cost price and selling price of your products.
-Note tes ventes et tes pertes : je te dis ce qui te rapporte vraiment.	Log your sales and your waste: I’ll tell you what really makes you money.
-Par rayon	By section
-Par produit	By product
 Voir {0}	See {0}
-{0} sans prix	{0} without a price
-Gagné sur tes produits	Made on your products
-Enlever le filtre {0}	Remove the {0} filter
-data-gs="p" data-gr="{0}"	=
-Avec tes prix de vente d’aujourd’hui. Une vente remisée compte 30 % de moins. Les ventes que tu n’as pas notées ne sont pas là.	Using today’s selling prices. A reduced sale counts for 30% less. Sales you didn’t log aren’t here.
 fiches?commerce=eq.{0}&efface=is.false&select=id,genre,nom,vente,parts,poids,paye,lignes&order=id&limit=500&offset={1}	=
 Retour	Back
 Recommencer à zéro avec :	Start fresh with:

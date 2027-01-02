@@ -20,6 +20,12 @@ Revenir en arrière : la branche `avant-irbah` est la dernière version NIVO, in
 
 Décision du 31 décembre 2026 : deux applications. Irbah Retail, celle-ci, pour les commerces alimentaires. IRBAH Business, à part, pour les PME (noir et blanc, les deux barres penchées).
 
+Précisé par Adam le 2 janvier 2027 : ce ne sont pas les mêmes clients, donc pas la même expérience.
+
+- Irbah Retail parle au commerçant alimentaire, sur son téléphone, entre deux clients : dates, stock, ventes, pertes, commandes, prix de ses produits et de ses plats. Avant d'ajouter quelque chose, une seule question : est-ce que ça sert à un épicier, un boucher ou un snack dans sa journée ?
+- Ce qui est financier (rentabilité, prévisions, pilotage) est pour Irbah Business. Le Bilan de Retail reste comme il est, on n'y ajoute rien.
+- Irbah Business n'est pas commencé. On n'y touche pas tant qu'Adam ne le demande pas.
+
 ## Les règles de la marque
 
 - Nom affiché : « Irbah », une seule majuscule. Nom complet : « Irbah Retail ». Sous l'icône du téléphone : « Irbah Retail », pour la distinguer d'« Irbah Business » (`apple-mobile-web-app-title` dans `index.html`, `short_name` dans les deux `.webmanifest`).

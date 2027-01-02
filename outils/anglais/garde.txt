@@ -909,7 +909,6 @@ irbah.pages.dev
 .nom
 fic
 fiches
-gain
 invendu
 invendus
 ./fiches.js
@@ -930,4 +929,3 @@ fis
 b7
 ff
 data-s="fic"
-data-s="gain"

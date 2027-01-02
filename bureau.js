@@ -139,7 +139,7 @@ const compte=i=>{const li=i.closest('[data-k]');qc[li.dataset.k]=Math.max(0,pars
 
 /* --- Menu de côté --- */
 const cote=(tab,sub,filtre)=>{const s=S();$('marque').innerHTML=`<i class="sym" aria-hidden="true"></i><div><b>Irbah</b><i class="rt">Retail</i><span>${esc(s.a.shop||'Mon commerce')}</span></div>`;const W=attente().length,n=P.aCommander(s,now(),e.bas()).length;
- const L=[['Stock',[['commandes',PI.caddie,'Commandes',W||n,tab=='2'&&sub=='cde'],['inventaire',I.liste,'Inventaire','',tab=='2'&&sub=='inv']]],['Argent',[['depenses',I.carte,'Dépenses','',tab=='3'&&sub=='dep'],['factures',I.camion,'Achats',A.apayer(s).length||'',tab=='3'&&sub=='ach'],...(Fiches.mots(s)?[['fiches',I.assiette,Fiches.mots(s).t,'',tab=='3'&&sub=='fic']]:[]),...(e.ff()?[]:[['gain',I.euro,'Ce qui te rapporte','',tab=='3'&&(sub=='gain'||sub=='marge')]])]]];
+ const L=[['Stock',[['commandes',PI.caddie,'Commandes',W||n,tab=='2'&&sub=='cde'],['inventaire',I.liste,'Inventaire','',tab=='2'&&sub=='inv']]],['Argent',[['depenses',I.carte,'Dépenses','',tab=='3'&&sub=='dep'],['factures',I.camion,'Achats',A.apayer(s).length||'',tab=='3'&&sub=='ach'],...(Fiches.mots(s)?[['fiches',I.assiette,Fiches.mots(s).t,'',tab=='3'&&sub=='fic']]:[]),...(e.ff()?[]:[['marge',I.euro,'Marges','',tab=='3'&&sub=='marge']])]]];
  $('cote2').innerHTML=L.slice(0,s.role?1:2).map(([t,M])=>`<h4>${t}</h4>`+M.map(x=>`<button data-do="${x[0]}" ${x[4]?'aria-current="page"':''}>${ic(x[1])}<span>${x[2]}</span>${x[3]?`<em>${x[3]}</em>`:''}</button>`).join('')).join('')+`<button data-do="plus" class="mm">${ic(I.reglages)}<span>Réglages</span></button>`};
 
 /* --- Recherche partout (⌘K) --- */
