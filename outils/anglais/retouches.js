@@ -33,7 +33,7 @@ const R = {
   ],
   bureau: [
     ["${(u?x.q:x.v)>=2?'s':''}", ''],
-    ["' noté'+(m.jours>1?'s':'')", "' logged'"], ["' noté'+(N.length>1?'s':'')+' à racheter'", "' added to reorder'"], ["?'environ '+", "?'about '+"], ["?'dorment':'dort')+' en rayon'", "?'aren’t moving':'isn’t moving')"], ["'utilises':'vends'", "'use':'sell'", 2],
+    ["' noté'+(m.jours>1?'s':'')", "' logged'"], ["' noté'+(N.length>1?'s':'')+' à racheter'", "' added to reorder'"], ["?'environ '+", "?'about '+"], ["'utilises':'vends'", "'use':'sell'", 2],
     ["?'croissant':'décroissant'", "?'ascending':'descending'"], ["d<0?'moins':'plus'", "d<0?'less':'more'"], ["`du ${a.getDate()}${a.getMonth()==b.getMonth()?'':' '+a.toLocaleDateString('fr-FR',{month:'long'})} au ${b.getDate()} ${b.toLocaleDateString('fr-FR',{month:'long'})}`", "(Region.us?(m=>`${m(a)} ${a.getDate()} to ${a.getMonth()==b.getMonth()?'':m(b)+' '}${b.getDate()}`):(m=>`${a.getDate()}${a.getMonth()==b.getMonth()?'':' '+m(a)} to ${b.getDate()} ${m(b)}`))(x=>x.toLocaleDateString(Region.loc,{month:'long'}))"], ["${y.toLocaleString('fr-FR')} €", '${Region.sym+y.toLocaleString(Region.loc)}'], ["pages.dev'", "pages.dev/en'"],
   ],
   caisse: [
@@ -66,6 +66,11 @@ const R = {
     ["g: 'En grammes', ml: 'En millilitres',", "get g() { return Region.us ? 'In ounces' : 'In grams'; }, get ml() { return Region.us ? 'In fluid ounces' : 'In millilitres'; },"],
     ["{ g: 'Ex.\u00a0: 80', ml: 'Ex.\u00a0: 30',", "{ g: 'e.g. ' + (Region.us ? 3 : 80), ml: 'e.g. ' + (Region.us ? 1 : 30),"], ["({ g: '80', ml: '30',", "({ g: Region.us ? '3' : '80', ml: Region.us ? '1' : '30',"],
   ],
+  // la carte du jour de chaque métier : montants et pluriels
+  geste: [
+    ["const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }), pl = (n, w) => n.toLocaleString('fr-FR') + ' ' + w + (n > 1 ? 's' : '');", 'const eur = n => Region.eur(n), pl = (n, w) => Region.pl(n, w);'], ["toLocaleString('fr-FR')", 'toLocaleString(Region.loc)', 2],
+    ["|brulee|pudding|patisserie|dessert/", "|brulee|pudding|pastr|tart|dessert/"],
+  ],
   // les noms et les poids viennent de la base française : « 1,5 L » → « 1.5 L », « 33 cl » → « 330 ml », « lot de 6 » → « x6 »
   produits: [
     ["return{n,v:v||'',u:u||'',m:", "return{n:n.replace(/ lot de (\\d+)$/,' x$1').replace(/^Eau (\\S+)$/,'$1 water'),...Region.poids(v,u),m:"],
@@ -74,7 +79,7 @@ const R = {
   gestion: [
     ["jma=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4)", 'jma=Region.jma'],
     ['placeholder="0,00 €"', 'placeholder="${Region.px(\'0.00\')}"', 3],
-    ["mo?'par rapport à '+nomMois(mo-1):'par rapport au '+fd(", "mo?'compared with '+nomMois(mo-1):'compared with '+fd("], ["'Pareil '+vers().replace('par rapport à','qu’en').replace('par rapport au','que le')", "'Same '+vers().replace('compared with','as')"], ["`:'pareil'", "`:'same'"], ["'Pareil'+fin", "'Same'+fin"],
+    ["mo?'par rapport à '+nomMois(mo-1):'par rapport au '+fd(", "mo?'compared with '+nomMois(mo-1):'compared with '+fd("], ["'Pareil '+vers().replace('par rapport à','qu’en').replace('par rapport au','que le')", "'Same '+vers().replace('compared with','as')"], ["`:'pareil'", "`:'same'"], ["'Pareil'+fin.replace(/par rapport (?:à|au) /,'que ')", "'Same'+fin.replace('compared with ','as ')"],
     ["'avant le '+", "'before '+", 2], ["'À payer avant le '+", "'To pay before '+"], ["return'Du '+(a.slice(0,7)==b.slice(0,7)?jm(a):fd(a))+' au '+fd(b)", "return(!Region.us&&a.slice(0,7)==b.slice(0,7)?jm(a):fd(a))+' to '+fd(b)"], ["at(d).getDate()==1?'1er':", ''],
     ["'mois':'jour ouvert'", "'month':'open day'"], ["'Le '+(r.j==1?'1er':r.j)+' du mois'", "'On the '+Region.ord(r.j)"], ["'Noté tout seul le '+(x.j==1?'1er':x.j)+' de chaque mois.'", "'Logged automatically on the '+Region.ord(x.j)+' of each month.'"], ["?'chaque mois'", "?'every month'"], ["?'hier'", "?'yesterday'"],
     ["'Recette du '+(x.d==now()?'jour':fd(x.d))", "(x.d==now()?'Today’s sales':'Sales for '+fd(x.d))", 2], ["' noté'+(t.jours>1?'s':'')", "' logged'"], ["' complété'+(Object.values(x.v).filter(v=>v.trim()).length>1?'s':'')", "' completed'"], ["' corrigé'+(E.length>1?'s':'')", "' corrected'"],
@@ -117,5 +122,5 @@ module.exports = { ...R, partout, copie: ['icones', 'serveur', 'leo'], pages: [
     ['--x:9.5;--y:33.4;--w:36.5;--k:5.9', '--x:9.49;--y:33.49;--w:21.92;--k:5.92'], [/vitrine\/(?!inter|site|store|feuillage)/g, 'vitrine/en/'], ['vitrine/site.js', 'vitrine/site-en.js'], ['Irbah%20%3A%20une%20question', 'Irbah%3A%20a%20question']]],
   ['histoire.html', 'story.html', [...tete(), ['hreflang="fr" href="https://irbah.pages.dev/histoire"', 'hreflang="fr" href="FRANCE"'], ['pages.dev/histoire"', 'pages.dev/story"', '*'], ['"FRANCE"', '"https://irbah.pages.dev/histoire"'], ['content="fr_FR"', 'content="en_GB"'], ['href="./story" hreflang="en" lang="en"', 'href="./FR" hreflang="fr" lang="fr"'], ['href="./"', 'href="./en"', '*'], ['./histoire', './story', '*'], ['./decouvrir', './discover', '*'], ['./FR', './histoire'], ['donnees.html', 'en-privacy.html'],
     ['vitrine/partage.jpg', 'vitrine/en/partage.jpg'], ['vitrine/site.js', 'vitrine/site-en.js'], ['Irbah%20%3A%20une%20question', 'Irbah%3A%20a%20question']]],
-  ['demo.html', 'try.html', [['<html lang="fr">', '<html lang="en">'], ['<script defer src="demo.js?demo" data-suite="', '<script defer src="en/demo.js?demo" data-suite="en/region.js '], [/ ([a-z]+\.js)(?=[ "])/g, ' en/$1'], ['href="./demo"', 'href="./try"'], ['href="./demo?exemple=', 'href="./try?exemple=', 2], ['href="./decouvrir"', 'href="./discover"'], ['<a href="./">', '<a href="./en">'], ['fabriqué par outils/version.js à partir de index.html', 'fabriqué par outils/version.js']]],
+  ['demo.html', 'try.html', [['<html lang="fr">', '<html lang="en">'], ['<script defer src="metiers.js?demo">', '<script defer src="en/metiers.js?demo">'], ['<script defer src="demo.js?demo" data-suite="', '<script defer src="en/demo.js?demo" data-suite="en/region.js '], [/ ([a-z]+\.js)(?=[ "])/g, ' en/$1'], ['href="./demo"', 'href="./try"'], ['href="./demo?exemple=', 'href="./try?exemple=', 10], ['href="./decouvrir"', 'href="./discover"'], ['<a href="./">', '<a href="./en">'], ['fabriqué par outils/version.js à partir de index.html', 'fabriqué par outils/version.js']]],
 ] };

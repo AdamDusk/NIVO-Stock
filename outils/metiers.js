@@ -28,6 +28,10 @@ for (const t of tous) {
   ok(new Set(X.map(x => rayon(t, x[0]))).size >= 3, t + ' : les exemples montrent plusieurs rayons');
 }
 
+// la version anglaise a les mêmes métiers, avec les mêmes réglages : seuls les mots changent
+{ const V = require('vm'), X = { module: {} }; V.runInNewContext(require('fs').readFileSync(require('path').join(__dirname, 'anglais/ecrits/metiers.js'), 'utf8'), X); const N = X.module.exports; ok(Object.keys(N.noms).join() == tous.join(), 'anglais : les mêmes métiers');
+  for (const t of tous) { const a = M.de(t), b = N.de(t); ok(Object.keys(a).sort().join() == Object.keys(b).sort().join(), t + ', anglais : rien d’oublié', [Object.keys(a).filter(k => !(k in b)), Object.keys(b).filter(k => !(k in a))]); ok(['ic', 'geste', 'rac', 'qte', 'voix', 'cuisine', 'fiche', 'vrac', 'cible'].every(k => JSON.stringify(a[k]) == JSON.stringify(b[k])), t + ', anglais : mêmes raccourcis, même carte'); ok(['lieu', 'vide', 'vite', 'jeter', 'reste', 'debut'].every(k => a[k] && b[k] && a[k] != b[k]), t + ', anglais : ses mots sont traduits'); } }
+
 for (const [t, r, L] of [
   ['bouch', 'Bœuf et veau', 'Entrecôte|Steak haché 5%|Onglet|Osso buco|Escalope de veau|Bavette d’aloyau'], ['bouch', 'Volaille', 'Poulet fermier|Blanc de poulet|Magret de canard|Lapin'],
   ['bouch', 'Agneau', 'Gigot|Côtelettes d’agneau|Épaule d’agneau'], ['bouch', 'Porc', 'Rôti de porc|Échine|Filet mignon'], ['bouch', 'Préparations', 'Merguez|Brochettes de poulet|Saucisses de volaille|Viande hachée|Cordons bleus'],

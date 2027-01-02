@@ -123,3 +123,14 @@ savoir	/\b(que sais-tu|que peux-tu|tu sais faire|tu peux faire|aide|aide-moi|tu 
 savoir	/^(?:salut|bonjour|bonsoir|coucou|hello|hey|yo)\b.{0,12}$|\bca va\b/	/^(?:hi|hello|hey|good (?:morning|afternoon|evening)|hiya|morning|yo)\b.{0,12}$|\bhow are you\b/
 savoir	/^(?:merci|super|parfait|top|genial|nickel|ok|d'accord)\b.{0,20}$/	/^(?:thanks?(?: you)?|cheers|great|perfect|brilliant|awesome|ok(?:ay)?|cool|nice|lovely|good)\b.{0,20}$/
 savoir	/\b(qui es-tu|t'es qui|ton nom|tu es qui|robot|une ia)\b/	/\b(who are you|your name|what are you|robot|an ai|are you ai)\b/
+geste	/\bpromos?\b.*\b(aujourd'hui|jour)\b|\b(quoi|que|quels?|qu'est-ce)\b.*\b(promos?|promotion|remis\w*|moins 30|30 ?%)\b/	/\bpromos?\b.*\btoday\b|\b(what|which)\b.*\b(mark(?:ed)? down|markdown|reduce|deals?|promos?|promotion|30 ?%)\b/
+geste	/\bcombien\b.*\b(peux|puis|pourrai\w*|possible)\b.*\b(faire|preparer|servir|sortir)\b|\bcombien\b.*\b(faire|preparer|servir)\b.*\b(avec|stock|frigo)\b/	/\bhow many\b.*\b(can|could)\b.*\b(make|prepare|serve|do)\b|\bhow many\b.*\b(make|prepare|serve)\b.*\b(with|stock|fridge)\b/
+geste	/\bplats? du jour\b|\b(quoi|que|qu'est-ce)\b.*\b(cuisiner|au menu)\b/	/\bdish(?:es)? of the day\b|\btoday's special\b|\bwhat\b.*\b(cook|on the menu|special)\b/
+geste	/\binvendus?\b/	/\bunsold\b|\bleftovers?\b/
+geste	/\boffres? du jour\b|\b(quoi|que|qu'est-ce)\b.*\b(proposer|avec (?:un|le|les) cafes?)\b/	/\btoday's offer\b|\boffer of the day\b|\bwhat\b.*\b(offer|with (?:a )?coffees?)\b/
+geste	/\bdecoup\w*\b/	/\bcuts?\b|\bcutting\b/
+geste	/\b(trier|tri)\b/	/\bsort(?:ing)?\b/
+geste	/\bplateaux?\b/	/\b(?:cheese ?)?boards?\b/
+geste	/\bj'ai prepare\b|\bprepare (?:ce matin|aujourd'hui)\b|\bproduction\b/	/\b(?:what|how many)\b.*\b(?:i|we) (?:make|made|prepare|prepared|cook|cooked)\b|\bproduction\b/
+geste	/\bquand\b.*\bcompter\b|\bdernier comptage\b/	/\bwhen\b.*\bcount\b|\blast (?:stock )?count\b/
+cerveau	/\d|\b(ajoute\w*|note\w*|enregistre\w*|jet\w*|supprim\w*|enlev\w*|comment|ou)\b/	/\d|\b(add|log|record|save|throw|threw|delete|remove|how do|how to|where)\b/

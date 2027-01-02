@@ -11,7 +11,7 @@ const st=p=>p.evaluate(k=>Memoire.ouvre(localStorage.getItem(k)),K),txt=async(p,
 const A={
 async accueil(){const jet=Array.from({length:12},(_,i)=>({id:i+1,n:'Jambon '+(i+1),t:'DLC',e:J(-1),q:2,p:2})),pres=Array.from({length:7},(_,i)=>({id:i+50,n:'Salade '+(i+1),t:'DLC',e:J(2),q:2,p:1})),p=await mk(base({lots:[...jet,...pres]}));
  const g=()=>p.evaluate(()=>[...document.querySelectorAll('.a-g h4')].map(h=>{let u=h;while(u&&u.tagName!='UL')u=u.nextElementSibling;return h.textContent.replace(/\u00a0/g,' ')+'='+(u?u.children.length:0)}));
- let L=await g();ok(L[0]=='À jeter · 12=5','12 à jeter : 5 montrés, le nombre est écrit',L);ok(L[1]=='Dans les 3 jours=7','7 : tout est montré, comme avant',L);ok(/Alertes de stock\s*19/.test(await txt(p,'.a-g .tt')),'le total ne change pas');
+ let L=await g();ok(L[0]=='À jeter · 12=5','12 à jeter : 5 montrés, le nombre est écrit',L);ok(L[1]=='Dans les 3 jours=7','7 : tout est montré, comme avant',L);ok(/Ton rayon\s*19/.test(await txt(p,'.a-g .tt')),'le total ne change pas');
  ok(await txt(p,'[data-tout]')=='Voir les 12','le bouton dit combien');await p.screenshot({path:O+'gr1.png',fullPage:true});await p.click('[data-tout]');ok((await g())[0]=='À jeter=12'&&!await nb(p,'[data-tout]'),'touché : tout est là');await p.context().close()},
 async petit(){const p=await mk(base({lots:lots(2)}));await inv(p);ok(!await nb(p,'#rq')&&!await nb(p,'[data-ry]')&&await nb(p,'.inv li')==30&&await nb(p,'#list h3')==3,'30 lignes : tout sur une page, comme avant');ok(await txt(p,'.colle')=='Valider l’inventaire','un seul bouton : valider');
  await p.click('[data-g=inv]');ok(!/rayon/.test(await txt(p,'#sheet')),'rien sur les rayons');await p.click('[data-z=invok]');ok((await st(p)).inv.length==1,'inventaire validé');

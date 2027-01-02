@@ -22,6 +22,7 @@ Dates, stock et argent d'un petit commerce, avec Léo. L'appli s'installe depuis
 | `app.js` | écrans, stock, dates |
 | `gestion.js`, `argent.js` | recettes, dépenses, achats, marge, sauvegarde |
 | `fiches.js` | ce que coûte et rapporte un plat ou une fabrication, ce que rend une pièce découpée. Essais : `outils/fiches.js` (calculs) et `outils/plats.js` (écrans) |
+| `geste.js` | la carte du jour de l'accueil, différente pour chaque métier : promos, plats possibles, invendus, tri du matin, découpes… Essais : `outils/geste.js` |
 | `metiers.js` | les dix commerces (épicerie, fast-food, restaurant, boulangerie, café, boucherie, primeur, fromagerie, traiteur, autre) : rayons, mots, exemples. En ajouter un : une fiche ici, rien d'autre |
 | `cerveau.js`, `reponses.js`, `comprendre.js`, `savoir.js` | réponses de Léo, sans IA |
 | `serie.js` | plusieurs ventes ou pertes d'un coup, en scannant à la suite |

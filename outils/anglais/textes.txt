@@ -86,7 +86,6 @@ On verra ça plus tard.	We’ll sort that out later.
 C’est quel type de commerce ?	What kind of business is it?
 Ça marche. Tu as déjà assez de boulot comme ça. Par quoi je commence pour t’aider ?	Got it. You already have enough on your plate. Where should I start?
 Ton stock est toujours là. On reprend ?	Your stock is still here. Shall we carry on?
-On commence par un produit de ton rayon ? Ça prend quelques secondes.	Shall we start with one product from your shelf? It takes a few seconds.
 Passer	Skip
 two dix	=
 Continuer	Continue
@@ -103,7 +102,6 @@ Ajouter au stock	Add to stock
 Plus tard	Later
 : noté à racheter	: added to your reorder list
 {0}, {1} en stock, {2}	{0}, {1} in stock, {2}
-Vedette	Best seller
 sans prix	no price
 Stock	=
 Produit	Product
@@ -132,7 +130,6 @@ Code {0}. Donne-lui un nom une fois, je m’en souviendrai.	Code {0}. Name it on
 Enlever	Remove
 Bonjour	Hello
 {0}Ajouter	{0}Add
-Ton stock est vide	Your stock is empty
 Ajoute un premier produit avec sa date. Je te préviens avant qu’il soit trop tard.	Add a first product with its date. I’ll warn you before it’s too late.
 Ajouter un produit	Add a product
 Commencer	Start
@@ -142,25 +139,19 @@ Tout est fait, bravo !	All done, well done!
 Rien ne périme dans les 3 jours.	Nothing expires in the next 3 days.
 Voir l’activité	See the activity
 Voir mon bilan	See my report
-à récupérer ·	to save ·
-à récupérer · {0}	to save · {0}
 D’où vient ce montant ?	Where does this amount come from?
 {0} sans prix.	{0} without a price.
 {0} à {1}	{0} to {1}
 Ça va aller vite.{0}	It won’t take long.{0}
 Scanner	Scan
-Vente	Sale
-Perte	Waste
 Dépense	Expense
 Produits d’exemple	Example products
 Mettre les miens	Use my own
-Alertes de stock	Stock alerts
 Tout le stock	All stock
 À jeter	To throw away
 Dans les 3 jours	In the next 3 days
 Rien d’autre à consommer dans les 3 jours.	Nothing else to use in the next 3 days.
 Rien à consommer dans les 3 jours.	Nothing to use up in the next 3 days.
-À réapprovisionner	To reorder
 Voir les {0}	See all {0}
 Rien ne manque pour l’instant.	Nothing is running out for now.
 Le nom, le nombre, la date. C’est tout.	The name, how many, the date. That’s it.
@@ -178,7 +169,6 @@ Ex. : 0,95 €	e.g. {C0.95}
 Fournisseur	Supplier
 Scanner un autre	Scan another
 Scan suivant	Scan next
-{0}Parler	{0}Speak
 Voir mon stock	See my stock
 Qu’as-tu utilisé ?	What did you use?
 Qu’as-tu vendu ?	What did you sell?
@@ -209,7 +199,6 @@ Chercher en scannant	Search by scanning
 Rayon	Section
 Tous les rayons	All sections
 Faire l’inventaire	Do a stock count
-Mouvements	History
 Commandes fournisseurs	Supplier orders
 utilisé	used
 D’après ce que tu notes ici, au prix d’achat.	Based on what you log here, at cost price.
@@ -342,7 +331,6 @@ Me prévenir quand il en reste	Warn me when I’m down to
 0 : jamais.	0: never.
 Enregistrer	Save
 Supprimer	Delete
-Ses derniers mouvements	Its latest history
 Tout effacer ?	Erase everything?
 Ton stock, tes comptes, tes photos et tes échanges avec Léo seront perdus{0}. On ne peut pas revenir en arrière. Pense à faire une sauvegarde avant.	Your stock, your accounts, your photos and your chats with Leo will be lost{0}. This can’t be undone. Think about making a backup first.
 , ici, en ligne et sur tous tes appareils	, here, online and on all your devices
@@ -371,7 +359,6 @@ SumUp, Square, Zettle et les autres	SumUp, Square, Zettle and others
 Ajouter une dépense	Add an expense
 Noter un achat	Log a purchase
 Où en est mon argent	Where my money stands
-Marge, dépenses, trésorerie	Margin, expenses, cash flow
 Fournisseurs et prix	Suppliers and prices
 Ma liste à racheter	My reorder list
 Ce qui est presque fini	What’s running low
@@ -380,7 +367,6 @@ Ventes de ta caisse	Sales from your till
 Avec	With
 , ou un fichier	, or a file
 Avec le fichier de ta caisse	With your till’s file
-Tous les mouvements	All the history
 Utilisés et jetés du mois	Used and thrown away this month
 Vendus et jetés du mois	Sold and thrown away this month
 Mon compte	My account
@@ -403,7 +389,6 @@ traiter	deal with
 dans les 3 jours	in the next 3 days
 à vérifier	to check
 Date conseillée passée	Best-before date passed
-à réapprovisionner	to reorder
 commande	order
 en attente	pending
 À cocher à la livraison	Tick it off on delivery
@@ -512,7 +497,6 @@ Qu’est-ce que je jette le plus ?	What do I throw away most?
 Combien vaut mon stock ?	What is my stock worth?
 Mes ventes	My sales
 Mon stock	My stock
-Mes performances	My results
 Conseils	Tips
 Parler	Speak
 Écris ou parle	Type or speak
@@ -864,8 +848,6 @@ Tout noter à racheter	Add them all to the reorder list
 Ce mois-ci : {0}, {1}.	This month: {0}, {1}.
 Rien de noté ce mois-ci.	Nothing logged this month.
 Ce mois-ci	This month
-Résultat estimé : {0}, avant impôts.	Estimated profit: {0}, before tax.
-Marge brute estimée : {0}.	Estimated gross profit: {0}.
 Note tes recettes pour voir ta marge.	Log your sales to see your margin.
 Note tes achats pour voir ta marge.	Log your purchases to see your margin.
 Ce que tu jettes le plus : {0}.	What you throw away most: {0}.
@@ -916,7 +898,6 @@ Je n’ai vu aucune hausse. Je compare les prix d’achat que tu mets en ajoutan
 Voir les prix	See the prices
 Tu n’as noté aucune dépense ni aucun achat ce mois-ci.	You haven’t logged any expenses or purchases this month.
 Ce mois-ci : {0}, dont {1} de marchandises et {2} de dépenses.{3}{4}	This month: {0}, with {1} of goods and {2} of expenses.{3}{4}
-Le plus gros poste : {0}, {1}.	The biggest item: {0}, {1}.
 C’est {0} qu’au {1}.	That’s {0} than up to {1}.
 {0} : {1}. C’est au prix d’achat.	{0}: {1}. That’s at cost price.
 Ce mois-ci, tu as mis le plus d’argent dans	This month, you put the most money into
@@ -931,7 +912,6 @@ Attention, les produits d’exemple sont dedans.	Careful, the example products a
 Il me manque les prix d’achat pour calculer la valeur du stock.	I need the cost prices to work out what your stock is worth.
 Je ne peux pas calculer ta marge : aucune recette notée ce mois-ci.	I can’t work out your margin: no sales logged this month.
 Je ne peux pas encore calculer ta marge : il me manque tes achats de marchandises.	I can’t work out your margin yet: your goods purchases are missing.
-Ce mois-ci, ta marge brute estimée est de {0}, soit {1} % des recettes.{2} C’est une estimation, pas un bilan comptable.	This month, your estimated gross profit is {0}, or {1}% of sales.{2} It’s an estimate, not official accounts.
 Après les dépenses, il reste environ {0}, avant impôts.	After expenses, about {0} is left, before tax.
 Ajoute tes dépenses pour savoir ce qu’il te reste.	Add your expenses to see what’s left.
 Je te montre la marge de chaque produit dont tu as mis les deux prix.	I’ll show you the margin for every product with both prices.
@@ -1162,7 +1142,6 @@ Mois	Month
 Année	Year
 Cette semaine	This week
 à la même date	at the same date
-vs la semaine d’avant	vs the week before
 au même jour	on the same day
 Avant	Before
 Après	After
@@ -1177,41 +1156,24 @@ jour ouvert	day open
 Comparer	Compare
 Recettes, de {0} à {1}. Le détail est dans Recettes.	Sales, from {0} to {1}. The details are in Sales.
 data-k="{0}"	=
-Entre 2 inventaires	Between 2 stock counts
-Estimé, sans inventaire	Estimated, no stock count
 des recettes	of sales
-Seuil de rentabilité	Break-even point
 Il a manqué {0}	{0} short
 Encore {0}	{0} to go
-Atteint	Reached
-Ticket moyen	Average spend
 {0} ticket{1}	{0} receipt{1}
 TVA estimée	Estimated {TAX}
 en ta faveur (estimation)	in your favour (estimate)
 à reverser (estimation)	to pay over (estimate)
-Trésorerie	Cash flow
-Encaissé moins payé	Money in minus money out
 data-g="dep" data-c="salaire"	=
 Tes salaires	Your wages
-Le ticket moyen	Average spend
 La TVA	{TAX}
 Tes repères	Your key figures
-Activer un repère	Turn on a key figure
-Food cost	=
-Coût matière	Cost of goods
 Seulement ce que tu notes ici.	Only what you log here.
-Exporter	Export
 Une recette	Sales
 Corriger la recette	Correct the sales
 Où en est ton argent ?	Where does your money stand?
 Note ce que tu encaisses et ce que tu paies. Je calcule ta marge et ce qu’il te reste.	Log what comes in and what goes out. I work out your margin and what’s left.
-Note tes recettes pour voir ton résultat	Log your sales to see your profit
 Ajoute tes achats, sinon ce chiffre est trop beau	Add your purchases, otherwise this figure looks too good
-Ajoute tes dépenses pour affiner	Add your expenses for a better figure
-Résultat estimé	Estimated profit
-Résultat provisoire	Profit so far
 Rien de noté sur cette période	Nothing logged for this period
-Avant impôts. Pas un bilan comptable.	Before tax. Not official accounts.
 Recettes	Sales
 Pas encore noté	Not logged yet
 data-s="{0}" data-mm="{1}"	=
@@ -1220,14 +1182,12 @@ Notée	Logged
 {0} jour{1} noté{2} sur {3}	{0} of {3} days logged
 Marchandises	Goods
 Aucun achat noté	No purchases logged
-Marge brute estimée{0}	Estimated gross profit{0}
 {0} % des recettes	{0}% of sales
 , TVA retirée	, {TAX} removed
 Il manque tes achats	Your purchases are missing
 Il manque tes recettes	Your sales are missing
 dépense	expense
 Aucune dépense notée	No expenses logged
-Le résultat se lit au mois : tes achats et ton loyer ne tombent pas tous les jours.	Profit is best read over a month: your purchases and rent don’t fall every day.
 {0} sans recette notée	{0} without sales logged
 Fermé ces jours-là ? Tu peux le dire aussi.	Closed on those days? You can say so too.
 {0} à payer	{0} to pay
@@ -1245,9 +1205,7 @@ Aller plus loin	Go further
 Ce qui te rapporte le plus	What earns you the most
 Hausses, comparaison, factures	Increases, comparison, bills
 Comment c’est calculé ?	How is this worked out?
-Marge brute estimée	Estimated gross profit
 : tes recettes moins tes achats de marchandises. Si tu as fait un gros stock, elle paraît plus basse que la réalité.	: your sales minus your goods purchases. If you’ve stocked up, it looks lower than it really is.
-: la marge moins tes dépenses. {0} Les impôts non plus. Tant qu’il manque tes achats ou tes dépenses, il est marqué « provisoire ».	: gross profit minus your expenses. {0} Income tax isn’t either. While purchases or expenses are missing, it’s called “Profit so far”.
 La TVA est retirée avec tes taux, sauf sur les dépenses.	{TAX} is removed at your rates, except on expenses.
 La TVA n’est pas retirée.	{TAX} isn’t removed.
 Changer la TVA	Change {TAX}
@@ -1278,7 +1236,6 @@ Payé	Paid
 Aucune facture trouvée	No bill found
 Voir plus	See more
 Enlever les filtres	Remove the filters
-Répartition par catégorie	Breakdown by category
 D’après {0} classée{1} sur {2}. Touche une facture pour la classer.	Based on {0} sorted out of {2}. Tap a bill to sort it.
 Ce que tu as acheté	What you bought
 D’après les {0} de produits ajoutés au stock avec leur prix.	Based on {0} of products added to stock with their price.
@@ -1324,7 +1281,6 @@ Ajouté	Added
 Supprimé	Deleted
 un ancien employé	a former employee
 à temps	in time
-Tout ce qui est entré et sorti.	Everything that came in and went out.
 Tout	All
 Qui a noté	Who logged it
 Toute l’équipe	The whole team
@@ -1345,14 +1301,12 @@ Trop haut	Too high
 plus de 40 %	over 40%
 Compare-le d’un mois à l’autre : s’il monte, tes achats coûtent plus cher ou tu jettes plus.	Compare it from month to month: if it goes up, your purchases cost more or you throw away more.
 Calculé avec ton stock compté : du {0} au {1}.	Worked out from your counted stock: {0} to {1}.
-Estimé avec tes achats du mois. Si tu as fait un gros stock, il paraît trop haut. Pour un chiffre juste, compte ton stock au début et à la fin du mois.	Estimated from this month’s purchases. If you’ve stocked up, it looks too high. For an accurate figure, count your stock at the start and end of the month.
 Faire un inventaire	Do a stock count
 Salaires :	Wages:
  % des recettes	% of sales
 {0} notés dans tes dépenses, type « Salaires ».	{0} logged in your expenses, type “Wages”.
 Compte aussi les charges que tu paies pour tes employés.	Count the employer contributions you pay too.
 Ajouter un salaire	Add wages
-Ce qu’il faut encaisser dans le mois pour payer toutes tes charges.	What you need to take in the month to cover all your costs.
 Tes charges du mois	Your costs this month
 Dont pas encore tombées	Still to come
 Ta marge	Your margin
@@ -1365,15 +1319,11 @@ Encaissée sur tes ventes	Collected on your sales
 Payée sur tes achats	Paid on your purchases
 En ta faveur	In your favour
 À reverser	To pay over
-Estimation avec un seul taux par côté, sans la TVA de tes dépenses. Pour ta déclaration, vois avec ton comptable.	An estimate with a single rate on each side, without the {TAX} on your expenses. For your tax return, talk to your accountant.
 Changer mes taux	Change my rates
-Ticket moyen :	Average spend:
-Ce qu’un client dépense en moyenne.	What a customer spends on average.
 Tickets notés	Receipts logged
 Sur	Over
 Calculé seulement sur les jours où tu as noté la recette et le nombre de tickets.	Only worked out on days when you logged both the sales and the number of receipts.
 Ne plus noter les tickets	Stop logging receipts
-Ce qui est vraiment entré, moins ce qui est vraiment sorti.	What really came in, minus what really went out.
 Encaissé	Money in
 Factures et dépenses payées	Bills and expenses paid
 Il te reste	You have left
@@ -1431,15 +1381,12 @@ Aucun écart : ton stock est juste.	No difference: your stock is right.
 Vendues sans être notées, perdues ou volées : je ne peux pas le deviner. Je les note comme écart, pas comme ventes.	Sold without being logged, lost or stolen: I can’t guess. I log them as a difference, not as sales.
 Oui, valider	Yes, confirm
 Continuer à compter	Keep counting
-, pour toi ou ton comptable.	, for you or your accountant.
 Document PDF	PDF document
 Tableau pour Excel	Spreadsheet for Excel
 Tes recettes, tes achats et tes dépenses, tels que tu les as notés. Ce n’est pas un document comptable.	Your sales, purchases and expenses, just as you logged them. This isn’t an official accounting document.
 Rien de noté sur cette période.	Nothing logged for this period.
 Recettes à compléter	Sales to fill in
 Le total encaissé chaque jour. Laisse vide si tu ne sais pas.	The total you took each day. Leave it blank if you don’t know.
-Ce qu’un client dépense en moyenne chez toi.	What a customer spends on average in your shop.
-Le soir, note aussi le nombre de tickets de la journée. Il est écrit sur le ticket Z de ta caisse, à côté du total.	In the evening, log the number of receipts for the day too. It’s on your till’s end-of-day report, next to the total.
 Activer	Turn on
 Irbah change d’adresse	Irbah is moving to a new address
 Ton stock et ton argent te suivent : ils sont dans ton compte.	Your stock and your money follow you: they’re in your account.
@@ -1792,8 +1739,6 @@ Voir mes fournisseurs	See my suppliers
 Je ne peux pas encore le dire : note tes achats avec leur fournisseur.	I can’t tell yet: log your purchases with their supplier.
 Tes factures de ce mois-ci ne sont pas encore classées. Ouvre une facture, et choisis ce que c’est.	This month’s bills aren’t sorted yet. Open a bill and pick what it is.
 Aucun nombre de tickets noté ce mois-ci. Ajoute-le avec ta recette du soir.	No number of receipts logged this month. Add it with your evening sales.
-Je peux le calculer si tu notes aussi le nombre de tickets de la journée. Il est écrit sur le ticket Z de ta caisse.	I can work it out if you also log the number of receipts for the day. It’s on your till’s Z report.
-Activer le ticket moyen	Turn on average spend
 C’est bon : moins de 35.	That’s good: under 35.
 À surveiller : vise moins de 35.	One to watch: aim for under 35.
 C’est trop haut : vise moins de 35.	That’s too high: aim for under 35.
@@ -1854,27 +1799,23 @@ Voir ce qui est à traiter	See what needs attention
 Note l’achat, puis ouvre « Date, paiement et photo » et prends la facture en photo. Je la garde avec le montant ; je ne lis pas le total dessus.	Log the purchase, then open “Date, payment and photo” and take a photo of the bill. I keep it with the amount; I don’t read the total on it.
 Touche Scanner, vise le code-barres. Si je connais le produit, son nom et son poids se remplissent. Il te reste la date à mettre.	Tap Scan and aim at the barcode. If I know the product, its name and size fill in. You just add the date.
 Scanner maintenant	Scan now
-Touche Dépense à l’accueil : le montant, le type, et c’est noté. Ou dis-moi « dépense 45 € électricité ».	Tap Expense on the home screen: the amount, the type, and it’s logged. Or tell me “expense 45 electricity”.
 Touche « Relier ma caisse » : je te dis si c’est possible avec la tienne. Sinon, exporte ses ventes par article, en CSV ou en Excel, et ouvre le fichier ici. Je te montre tout avant de noter.	Tap “Connect my till”: I’ll tell you if it’s possible with yours. If not, export its sales by item, as CSV or Excel, and open the file here. I show you everything before logging it.
 Le soir, touche « Recette du jour » à l’accueil et mets le total encaissé. Ou dis-moi « recette du jour 420 ».	In the evening, tap “Day’s sales” on the home screen and enter the total you took. Or tell me “today’s sales 420”.
 utilisée	used
 Ouvre Commandes : ce qui manque est déjà dedans, rangé par fournisseur. Tu règles les quantités et tu envoies, par mail, SMS ou WhatsApp. À la livraison, touche « Réceptionner ».	Open Orders: what’s missing is already in there, sorted by supplier. You set the quantities and send it by email, text or WhatsApp. On delivery, tap “Receive”.
 Voir mes commandes	See my orders
-Avec ta recette du soir, mets aussi le nombre de tickets. Il est écrit sur le ticket Z de ta caisse. Je calcule combien dépense un client en moyenne.	With your evening sales, also enter the number of receipts. It’s on your till’s Z report. I work out how much a customer spends on average.
 Ouvre une facture dans Achats et choisis ce que c’est : viande, boissons, emballages… Ensuite, je te montre où part ton argent.	Open a bill in Purchases and pick what it is: meat, drinks, packaging… Then I’ll show you where your money goes.
 Note le total de la facture, le fournisseur, et si c’est payé ou pas. Je te rappelle celles à payer.	Log the bill total, the supplier, and whether it’s paid. I’ll remind you of the ones to pay.
 Tu comptes ton rayon et tu corriges les nombres. Je te montre l’écart avant de valider. Fais-le une fois par mois, la marge sera plus juste.	You count your shelves and correct the numbers. I show you the difference before you confirm. Do it once a month and your margin will be more accurate.
 Tes données sont gardées en ligne. Sur un nouveau téléphone, connecte-toi et tu retrouves tout.	Your data is saved online. On a new phone, sign in and you’ll find everything.
 Tes données sont seulement dans ce téléphone. Fais une copie une fois par semaine. Sur un nouveau téléphone, tu la reprends au même endroit.	Your data is only on this phone. Make a copy once a week. On a new phone, you restore it from the same place.
 Le tableau Excel est pratique pour ton comptable.	The spreadsheet is handy for your accountant.
-Touche Vente ou Perte à l’accueil, puis le produit et le nombre. Tu en as plusieurs ? « Scanner à la suite » les prend tous d’un coup. Ou dis-moi « vendu 3 coca ».	Tap Sale or Waste on the home screen, then the product and the number. Several at once? “Scan one after another” takes them all in one go. Or tell me “sold 3 cokes”.
 Scanne le produit, ou tape son nom. Puis le nombre et la date écrite dessus. C’est tout.	Scan the product, or type its name. Then the number and the date printed on it. That’s all.
 Mets devant ce qui finit en premier, et fais −30 % deux jours avant la date.	Put what ends first at the front, and mark it down 30% two days before the date.
 le plat	dish
 Par lot de deux, ça part encore mieux.	In packs of two, they go even faster.
 Rien ne presse côté dates. Une promo sert surtout à écouler ce qui finit bientôt. Garde tes prix sur le reste.	Nothing is pressing on dates. An offer is mostly for clearing what ends soon. Keep your prices on the rest.
 Dis-moi quel produit, par exemple « quel prix pour le lait ». Il me faut son prix d’achat dans ton stock.	Tell me which product, for example “what price for the milk”. I need its purchase price in your stock.
-Trois leviers : jeter moins, comparer tes fournisseurs, et remonter un peu les prix que personne ne compare. Mets tes prix d’achat et de vente, je te dirai par où commencer.	Three levers: throw away less, compare your suppliers, and raise a little the prices nobody compares. Enter your purchase and selling prices, and I’ll tell you where to start.
 Affiche un menu simple avec trois formules, soigne tes photos et tes horaires sur Google, et réponds aux avis. Une formule midi rapide marche souvent bien.	Put up a simple menu with three meal deals, look after your photos and opening hours on Google, and reply to reviews. A quick lunch deal often works well.
 Mets l’essentiel à portée de main, garde la vitrine claire, et tiens tes horaires à jour sur Google. Demande à tes habitués ce qui leur manque : c’est gratuit et ça rapporte.	Put the essentials within reach, keep the window clear, and keep your opening hours up to date on Google. Ask your regulars what they’re missing: it’s free and it pays off.
 Voir ce qui part le mieux	See what sells best
@@ -1917,7 +1858,6 @@ app:!jours	days
 bureau:!j	d
 compte:!changements	changes
 !data-muet	=
-!vs	=
 gestion:!n°	no.
 gestion:!par	by
 gestion:!en	in
@@ -2273,7 +2213,6 @@ Mes plats	My dishes
 Un plat	A dish
 Un plat invendu	An unsold dish
 Ce que chaque plat te coûte et te rapporte.	What each dish costs you and makes you.
-Coût, marge et invendus	Cost, margin and unsold
 Combien te coûte ton meilleur plat ?	What does your best dish cost you?
 Choisis les produits que tu mets dedans. Je calcule son coût et ce qu’il te rapporte.	Pick the products that go into it. I work out its cost and what it makes you.
 Ex. : burger classique	e.g. classic burger
@@ -2290,22 +2229,15 @@ pièce	piece
 Mes découpes	My cuts
 Une découpe	A joint
 Ajouter une découpe	Add a joint
-Ce que chaque pièce te rend et te rapporte.	What each joint yields and makes you.
-Rendement et prix réel au kilo	Yield and true price per {KILO}
-Une pièce achetée, combien elle te rend ?	You buy a joint: what does it yield?
-Note ce que tu as payé et les morceaux que tu en tires. Je calcule le prix réel au kilo.	Enter what you paid and the cuts you get from it. I work out the true price per {KILO}.
 Ex. : épaule d’agneau	e.g. lamb shoulder
 fiches:!kg	{KG}
 {0} unité{1}	{0} unit{1}
 Il manque un poids ou un prix	A weight or a price is missing
 Il manque le prix de :	Price missing:
 Aucun produit dedans	Nothing in it yet
-Repère courant en restauration : un coût sous 35 %.	Usual guide for food businesses: cost under 35%.
 Les morceaux pèsent plus que la pièce achetée. Vérifie les poids.	The cuts weigh more than the joint you bought. Check the weights.
 Il manque le poids ou le prix de la pièce.	The joint’s weight or price is missing.
-Rendement	Yield
 Perdu à la découpe	Lost in cutting
-Prix réel au kilo	True price per {KILO}
 Si tu vends tout	If you sell it all
 Tu gagnes	You make
 Mets un prix au kilo sur chaque morceau pour voir ce que tu gagnes.	Add a price per {KILO} to each cut to see what you make.
@@ -2346,14 +2278,10 @@ Ce nom existe déjà. Choisis-en un autre.	That name is already taken. Choose an
 Écris le prix payé, par exemple 55.	Type what you paid, 55 for example.
 Le prix de vente n’est pas clair. Écris par exemple 8,50.	That selling price isn’t clear. Type 8.50, for example.
 {0} pour {1}	{0} for {1}
-Rendement {0},	Yield {0},
 {0} le kilo	{0} per {KILO}
 {0} de marge	{0} margin
-Prix réel {0} le kilo	True price {0} per {KILO}
-Du plus coûteux au plus rentable	From most costly to most profitable
 Coûte {0},	Costs {0},
 vendu {0}	sold at {0}
-Coût {0}	Cost {0}
 Te coûte {0}, sans prix de vente	Costs you {0}, no selling price
 {0}Seuls les produits sont comptés, pas le personnel, le loyer ni l’énergie.	{0}Only products are counted, not staff, rent or energy.
 {0} kg ne sont pas encore notés. Il manque des morceaux ?	{0} {KG} not accounted for yet. Any cuts missing?
@@ -2389,13 +2317,240 @@ Noter comme jetés	Log as thrown away
 Voir {0}	See {0}
 fiches?commerce=eq.{0}&efface=is.false&select=id,genre,nom,vente,parts,poids,paye,lignes&order=id&limit=500&offset={1}	=
 Retour	Back
-Recommencer à zéro avec :	Start fresh with:
-Une épicerie	A corner shop
-Un fast-food	A burger bar
 La démonstration d’Irbah	The Irbah demo
-C’est la vraie application, avec un commerce d’exemple : une épicerie ou un fast-food. Aucun compte, aucune donnée envoyée.	This is the real app, with a sample business: a corner shop or a burger bar. No account, no data sent.
 Elle a besoin de JavaScript, et ce navigateur ne le lance pas. Ouvre cette page dans Safari ou Chrome pour l’essayer.	It needs JavaScript, and this browser isn’t running it. Open this page in Safari or Chrome to try it.
-On y trouve : les dates à traiter, le stock estimé, les ventes et les pertes, les recettes, les achats et les dépenses, la marge, les commandes, l’inventaire, et Léo, l’assistant.	Inside: dates to deal with, estimated stock, sales and waste, takings, purchases and expenses, margin, orders, stock take, and Leo, the assistant.
 Voir les écrans sur le site	See the screens on the website
 Rien ne s’affiche ?	Nothing showing?
 fiches:Son nom	Its name
+Ça prend quelques secondes.	It takes a few seconds.
+Part vite	Sells fast
+Racheter	Reorder
+Découpes	Cuts
+Invendus	Unsold
+Arrivage	Delivery
+Préparé	Made
+À trier	To sort
+large gros un	=
+id="bs" data-do="scan"	=
+id="bv" data-do="dicter"	=
+Entrées et sorties	In and out
+.deux .un	=
+Ton arrivage du jour	Today’s delivery
+Ajouter un plat préparé	Add a dish you made
+à −30 %	at 30% off
+Recettes, dépenses, et ce qu’il te reste	Sales, expenses, and what you have left
+Toutes les entrées et sorties	Everything in and out
+Mon mois	My month
+data-g="fic" data-i="{0}"	=
+Ses dernières entrées et sorties	Its latest ins and outs
+Il te reste environ {0}, avant impôts.	You have about {0} left, before tax.
+Ta marge estimée : {0}.	Your estimated margin: {0}.
+Ce qui pèse le plus : {0}, {1}.	What costs you most: {0}, {1}.
+Ce mois-ci, ta marge estimée est de {0}, soit {1} % des recettes.{2} C’est une estimation, pas un bilan comptable.	This month your estimated margin is {0}, or {1}% of sales.{2} It’s an estimate, not an accounting report.
+La table d’Alex	Alex’s Kitchen
+Poulet à la crème	Creamy chicken
+Saumon, riz et crème	Salmon, rice and cream
+Steak à la moutarde	Mustard steak
+Steak tomate mozzarella	Tomato mozzarella steak
+Boulangerie Alex	Alex’s Bakery
+Baguette tradition	Baguette
+Croissant	=
+Pain au chocolat	=
+Quiche au jambon	Ham quiche
+Café Alex	Alex’s Café
+Cappuccino	=
+Latte avoine	Oat latte
+Latte caramel	Caramel latte
+Part de cheesecake	Slice of cheesecake
+Boucherie Alex	Alex’s Butchers
+Épaule d’agneau	Lamb shoulder
+Rôti	Roasting joint
+Sauté	Diced
+Cuisse de bœuf	Beef hindquarter
+Rumsteck	Rump steak
+Bourguignon	Stewing beef
+Viande à hacher	Meat for mincing
+Longe de porc	Pork loin
+Côtes	Chops
+Primeur Alex	Alex’s Greengrocer
+Fromagerie Alex	Alex’s Cheese Shop
+Meule de comté	Wheel of comté
+À la coupe	Cut to order
+Roue de brie	Wheel of brie
+Alex Traiteur	Alex’s Catering
+Salade de riz	Rice salad
+Quiche lorraine	=
+Verrine de saumon	Salmon pot
+Veau sauce moutarde	Veal in mustard sauce
+La boutique d’Alex	Alex’s Shop
+F-	=
+Ce que ça coûte, ce que ça rapporte	What it costs, what it brings in
+Ce que chaque pièce te donne, et ce qu’elle te rapporte.	What you get from each piece, and what it brings in.
+Ce que tu peux vendre, et le vrai prix au kilo	What you can sell, and the true price per {KILO}
+Une pièce achetée, combien tu peux en vendre ?	You bought a piece: how much of it can you sell?
+Note ce que tu as payé et les morceaux que tu en tires. Je calcule le vrai prix au kilo.	Log what you paid and the cuts you get from it. I’ll work out the true price per {KILO}.
+En restauration, on vise souvent moins de 35 % du prix.	In food service, people often aim for under 35% of the price.
+Tu peux en vendre	You can sell
+Vrai prix au kilo	True price per {KILO}
+Part des produits dans le prix	Products’ share of the price
+Un invendu	One unsold item
+Son nom et le nombre, c’est tout.	Its name and how many, that’s all.
+Écris son nom, par exemple baguette.	Type its name, for example baguette.
+{0} à vendre,	{0} to sell,
+Vrai prix : {0} le kilo	True price: {0} per {KILO}
+De celui qui rapporte le moins au meilleur	From the one that brings in least to the best
+{0} du prix	{0} of the price
+Combien ?	How many?
+data-fi="qui" data-k="{0}"	=
+data-fi="lib" data-n="{0}"	=
+Autre chose	Something else
+Tes promos du jour	Today’s deals
+à passer à −30 %	to mark down by 30%
+Tout passer à −30 %	Mark all down by 30%
+Passer à −30 %	Mark down by 30%
+Choisir un par un	Choose one by one
+Il reste à coller les étiquettes.	Now stick the labels on.
+Imprimer les étiquettes	Print the labels
+Aucune promo à faire aujourd’hui	No markdowns needed today
+Je regarde ce qui arrive à sa date dans les 2 jours.	I look at what reaches its date within 2 days.
+Ce que tu peux faire	What you can make
+Rien à compter pour l’instant	Nothing to count yet
+Combien de plats peux-tu sortir ?	How many dishes can you make?
+Les plats se préparent sur l’appareil du patron.	Dishes are set up on the owner’s device.
+Dis-moi ce que tu mets dans un plat : je compte avec ton stock.	Tell me what goes into a dish: I’ll count with your stock.
+Avec ton stock estimé, tu peux faire :	With your estimated stock, you can make:
+Chaque plat est compté séparément.	Each dish is counted on its own.
+Premier à manquer :	First to run out:
+Il manque :	Missing:
+Ton plat du jour	Your dish of the day
+À proposer pour finir tes produits à temps	Offer these to use up products in time
+possible	=
+Voir ce qui presse	See what’s urgent
+À cuisiner en premier	Cook these first
+Ajoute tes plats, et je te dis lesquels les utilisent.	Add your dishes and I’ll tell you which ones use them.
+Rien ne presse en cuisine	Nothing urgent in the kitchen
+Dès qu’un produit arrive à sa date, je te propose un plat pour le finir.	When a product reaches its date, I’ll suggest a dish to use it up.
+Tes invendus	Your unsold items
+Note tes invendus avant de fermer	Log what’s unsold before you close
+Au bout de 3 jours, je te dis ce que tu fais en trop.	After 3 days, I’ll tell you what you make too much of.
+En 7 jours	In 7 days
+En 7 jours :	In 7 days:
+Noter mes invendus	Log what’s unsold
+Ton offre du jour	Today’s offer
+À proposer avec un café	Offer with a coffee
+Voir un par un	See one by one
+À utiliser en premier	Use these first
+Rien ne presse aujourd’hui	Nothing urgent today
+Un gâteau proche de sa date s’affichera ici, pour le proposer avec un café.	A cake close to its date will show here, to offer with a coffee.
+À mettre devant	To put up front
+À vendre en premier	Sell these first
+Rien ne presse en vitrine	Nothing urgent on the counter
+Tes découpes	Your cuts
+Le vrai prix, une fois découpé	The true price once it’s cut
+Tu as une pièce à découper ?	Got a piece to cut?
+Note ce que tu l’as payée et tes morceaux : je te donne le vrai prix au kilo.	Log what you paid and your cuts: I’ll give you the true price per {KILO}.
+Le kilo	Per {KILO}
+Noter une découpe	Log a cut
+Ton tri du matin	Your morning sort
+à regarder	to check
+Encore beau, tu le gardes. Abîmé, tu le jettes.	Still good, keep it. Spoiled, throw it away.
+Commencer le tri	Start sorting
+Rien à trier aujourd’hui	Nothing to sort today
+Je te redirai demain ce qu’il faut regarder.	I’ll tell you tomorrow what to check.
+Ton plateau du jour	Today’s cheeseboard
+À faire goûter, ou à mettre en plateau	Offer a taste, or put on a board
+Aucun fromage ne presse	No cheese is urgent
+Ceux qui arrivent à leur date s’afficheront ici, pour ton plateau.	Those reaching their date will show here, for your board.
+Ta production du jour	What you made today
+1 plat ajouté aujourd’hui	1 dish added today
+Qu’as-tu préparé aujourd’hui ?	What did you make today?
+Touche un plat, puis mets le nombre et la date.	Tap a dish, then enter the number and the date.
+Ajoute ton premier plat : je le retiens pour les prochains jours.	Add your first dish: I’ll remember it for the next days.
+Un autre plat	Another dish
+Ton comptage	Your stock count
+Ton stock est-il juste ?	Is your stock right?
+Stock compté aujourd’hui	Stock counted today
+Compte une fois par mois : les nombres restent justes.	Count once a month: the numbers stay right.
+Compter mon stock	Count my stock
+Que mettre en promo ?	What should I mark down?
+Combien je peux en faire ?	How many can I make?
+Quel plat du jour ?	What dish of the day?
+Combien j’ai d’invendus ?	How many are unsold?
+Quelle offre du jour ?	What’s today’s offer?
+Combien me coûtent mes découpes ?	What do my cuts cost me?
+Que trier ce matin ?	What should I sort this morning?
+Que mettre sur le plateau ?	What goes on the board?
+Qu’est-ce que j’ai préparé ?	What did I make?
+Quand compter mon stock ?	When should I count my stock?
+{0} déjà à −30 %	{0} already at 30% off
+Avec : {0}	Uses: {0}
+Aujourd’hui : {0}	Today: {0}
+Hier : {0}	Yesterday: {0}
+{0} : environ {1} de trop par jour noté.	{0}: about {1} too many per day logged.
+{0} plats ajoutés aujourd’hui	{0} dishes added today
+Dernier comptage il y a {0}	Last counted {0} ago
+par rapport à	compared with
+par rapport à la semaine d’avant	compared with the week before
+D’après ton stock compté	From your counted stock
+Estimation	Estimate
+C’est fait, bravo	Done, well done
+Un client dépense	A customer spends
+Entré moins sorti	In minus out
+Ce que tu as encaissé, moins ce que tu as payé	What came in, minus what you paid out
+Ce que dépense un client	What a customer spends
+Coût des produits	Cost of products
+Pour mon comptable	For my accountant
+Note tes recettes pour le calculer	Log your sales to work it out
+Ajoute tes dépenses pour un chiffre plus juste	Add your expenses for a better figure
+Ce qu’il te reste	What you have left
+Ce qu’il te reste, pour l’instant	What you have left, so far
+Ce qu’il te reste se calcule au mois : tes achats et ton loyer ne tombent pas tous les jours.	What you have left is worked out by the month: purchases and rent don’t come every day.
+Tout ce que tu as ajouté,	Everything you added,
+ou jeté.	or threw away.
+Estimé avec tes achats du mois. Si tu as fait un gros stock, il paraît trop haut. Pour un chiffre plus juste, compte ton stock au début et à la fin du mois.	Estimated from this month’s purchases. If you stocked up, it looks too high. For a better figure, count your stock at the start and end of the month.
+C’est ce qu’il faut dans le mois pour payer tes produits et toutes tes charges.	It’s what you need in the month to pay for your products and all your costs.
+À encaisser	To take
+Estimation : un seul taux pour tes ventes, un seul pour tes achats, sans la TVA de tes dépenses. Pour ta déclaration, vois avec ton comptable.	Estimate: one rate for your sales, one for your purchases, without the {TAX} on your expenses. For your return, check with your accountant.
+En moyenne, à chaque passage.	On average, each visit.
+Ce que tu as vraiment encaissé, moins ce que tu as vraiment payé.	What you really took in, minus what you really paid out.
+Pour ton comptable	For your accountant
+. À garder, ou à lui envoyer.	. Keep it, or send it to them.
+En moyenne, à chaque passage chez toi.	On average, each time they come in.
+Le soir, note aussi le nombre de tickets de la journée. Il est écrit sur le ticket de fin de journée de ta caisse (le « Z »), à côté du total.	In the evening, also log the day’s number of receipts. It’s on your till’s end-of-day report (the “Z report”), next to the total.
+Ajouter un chiffre	Add a figure
+Estimation, avant impôts. Pas un bilan comptable.	An estimate, before tax. Not an accounting report.
+Ta marge estimée{0}	Your estimated margin{0}
+Ta marge estimée	Your estimated margin
+: la marge moins tes dépenses. {0} Les impôts non plus. Tant qu’il manque tes achats ou tes dépenses, c’est marqué « pour l’instant ».	: your margin minus your expenses. {0} Nor is tax. While purchases or expenses are missing, it says “so far”.
+Où part l’argent	Where the money goes
+Je peux le calculer si tu notes aussi le nombre de tickets de la journée. Il est écrit sur le ticket de fin de journée de ta caisse.	I can work it out if you also log the day’s number of receipts. It’s on your till’s end-of-day report.
+Suivre ce chiffre	Track this figure
+Touche Bilan, puis « Une dépense » : le montant, le type, et c’est noté. Ou dis-moi « dépense 45 € électricité ».	Tap Report, then “An expense”: the amount, the type, and it’s logged. Or tell me “expense {C}45 electricity”.
+Avec ta recette du soir, mets aussi le nombre de tickets. Il est écrit sur le ticket de fin de journée de ta caisse. Je calcule combien dépense un client en moyenne.	With your evening sales, also enter the number of receipts. It’s on your till’s end-of-day report. I work out how much a customer spends on average.
+Touche Vendu, Utilisé ou Jeté à l’accueil, puis le produit et le nombre. Tu en as plusieurs ? « Scanner à la suite » les prend tous d’un coup. Ou dis-moi « vendu 3 coca ».	Tap Sold, Used or Thrown away on the home screen, then the product and the number. Got several? “Scan one after another” takes them all in one go. Or tell me “sold 3 cokes”.
+try:Épicerie	Convenience store
+try:Fast-food	Fast food
+try:Restaurant	Restaurant
+try:Boulangerie	Bakery
+try:Café	Café
+try:Boucherie	Butcher
+try:Primeur	Greengrocer
+try:Fromagerie	Cheese shop
+try:Traiteur	Deli and catering
+try:Autre commerce	Other shop
+Choisis ton métier :	Choose your trade:
+C’est la vraie application, avec un commerce d’exemple pour chaque métier : épicerie, fast-food, restaurant, boulangerie, café, boucherie, primeur, fromagerie, traiteur. Aucun compte, aucune donnée envoyée.	This is the real app, with a sample business for each trade: convenience store, fast food, restaurant, bakery, café, butcher, greengrocer, cheese shop, deli and catering. No account, no data sent.
+On y trouve : les dates à traiter, la carte du jour de chaque métier, le stock estimé, les ventes et les pertes, les recettes, les achats et les dépenses, la marge, les commandes, l’inventaire, et Léo, l’assistant.	Inside: dates to deal with, a daily card for each trade, estimated stock, sales and waste, takings, purchases and expenses, margin, orders, stock take, and Leo, the assistant.
+Trois choses à faire : jeter moins, comparer tes fournisseurs, et remonter un peu les prix que personne ne compare. Mets tes prix d’achat et de vente, je te dirai par où commencer.	Three things to do: throw away less, compare your suppliers, and raise a little the prices nobody compares. Enter your cost and selling prices, and I’ll tell you where to start.
+Il me faut tes plats pour compter.	I need your dishes to count.
+Aucun invendu noté ces 7 jours.	Nothing unsold logged in the last 7 days.
+Aucune découpe notée pour l’instant.	No cuts logged yet.
+Rien de noté aujourd’hui.	Nothing logged today.
+Tu ne l’as pas encore compté.	You haven’t counted it yet.
+geste:!autre	other
+par rapport au	compared with
+ne servent plus	not being used
+ne sert plus	not being used
+dorment en rayon	not selling
+dort en rayon	not selling
+Ne sert plus	Not being used

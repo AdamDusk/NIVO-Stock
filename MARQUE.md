@@ -24,6 +24,8 @@ Précisé par Adam le 2 janvier 2027 : ce ne sont pas les mêmes clients, donc p
 
 - Irbah Retail parle au commerçant alimentaire, sur son téléphone, entre deux clients : dates, stock, ventes, pertes, commandes, prix de ses produits et de ses plats. Avant d'ajouter quelque chose, une seule question : est-ce que ça sert à un épicier, un boucher ou un snack dans sa journée ?
 - Ce qui est financier (rentabilité, prévisions, pilotage) est pour Irbah Business. Le Bilan de Retail reste comme il est, on n'y ajoute rien.
+- Des mots que tout le monde comprend, même à 60 ans : « Ce qu'il te reste » et pas « résultat », « Coût des produits » et pas « food cost », « Un client dépense » et pas « ticket moyen ». Quand il faut un mot précis, c'est celui du métier : fournil, étal, arrivage, découpe, invendus.
+- Chaque métier a son accueil : ses raccourcis, le nom de son stock (rayon, frigo, fournil, vitrine, étal…), ses questions au premier jour et sa carte du jour. Un fast-food ne voit jamais l'écran d'une épicerie. Tout est dans `metiers.js` (les mots) et `geste.js` (la carte), vérifié par `outils/geste.js` et `outils/commerces.js`.
 - Irbah Business n'est pas commencé. On n'y touche pas tant qu'Adam ne le demande pas.
 
 ## Les règles de la marque

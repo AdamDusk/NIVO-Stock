@@ -5,7 +5,7 @@ let n = 0, bad = 0;
 const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ ') + m + (c || x === undefined ? '' : ' ' + JSON.stringify(x).slice(0, 400))); };
 (async () => {
   const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = R + (u == '/' ? '/index.html' : u); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('content-type', T[f.split('.').pop()] || ''); r.end(u == '/serveur.js' ? "const SERVEUR={url:'',cle:''}" : fs.readFileSync(f)); }).listen(0);
-  const b = await chromium.launch(), TAILLES = [[320, 568], [390, 844], [430, 932], [820, 1180], [1180, 820], [1440, 900]], tous = Object.keys(M.noms);
+  const b = await chromium.launch(), TAILLES = [[320, 568], [390, 844], [430, 932], [820, 1180], [1180, 820], [1440, 900]], tous = Object.keys(M.noms), cartes = {};
   const st = p => p.evaluate(k => Memoire.ouvre(localStorage.getItem(k)), K), txt = async (p, s = '#list') => (await p.locator(s).innerText()).replace(/\u00a0|\u202f/g, ' '), large = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   const onglet = (p, t) => p.evaluate(t => document.querySelector(`#tabs [data-t="${t}"]`).click(), t), profil = async p => { await p.evaluate(() => document.querySelector('#tabs [data-t="4"],[data-do=profil]').click()); await p.locator('[data-do=moi]:visible').first().click(); await p.waitForSelector('#mo'); };
   const un = async (t, i) => {
@@ -18,7 +18,11 @@ const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ 
     ok(v.n == tous.length && v.bas <= height && v.petit >= 48 && !v.coupe, D + ' : dix réponses visibles d’un coup', v); ok(/quel type de commerce/.test(v.q) && v.vu, D + ' : la question reste visible', v); await p.screenshot({ path: O + 'com-' + t + '1.png' });
     await p.click(`#ans [data-v=${t}]`); ok((await txt(p, '#log')).includes(m.nom), D + ' : réponse notée'); await p.click('#ans [data-v=tout]'); await p.click('#ans [data-v=ex]'); await p.waitForFunction(() => document.querySelector('#hi').hidden);
     let s = await st(p); ok(s.a.type == t && s.lots.length == m.ex.length && s.lots.every(l => l.ex), D + ' : ses exemples, marqués comme tels', s.lots.length);
-    ok(new RegExp(m.cuisine ? 'Utilisé' : 'Vente').test(await txt(p, '[data-do=vente] >> nth=0').catch(() => '')) || width >= 1080, D + ' : ' + (m.cuisine ? 'utilisé' : 'vendu')); ok(/exemple/.test(await txt(p)), D + ' : l’accueil dit que ce sont des exemples'); ok(!await large(p), D + ' : accueil, rien ne déborde');
+    ok(new RegExp(m.cuisine ? 'Utilisé' : 'Vendu').test(await txt(p, '[data-do=vente] >> nth=0').catch(() => '')) || width >= 1080, D + ' : ' + (m.cuisine ? 'utilisé' : 'vendu'));
+    // son accueil à lui : ses raccourcis, sa carte du jour, le nom qu'il donne à son stock, et aucun des autres
+    const g = await p.evaluate(() => ({ r: [...document.querySelectorAll('.a-rac [data-do]')].map(x => x.dataset.do), c: [...document.querySelectorAll('.a-ges h3 span')].map(x => x.textContent), h: [...document.querySelectorAll('#list .tt h3')].map(x => x.textContent), s: document.querySelector('#sum .un')?.textContent, debord: [...document.querySelectorAll('.a-rac button, .a-ges *')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display != 'inline').map(e => e.textContent.slice(0, 30)) }));
+    ok(g.r.join() == m.rac.join() && g.c.length == 1 && g.h.includes(m.lieu) && g.s.trim().endsWith(m.vite), D + ' : son accueil', g); ok(!g.debord.length, D + ' : rien ne dépasse d’un raccourci ou de la carte', g.debord); cartes[t] = g.c[0];
+    ok(/exemple/.test(await txt(p)), D + ' : l’accueil dit que ce sont des exemples'); ok(!await large(p), D + ' : accueil, rien ne déborde');
     // le stock : les rayons du métier, et rien dans « Autre »
     await onglet(p, 2); await p.waitForTimeout(150); const X = await p.locator('#list [data-ray]').allInnerTexts(), rayons = X.filter(x => !/Tous/.test(x)); ok(rayons.length >= 3 && rayons.every(r => m.rayons.includes(r)) && !rayons.includes('Autre'), D + ' : ses rayons', X); ok(!await large(p), D + ' : stock, rien ne déborde'); await p.screenshot({ path: O + 'com-' + t + '2.png' });
     // la fiche d'un produit : tous ses rayons au choix, un prix de vente seulement si on revend
@@ -34,12 +38,13 @@ const ok = (c, m, x) => { n++; if (!c) bad++; console.log((c ? 'ok   ' : 'RATÉ 
   };
   const F = tous.map((t, i) => [t, i]); const file = async () => { for (let x; (x = F.shift());) try { await un(...x); } catch (e) { bad++; console.log('ARRÊT ' + x[0] + ' ' + e.message.slice(0, 400)); } };
   await Promise.all([file(), file(), file()]);
+  ok(Object.keys(cartes).length == tous.length && new Set(Object.values(cartes)).size == tous.length, 'dix métiers, dix cartes du jour différentes', cartes);
 
   // le coût matière : un repère seulement pour qui en a un
-  for (const [t, titre, repere] of [['resto', 'Food cost', true], ['boul', 'Coût matière', false], ['bouch', null, false]]) {
+  for (const [t, titre, repere] of [['resto', 'Coût des produits', true], ['boul', 'Coût des produits', false], ['bouch', null, false]]) {
     const J = k => { const d = new Date(); d.setDate(d.getDate() + k); return d.toLocaleDateString('sv'); }, c = await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => { bad++; console.log('ERREUR JS', e.message); });
     await p.addInitScript(([k, s]) => { localStorage.setItem('nivo-installe', 'vu'); if (!localStorage.getItem(k)) localStorage.setItem(k, s); }, [K, JSON.stringify({ v: 2, day: J(0), nid: 1000, step: 4, done: 1, a: { nom: 'Alex', shop: 'Le coin', type: t, need: 'tout' }, note: 'x', hist: [], lots: [{ id: 1, n: 'Lait', t: 'DLC', e: J(5), q: 9, p: 1 }], rec: { [J(0)]: 1000 }, ach: [{ id: 5, d: J(0), m: 300, f: null, paye: J(0), ech: null, num: '', cat: 'viande' }] })]);
-    await p.goto('http://localhost:' + srv.address().port + '/'); await p.waitForSelector('#list button'); await onglet(p, 3); await p.waitForTimeout(200); const x = await txt(p); ok(titre ? x.includes(titre) && /30 %/.test(x) : !/Food cost|Coût matière/.test(x), M.noms[t] + ' : ' + (titre || 'pas de coût matière'), x.slice(0, 600));
+    await p.goto('http://localhost:' + srv.address().port + '/'); await p.waitForSelector('#list button'); await onglet(p, 3); await p.waitForTimeout(200); const x = await txt(p); ok(titre ? x.includes(titre) && /30 %/.test(x) : !/Coût des produits/.test(x), M.noms[t] + ' : ' + (titre || 'pas de coût matière'), x.slice(0, 600));
     if (titre) { await p.click('[data-n=food]'); await p.waitForTimeout(200); const y = await txt(p, '#sheet'); ok(/moins de 35/.test(y) == repere && y.includes(titre), M.noms[t] + (repere ? ' : avec le repère' : ' : sans repère inventé'), y); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
     await p.click('#fab'); await p.fill('#cq', titre ? 'mon food cost' : 'combien j’ai vendu aujourd’hui'); await p.keyboard.press('Enter'); await p.waitForTimeout(900); const z = await txt(p, '#chat'); ok(titre ? /30 € partent/.test(z) && /35/.test(z) == repere : /vendu/.test(z) && !/utilisé/.test(z), M.noms[t] + ' : Léo dit pareil', z.slice(-300)); await c.close();
   }

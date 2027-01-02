@@ -41,8 +41,35 @@ const Exemple = (() => {
       fic: [{ id: 801, k: 'p', n: 'Cheeseburger', v: 6.9, parts: 1, L: [l(2, 'u', 1), l(5, 'p', 1), l(4, 'p', 2), l(1, 'f', 20), l(0, 'f', 18), l(7, 'f', 45)] }, { id: 802, k: 'p', n: 'Double cheese', v: 7.9, parts: 1, L: [l(2, 'u', 2), l(5, 'p', 1), l(4, 'p', 4), l(1, 'f', 20), l(7, 'f', 40)] }, { id: 803, k: 'p', n: 'Wrap poulet', v: 6.5, parts: 1, L: [l(6, 'p', 1), l(3, 'g', 120), l(1, 'f', 20), l(7, 'f', 45)] }, { id: 804, k: 'p', n: 'Frites', v: 3, parts: 1, L: [l(8, 'g', 200)] }],
       lots: SNACK.map(([n, t, e, q, p], i) => ({ id: i + 1, n, t, e: J(e), q, p })) }, 620, 214.8, 20);
   };
-  const SORTES = { epi: epicerie, ff: fastfood };
-  return { LOTS, SNACK, SORTES, etat: (D, t) => (SORTES[t] || epicerie)(D) };
+
+  /* Les huit autres métiers : leurs produits sont les exemples de metiers.js, avec leurs fiches à eux (fiches.js).
+     r : recette d'un jour moyen. L : [numéro du produit dans ses exemples, façon de compter, nombre]. D : une découpe [morceau, kilos, prix au kilo]. iv : ses invendus d'une semaine. pv : revend, donc un prix de vente */
+  const PLUS = {
+    resto: { s: 'La table d’Alex', r: 840, P: [['Poulet à la crème', 15.5, 1, [[0, 'u', 1], [1, 'ml', 120], [7, 'g', 80]]], ['Saumon, riz et crème', 18.5, 1, [[3, 'u', 1], [1, 'ml', 60], [7, 'g', 80]]], ['Steak à la moutarde', 14.5, 1, [[4, 'u', 1], [6, 'g', 25], [7, 'g', 80]]], ['Steak tomate mozzarella', 16, 1, [[4, 'u', 1], [5, 'u', 1], [2, 'f', 12]]]] },
+    boul: { s: 'Boulangerie Alex', r: 760, P: [['Baguette tradition', 1.3, 100, [[7, 'g', 25000]]], ['Croissant', 1.35, 40, [[7, 'g', 1500], [4, 'g', 750], [2, 'ml', 500]]], ['Pain au chocolat', 1.5, 40, [[7, 'g', 1500], [4, 'g', 750], [6, 'g', 600]]], ['Quiche au jambon', 4.2, 12, [[3, 'p', 8], [0, 'ml', 800], [1, 'u', 1], [5, 'g', 300]]]], iv: [[0, [6, 4, 7, 5, 6]], [1, [3, 2, 4, 3, 2]], [3, [1, 0, 2, 0, 1]]] },
+    cafe: { s: 'Café Alex', r: 410, P: [['Cappuccino', 3.9, 1, [[0, 'ml', 150], [6, 'g', 8]]], ['Latte avoine', 4.6, 1, [[3, 'ml', 200], [6, 'g', 8]]], ['Latte caramel', 4.8, 1, [[0, 'ml', 200], [5, 'f', 40], [6, 'g', 8]]], ['Part de cheesecake', 5.2, 1, [[1, 'u', 1]]]] },
+    bouch: { s: 'Boucherie Alex', r: 1120, pv: 1.45, D: [['Épaule d’agneau', 5, 55, [['Rôti', 1.8, 24.9], ['Sauté', 2.2, 17.5]]], ['Cuisse de bœuf', 22, 242, [['Rumsteck', 6.5, 29.9], ['Bourguignon', 7, 17.9], ['Viande à hacher', 4.5, 13.9]]], ['Longe de porc', 9, 47, [['Côtes', 4.2, 12.9], ['Rôti', 3.9, 13.5]]]] },
+    prim: { s: 'Primeur Alex', r: 520, pv: 1.6 },
+    from: { s: 'Fromagerie Alex', r: 640, pv: 1.55, D: [['Meule de comté', 38, 475, [['À la coupe', 35.5, 22.9]]], ['Roue de brie', 3, 34, [['À la coupe', 2.8, 21.9]]]] },
+    trai: { s: 'Alex Traiteur', r: 690, P: [['Salade de riz', 4.5, 20, [[7, 'g', 1500], [5, 'u', 1]]], ['Quiche lorraine', 4.9, 6, [[4, 'ml', 400], [5, 'u', 1]]], ['Verrine de saumon', 3.9, 15, [[2, 'u', 2], [4, 'ml', 500]]], ['Veau sauce moutarde', 12.5, 8, [[3, 'u', 1], [6, 'g', 120], [4, 'ml', 400]]]] },
+    aut: { s: 'La boutique d’Alex', r: 380, pv: 1.5 },
+  };
+  const metier = (D, t) => {
+    const J = k => plus(D, k), M = typeof Metiers != 'undefined' ? Metiers : require('./metiers.js'), { ex } = M.de(t), x = PLUS[t], rec = {}, hist = [], jour = [.7, 0, .9, .95, 1, 1.25, 1.35]; // fermé le lundi
+    for (let i = 1; i <= 75; i++) { const d = J(-i), w = new Date(d + 'T12:00').getDay(); rec[d] = Math.round(x.r * jour[w] * (.93 + ((i * 7) % 11) / 70) * (i < 12 ? 1.1 : 1)); }
+    const vend = ex.filter(l => l[2] >= 0);
+    for (let i = 28; i >= 1; i--) if (rec[J(-i)]) { vend.forEach(([n, , , , p], k) => { if ((i + k) % 3) { const q = 1 + (i * (k + 2)) % 3; hist.push({ d: J(-i), k: 'ok', n, q, v: +(p * q).toFixed(2), l: 1 }); } }); }
+    hist.push({ d: J(-6), k: 'jet', n: ex[1][0], q: 1, v: ex[1][4], r: 'date', l: 1 }); let j = 0; const ouverts = [...Array(7).keys()].map(k => J(-k - 1)).filter(d => rec[d]).slice(0, 5);
+    for (const [k, Q] of x.iv || []) Q.forEach((q, i) => { if (q) hist.push({ d: ouverts[i], k: 'jet', n: x.P[k][0], q, v: null, r: 'invendu', l: 1 }); }); hist.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+    const mois = [D.slice(0, 7), plus(D.slice(0, 7) + '-01', -1).slice(0, 7)], mar = k => +(x.r * k).toFixed(2);
+    return debut(D, { v: 2, day: D, nid: 900, step: 4, done: 1, note: D, sauve: D, a: { nom: 'Alex', shop: x.s, type: t, need: 'tout' }, hist, rec, rep: [], buy: [], codes: {}, pv: x.pv ? Object.fromEntries(ex.map(l => [net(l[0]), Math.ceil(l[4] * x.pv * 10) / 10])) : {},
+      dep: mois.flatMap((m, k) => [['05', 920, 'loyer'], ['07', 240, 'energie'], ['10', 78, 'assur']].map(([jj, v, c], i) => ({ id: 300 + k * 10 + i, d: m + '-' + jj, m: v, c, n: '' }))).filter(y => y.d <= D),
+      fou: [{ id: 20, n: 'Grossiste du matin', tel: '', j: 'mardi et vendredi' }], ach: [2, 6, 9, 13, 16, 20, 23, 27, 34, 41, 48, 55].map((k, i) => ({ id: 100 + i, d: J(-k), m: mar(1.05 + (i % 4) * .12), f: 20, paye: J(-k), num: 'F-' + (790 - i * 9) })),
+      fic: [...(x.P || []).map(([n, v, parts, L]) => ({ id: 801 + j++, k: 'p', n, v, parts, L: L.map(([i, m, q]) => ({ m, n: ex[i][0], q })) })), ...(x.D || []).map(([n, b, a, L]) => ({ id: 801 + j++, k: 'd', n, b, a, L: L.map(([n, q, v]) => ({ n, q, v })) }))],
+      lots: ex.map(([n, m, e, q, p], i) => ({ id: i + 1, n, t: m, e: J(e), q, p })) }, mar(.72), mar(.3), 20);
+  };
+  const SORTES = { epi: epicerie, ff: fastfood, ...Object.fromEntries(Object.keys(PLUS).map(t => [t, D => metier(D, t)])) };
+  return { LOTS, SNACK, PLUS, SORTES, etat: (D, t) => (SORTES[t] || epicerie)(D) };
 })();
 if (typeof module != 'undefined') module.exports = Exemple;
 
@@ -55,6 +82,8 @@ if (typeof window != 'undefined') (() => {
   const photos = Object.freeze({ open: (n, v) => vraie.open('demo-' + n, v) }), seul = Object.freeze({ controller: null, addEventListener() {}, register: () => new Promise(() => {}) }); // ni installation, ni mise à jour : c'est une page, pas l'appli du commerçant
   // si le navigateur refuse, on n'ouvre rien plutôt que de risquer la vraie mémoire
   if (!met(window, 'localStorage', memoire) || !met(window, 'indexedDB', photos) || ('serviceWorker' in navigator && !met(navigator, 'serviceWorker', seul))) { location.replace('./decouvrir'); throw Error('démonstration impossible ici'); }
+  // sans les mots des métiers, pas d'exemple : la page le dit tout de suite
+  if (typeof Metiers == 'undefined') { document.getElementById('panne').classList.add('vu'); throw Error('démonstration impossible ici'); }
   const d = new Date(), D = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   // « Recommencer » : ?exemple=epi ou ?exemple=ff efface ce qui a été fait dans l'onglet et repart de cet exemple
   const veut = new URLSearchParams(location.search).get('exemple'), neuf = Object.hasOwn(Exemple.SORTES, veut || '');

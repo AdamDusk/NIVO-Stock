@@ -17,7 +17,7 @@ const Region = (() => {
     // « 1,250.50 », « £1250.5 » et même « 0,95 » → « 1250.50 », « 1250.5 », « 0.95 » ; le reste est rendu tel quel, et sera refusé
     nb: v => { const t = String(v ?? '').replace(/[\s\u00a0\u202f€£$]/g, ''); return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : /^\d+,\d{1,2}$/.test(t) ? t.replace(',', '.') : t; },
     // « 3 products », « 1 product », « 2 sold » : en anglais, zéro est au pluriel, et ces mots-ci ne changent pas
-    pl: (n, w) => n.toLocaleString(R.loc) + ' ' + (n == 1 || /^(sold|used|thrown away|past the date|logged|saved|unsold)$/.test(w) ? w : /^day of /.test(w) ? 'days' + w.slice(3) : /(s|x|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's'),
+    pl: (n, w) => n.toLocaleString(R.loc) + ' ' + (n == 1 || /^(sold|used|thrown away|past the date|logged|saved|unsold|possible)$/.test(w) ? w : /^day of /.test(w) ? 'days' + w.slice(3) : /(s|x|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's'),
     ord: n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'),
     taxe: usa ? 'sales tax' : gst ? 'GST' : 'VAT', get Taxe() { return R.taxe[0].toUpperCase() + R.taxe.slice(1); },
     get tauxEx() { return usa ? '8.25' : gst ? '10' : /Dublin/.test(fuseau) ? '23' : '20'; },
