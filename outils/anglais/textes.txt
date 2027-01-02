@@ -1904,7 +1904,7 @@ discover:Essayer Irbah	Try Irbah
 discover:Menu	=
 discover:Un commerce plus simple à gérer.	A shop that’s easier to run.
 discover:Irbah sur un ordinateur : la valeur du stock, les recettes du mois, les produits à traiter et les alertes.	Irbah on a computer: stock value, this month’s sales, products to deal with and alerts.
-discover:L’accueil d’Irbah : 23,82 € à récupérer sur 4 produits.	The Irbah home screen: £23.82 to save on 4 products.
+discover:L’accueil d’Irbah : 23,82 €, 4 produits à vendre vite.	The Irbah home screen: £23.82, 4 products to sell soon.
 discover:Commencer	Start
 discover:Essaie directement sur l’écran.	Try it right here on the screen.
 discover:À traiter.	To deal with.
@@ -1921,18 +1921,18 @@ discover:Ventes.	Sales.
 discover:Scanne les articles vendus, ou importe le fichier de ta caisse.	Scan what you’ve sold, or import the file from your till.
 discover:4 vendus ? 2 laits, 1 paquet de pâtes et 1 jus d’orange, à vérifier avant de tout noter.	4 sold? 2 milks, 1 pasta and 1 orange juice, to check before logging it all.
 discover:Finances.	Money.
-discover:Tes recettes, tes dépenses et ton résultat estimé, mois par mois.	Your sales, your expenses and your estimated result, month by month.
+discover:Tes recettes, tes dépenses et ce qu’il te reste, mois par mois.	Your sales, your expenses and what you have left, month by month.
 discover:Page montrée	Page shown
 discover:Bilan	Report
 discover:Achats	Purchases
 discover:Dépenses	Expenses
 discover:Marges	Margins
-discover:Le bilan de janvier : 1 167,30 € de résultat estimé, avant impôts, et les recettes de chaque jour.	January’s report: £1,167.30 estimated result, before tax, and the sales for each day.
+discover:Le bilan de janvier : il te reste 1 167,30 €, avant impôts, et les recettes de chaque jour.	January’s report: you have £1,167.30 left, before tax, and the sales for each day.
 discover:Équipe.	Team.
 discover:Tes employés gèrent les produits, sans voir les montants.	Your staff handle the products, without seeing the money.
 discover:Toi	You
 discover:Ton employé	Your employee
-discover:Côté patron : 23,82 € à récupérer, 4 produits.	Owner’s view: £23.82 to save, 4 products.
+discover:Côté patron : 23,82 €, 4 produits à vendre vite.	Owner’s view: £23.82, 4 products to sell soon.
 discover:Côté employé : 4 produits à traiter, sans aucun montant.	Employee’s view: 4 products to deal with, no amounts shown.
 discover:Léo.	Leo.
 discover:L’assistant répond à partir de ce que tu as noté.	The assistant answers from what you’ve logged.
@@ -2036,10 +2036,10 @@ en-privacy:Tu peux aussi saisir la CNIL, sur	You can also contact the French dat
 en-privacy:cnil.fr	=
 en-privacy:.	=
 # le programme de la page de présentation
-site:L’accueil d’Irbah : 23,82 € à récupérer sur 4 produits.	The Irbah home screen: £23.82 to save on 4 products.
-site:L’accueil : 15,72 € à récupérer, 1 produit déjà vu.	Home screen: £15.72 to save, 1 product already checked.
-site:L’accueil : 15,72 € à récupérer, 2 produits déjà vus.	Home screen: £15.72 to save, 2 products already checked.
-site:L’accueil : 10,22 € à récupérer, 3 produits déjà vus.	Home screen: £10.22 to save, 3 products already checked.
+site:L’accueil d’Irbah : 23,82 €, 4 produits à vendre vite.	The Irbah home screen: £23.82, 4 products to sell soon.
+site:L’accueil : 15,72 €, 3 produits à vendre vite, 1 déjà vu.	Home screen: £15.72, 3 products to sell soon, 1 already checked.
+site:L’accueil : 15,72 €, 3 produits à vendre vite, 2 déjà vus.	Home screen: £15.72, 3 products to sell soon, 2 already checked.
+site:L’accueil : 10,22 €, 2 produits à vendre vite, 3 déjà vus.	Home screen: £10.22, 2 products to sell soon, 3 already checked.
 site:Les 4 produits sont traités. Il reste le jambon remisé à vendre.	All 4 products are done. The marked-down ham is left to sell.
 site:1 sur 4. Yaourt nature x4, dernier jour. Vendu, remisé ou jeté ?	1 of 4. Plain yoghurt x4, last day. Sold, marked down or thrown away?
 site:Vendu : 6	Sold: 6
@@ -2547,7 +2547,6 @@ Aucun invendu noté ces 7 jours.	Nothing unsold logged in the last 7 days.
 Aucune découpe notée pour l’instant.	No cuts logged yet.
 Rien de noté aujourd’hui.	Nothing logged today.
 Tu ne l’as pas encore compté.	You haven’t counted it yet.
-geste:!autre	other
 par rapport au	compared with
 ne servent plus	not being used
 ne sert plus	not being used

@@ -8,10 +8,10 @@ if(location.hostname=='nivo-stock.nivocorporation.workers.dev')location.hostname
 // refaite par outils/vitrine/images.js, qui donne aussi ces places
 const COUCHES = {
   accueil: [
-    ['accueil', 'L’accueil d’Irbah : 23,82 € à récupérer sur 4 produits.', 'Commencer', [9.49, 33.42, 36.46, 5.92]],
-    ['demo2', 'L’accueil : 15,72 € à récupérer, 1 produit déjà vu.', 'Continuer', [9.49, 39.34, 31.81, 5.92]],
-    ['demo3', 'L’accueil : 15,72 € à récupérer, 2 produits déjà vus.', 'Continuer', [9.49, 39.34, 31.81, 5.92]],
-    ['demo4', 'L’accueil : 10,22 € à récupérer, 3 produits déjà vus.', 'Continuer', [9.49, 39.34, 31.81, 5.92]],
+    ['accueil', 'L’accueil d’Irbah : 23,82 €, 4 produits à vendre vite.', 'Commencer', [9.49, 33.42, 36.6, 5.92]],
+    ['demo2', 'L’accueil : 15,72 €, 3 produits à vendre vite, 1 déjà vu.', 'Continuer', [9.49, 39.34, 31.97, 5.92]],
+    ['demo3', 'L’accueil : 15,72 €, 3 produits à vendre vite, 2 déjà vus.', 'Continuer', [9.49, 39.34, 31.97, 5.92]],
+    ['demo4', 'L’accueil : 10,22 €, 2 produits à vendre vite, 3 déjà vus.', 'Continuer', [9.49, 39.34, 31.97, 5.92]],
     ['demo5', 'Les 4 produits sont traités. Il reste le jambon remisé à vendre.'],
   ],
   feuille: [

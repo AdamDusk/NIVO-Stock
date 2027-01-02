@@ -105,7 +105,7 @@ const R = {
   savoir: [["(ff(c)?'steaks':'laits')", "(ff(c)?'patties':'milks')"], ["produit${c.aTraiter.length>1?'s':''} à voir", "produit${c.aTraiter.length>1?'s':''} à voir"], ["'utilisée':'vendue'", "'used':'sold'"]],
   ventes: [["s_ = n => n > 1 ? 's' : ''", "s_ = () => ''"]],
   // la page de présentation : ses captures à elle, et la place de ses boutons (NIVO_LANGUE=en node outils/vitrine/images.js)
-  site: [['[9.49, 33.42, 36.46, 5.92]', '[9.49, 33.49, 21.92, 5.92]'], ['[9.49, 39.34, 31.81, 5.92]', '[9.49, 39.41, 30.2, 5.92]', 3]],
+  site: [['[9.49, 33.42, 36.6, 5.92]', '[9.49, 33.49, 22.02, 5.92]'], ['[9.49, 39.34, 31.97, 5.92]', '[9.49, 39.41, 30.34, 5.92]', 3]],
   serie: [['${mot(total())} ?<', '${mot(total())}?<']],
   voix: [], leo: [["'Léo'", "'Leo'", '*']],
 };

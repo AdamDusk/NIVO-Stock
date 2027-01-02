@@ -9,10 +9,10 @@ if(location.hostname=='nivo-stock.nivocorporation.workers.dev')location.hostname
 // refaite par outils/vitrine/images.js, qui donne aussi ces places
 const COUCHES = {
   accueil: [
-    ['accueil', 'The Irbah home screen: £23.82 to save on 4 products.', 'Start', [9.49, 33.49, 21.92, 5.92]],
-    ['demo2', 'Home screen: £15.72 to save, 1 product already checked.', 'Continue', [9.49, 39.41, 30.2, 5.92]],
-    ['demo3', 'Home screen: £15.72 to save, 2 products already checked.', 'Continue', [9.49, 39.41, 30.2, 5.92]],
-    ['demo4', 'Home screen: £10.22 to save, 3 products already checked.', 'Continue', [9.49, 39.41, 30.2, 5.92]],
+    ['accueil', 'The Irbah home screen: £23.82, 4 products to sell soon.', 'Start', [9.49, 33.49, 22.02, 5.92]],
+    ['demo2', 'Home screen: £15.72, 3 products to sell soon, 1 already checked.', 'Continue', [9.49, 39.41, 30.34, 5.92]],
+    ['demo3', 'Home screen: £15.72, 3 products to sell soon, 2 already checked.', 'Continue', [9.49, 39.41, 30.34, 5.92]],
+    ['demo4', 'Home screen: £10.22, 2 products to sell soon, 3 already checked.', 'Continue', [9.49, 39.41, 30.34, 5.92]],
     ['demo5', 'All 4 products are done. The marked-down ham is left to sell.'],
   ],
   feuille: [
